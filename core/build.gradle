@@ -1,0 +1,13 @@
+apply plugin: 'java-library'
+
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+java.sourceCompatibility = java.targetCompatibility = appJavaCompatibility
+
+dependencies {
+    api project(':SPD-classes')
+    implementation project(':services')
+}
+
+// Release is the default; developer implementation never enters its source set.
+def apdDev = providers.gradleProperty('apdDev').map { it.toBoolean() }.orElse(false)
+sourceSets.main.java.srcDir(apdDev.get() ? 'src/dev/java' : 'src/release/java')

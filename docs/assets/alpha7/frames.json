@@ -1,0 +1,473 @@
+{
+  "burnt_skeleton": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 20,
+    "animations": {
+      "idle": {
+        "fps": 5,
+        "loop": true,
+        "frames": [
+          0,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "run": {
+        "fps": 12,
+        "loop": true,
+        "frames": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "attack": {
+        "fps": 12,
+        "loop": false,
+        "frames": [
+          14,
+          15,
+          16
+        ]
+      },
+      "ignite": {
+        "fps": 6,
+        "loop": false,
+        "frames": [
+          17,
+          18,
+          19
+        ]
+      },
+      "die": {
+        "fps": 10,
+        "loop": false,
+        "frames": [
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    }
+  },
+  "angry_thief": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 13,
+    "animations": {
+      "idle": {
+        "fps": 2,
+        "loop": true,
+        "frames": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "run": {
+        "fps": 15,
+        "loop": true,
+        "frames": [
+          0,
+          2,
+          3,
+          4
+        ]
+      },
+      "rage_run": {
+        "fps": 22,
+        "loop": true,
+        "frames": [
+          0,
+          2,
+          3,
+          4
+        ]
+      },
+      "steal": {
+        "fps": 12,
+        "loop": false,
+        "frames": [
+          10,
+          11,
+          12,
+          0
+        ]
+      },
+      "die": {
+        "fps": 10,
+        "loop": false,
+        "frames": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  },
+  "dm50": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 16,
+    "animations": {
+      "idle": {
+        "fps": 1,
+        "loop": true,
+        "frames": [
+          0,
+          1
+        ]
+      },
+      "run": {
+        "fps": 8,
+        "loop": true,
+        "frames": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "attack": {
+        "fps": 10,
+        "loop": false,
+        "frames": [
+          2,
+          3,
+          4,
+          0
+        ]
+      },
+      "fire": {
+        "fps": 7,
+        "loop": false,
+        "frames": [
+          5,
+          5,
+          1
+        ]
+      },
+      "die": {
+        "fps": 12,
+        "loop": false,
+        "frames": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    }
+  },
+  "harikoto": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 14,
+    "animations": {
+      "idle": {
+        "fps": 2,
+        "loop": true,
+        "frames": [
+          0,
+          0,
+          1
+        ]
+      },
+      "teleport": {
+        "fps": 15,
+        "loop": false,
+        "frames": [
+          2,
+          3,
+          4,
+          5,
+          0
+        ]
+      },
+      "attack": {
+        "fps": 15,
+        "loop": false,
+        "frames": [
+          6,
+          7,
+          7,
+          0
+        ]
+      },
+      "dash_prepare": {
+        "fps": 3,
+        "loop": false,
+        "frames": [
+          11
+        ]
+      },
+      "dash": {
+        "fps": 18,
+        "loop": false,
+        "frames": [
+          12,
+          13,
+          0
+        ]
+      },
+      "throw_trap": {
+        "fps": 12,
+        "loop": false,
+        "frames": [
+          6,
+          7,
+          0
+        ]
+      },
+      "throw_bomb": {
+        "fps": 12,
+        "loop": false,
+        "frames": [
+          6,
+          7,
+          0
+        ]
+      },
+      "die": {
+        "fps": 8,
+        "loop": false,
+        "frames": [
+          8,
+          9,
+          10
+        ]
+      }
+    }
+  },
+  "zombie": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 9,
+    "animations": {
+      "idle": {
+        "fps": 2,
+        "loop": true,
+        "frames": [
+          0,
+          1
+        ]
+      },
+      "run": {
+        "fps": 7,
+        "loop": true,
+        "frames": [
+          0,
+          2,
+          0,
+          3
+        ]
+      },
+      "attack": {
+        "fps": 9,
+        "loop": false,
+        "frames": [
+          4,
+          5,
+          4,
+          0
+        ]
+      },
+      "hurt": {
+        "fps": 6,
+        "loop": false,
+        "frames": [
+          6,
+          0
+        ]
+      },
+      "die": {
+        "fps": 6,
+        "loop": false,
+        "frames": [
+          7,
+          8
+        ]
+      }
+    }
+  },
+  "devilberry": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 7,
+    "animations": {
+      "idle": {
+        "fps": 2,
+        "loop": true,
+        "frames": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bite": {
+        "fps": 9,
+        "loop": false,
+        "frames": [
+          2,
+          3,
+          2,
+          0
+        ]
+      },
+      "hurt": {
+        "fps": 6,
+        "loop": false,
+        "frames": [
+          4,
+          0
+        ]
+      },
+      "die": {
+        "fps": 6,
+        "loop": false,
+        "frames": [
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "bear_trap": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 2,
+    "animations": {
+      "armed": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          0
+        ]
+      },
+      "triggered": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          1
+        ]
+      }
+    }
+  },
+  "iron_maiden": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 2,
+    "animations": {
+      "closed": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          0
+        ]
+      },
+      "open": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          1
+        ]
+      }
+    }
+  },
+  "impossible_chest": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 1,
+    "animations": {
+      "idle": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          0
+        ]
+      }
+    }
+  },
+  "red_key": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 1,
+    "animations": {
+      "idle": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          0
+        ]
+      }
+    }
+  },
+  "demon_mask": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 1,
+    "animations": {
+      "idle": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          0
+        ]
+      }
+    }
+  },
+  "putrid_chunk": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 1,
+    "animations": {
+      "idle": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          0
+        ]
+      }
+    }
+  },
+  "devilberry_seed": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 1,
+    "animations": {
+      "idle": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          0
+        ]
+      }
+    }
+  },
+  "devilberry_bush": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 1,
+    "animations": {
+      "idle": {
+        "fps": 1,
+        "loop": false,
+        "frames": [
+          0
+        ]
+      }
+    }
+  }
+}

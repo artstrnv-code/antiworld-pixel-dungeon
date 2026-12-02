@@ -1,0 +1,333 @@
+{
+  "frozen_rat": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 17,
+    "animations": {
+      "idle": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "melee": [
+        2,
+        3,
+        4,
+        5,
+        0
+      ],
+      "cast": [
+        15,
+        16,
+        0
+      ],
+      "die": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "fps": {
+      "idle": 2,
+      "run": 6,
+      "melee": 12,
+      "cast": 7,
+      "die": 10
+    }
+  },
+  "petrified_trickster": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 10,
+    "animations": {
+      "idle": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "frost_dart": [
+        7,
+        3,
+        0
+      ],
+      "paralytic_dart": [
+        8,
+        3,
+        0
+      ],
+      "hallucinogenic_dart": [
+        9,
+        3,
+        0
+      ],
+      "die": [
+        4,
+        5,
+        6
+      ]
+    },
+    "fps": {
+      "idle": 2,
+      "frost_dart": 10,
+      "paralytic_dart": 10,
+      "hallucinogenic_dart": 10,
+      "die": 10
+    }
+  },
+  "steel_crab": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 16,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "run": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "windup": [
+        7,
+        8,
+        14,
+        8
+      ],
+      "sweep": [
+        15,
+        9,
+        0
+      ],
+      "die": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "fps": {
+      "idle": 5,
+      "run": 10,
+      "windup": 5,
+      "sweep": 12,
+      "die": 12
+    }
+  },
+  "chained_skeleton_npc": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 7,
+    "animations": {
+      "idle": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "talk": [
+        0,
+        2,
+        0
+      ],
+      "die": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "fps": {
+      "idle": 2,
+      "talk": 4,
+      "die": 8
+    }
+  },
+  "forget_me_not_skeleton": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 20,
+    "animations": {
+      "idle": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        0
+      ],
+      "attack": [
+        14,
+        15,
+        16,
+        0
+      ],
+      "die": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "summon": [
+        19,
+        18,
+        17,
+        0
+      ],
+      "recall": [
+        17,
+        18,
+        19
+      ]
+    },
+    "fps": {
+      "idle": 5,
+      "attack": 15,
+      "die": 12,
+      "summon": 10,
+      "recall": 10
+    }
+  },
+  "frozen_rat_king": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 1,
+    "animations": {
+      "idle": [
+        0
+      ]
+    },
+    "fps": {}
+  },
+  "forget_me_not": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 3,
+    "animations": {
+      "uncharged": [
+        0
+      ],
+      "charged": [
+        1
+      ],
+      "active": [
+        2
+      ]
+    },
+    "fps": {}
+  },
+  "forget_me_not_petal": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 1,
+    "animations": {
+      "icon": [
+        0
+      ]
+    },
+    "fps": {}
+  },
+  "frozen_skull": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 3,
+    "animations": {
+      "closed": [
+        0
+      ],
+      "dig": [
+        0,
+        1,
+        2
+      ],
+      "opened": [
+        2
+      ]
+    },
+    "fps": {
+      "dig": 6
+    }
+  },
+  "ice_chain": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 4,
+    "animations": {
+      "horizontal": [
+        0
+      ],
+      "vertical": [
+        1
+      ],
+      "diagonal_up": [
+        2
+      ],
+      "diagonal_down": [
+        3
+      ]
+    },
+    "fps": {}
+  },
+  "ice_traps": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 3,
+    "animations": {
+      "chill": [
+        0
+      ],
+      "freeze": [
+        1
+      ],
+      "shards": [
+        2
+      ]
+    },
+    "fps": {}
+  },
+  "icicle_fx": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 3,
+    "animations": {
+      "fall": [
+        0,
+        1,
+        2
+      ]
+    },
+    "fps": {
+      "fall": 12
+    }
+  },
+  "quest_darts": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "count": 3,
+    "animations": {
+      "frost": [
+        0
+      ],
+      "paralytic": [
+        1
+      ],
+      "hallucinogenic": [
+        2
+      ]
+    },
+    "fps": {}
+  }
+}

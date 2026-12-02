@@ -1,0 +1,87 @@
+{
+  "vanishing": {
+    "file": "vanishing.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 11,
+    "frames": 11,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt",
+      "vanish_0",
+      "vanish_1",
+      "vanish_2",
+      "vanish_3"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5,
+        0
+      ],
+      "hurt": [
+        6,
+        0
+      ],
+      "vanish": [
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "void_portal": {
+    "file": "void_portal.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 4,
+    "frames": 4,
+    "names": [
+      "pulse_0",
+      "pulse_1",
+      "pulse_2",
+      "pulse_3"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "void_statue": {
+    "file": "void_statue.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 2,
+    "frames": 2,
+    "names": [
+      "mob",
+      "item"
+    ],
+    "animations": {
+      "mob": [
+        0
+      ],
+      "item": [
+        1
+      ]
+    }
+  }
+}

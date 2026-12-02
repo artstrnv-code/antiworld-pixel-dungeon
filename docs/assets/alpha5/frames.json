@@ -1,0 +1,90 @@
+{
+  "rat_archer": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "sheet_width": 256,
+    "sheet_height": 16,
+    "frames": {
+      "idle_1": 0,
+      "idle_2": 1,
+      "run_1": 2,
+      "run_2": 3,
+      "run_3": 4,
+      "run_4": 5,
+      "run_5": 6,
+      "draw": 7,
+      "release": 8,
+      "recover": 9,
+      "hurt": 10,
+      "die_1": 11,
+      "die_2": 12,
+      "die_3": 13,
+      "die_4": 14
+    }
+  },
+  "rat_mage": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "sheet_width": 256,
+    "sheet_height": 16,
+    "frames": {
+      "idle_1": 0,
+      "idle_2": 1,
+      "run_1": 2,
+      "run_2": 3,
+      "run_3": 4,
+      "run_4": 5,
+      "run_5": 6,
+      "cast": 7,
+      "release": 8,
+      "recover": 9,
+      "hurt": 10,
+      "die_1": 11,
+      "die_2": 12,
+      "die_3": 13,
+      "die_4": 14
+    }
+  },
+  "multirat": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "sheet_width": 512,
+    "sheet_height": 16,
+    "frames": {
+      "idle_1": 0,
+      "idle_2": 1,
+      "run_1": 2,
+      "run_2": 3,
+      "run_3": 4,
+      "run_4": 5,
+      "run_5": 6,
+      "melee_windup": 7,
+      "melee_hit": 8,
+      "bow_draw": 9,
+      "bow_release": 10,
+      "magic_charge": 11,
+      "magic_release": 12,
+      "leap_prepare": 13,
+      "leap_air": 14,
+      "leap_land": 15,
+      "summon_raise": 16,
+      "summon_call": 17,
+      "vanish": 18,
+      "hurt": 19,
+      "die_1": 20,
+      "die_2": 21,
+      "die_3": 22
+    }
+  },
+  "items": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "sheet_width": 64,
+    "sheet_height": 16,
+    "frames": {
+      "rat_dream": 0,
+      "ice_shards": 1,
+      "superfrost": 2
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "base": "ALPHA 14.1",
+  "target": "ALPHA 15",
+  "files": [
+    {
+      "path": "ALPHA15_TEST_REPORT.md",
+      "before": null,
+      "after": "299c51ad132f8f98e9c89ae136836d5c914b384562a694861f932b11b019208d"
+    },
+    {
+      "path": "CHANGELOG_FORK.md",
+      "before": "074dfc8deb7dd5068bb0951a5ec8d4a16528430f1d2a6d587949088be354f8cc",
+      "after": "4a8a90834810cdd77b342478d49fd57b421b35efd465b706b1d75e12fa16746b"
+    },
+    {
+      "path": "TEST.ps1",
+      "before": "631b3fd1bc13464e64d955642825de9dd7b77f95d74219a2b63c9e843c67f8bd",
+      "after": "14999d57fb65a5d6c0085b2354b99da6b7d635a45cea60c976e437048e546d6d"
+    },
+    {
+      "path": "VERIFY_FORK.sh",
+      "before": "3d6ce80d53d1ad09431404d080dc71460a5091bb9d01dddb0a0dff3a09873fac",
+      "after": "7ea198a1969943b1b56835c8442d00513ce7ff21a3f20164d7d45921ba1d32d8"
+    },
+    {
+      "path": "build.gradle",
+      "before": "077bbad2c568dcc1b24bb842787f800324eea5bc3054ab954bb3f79ef4274222",
+      "after": "9eed3812c8ac567ff6c5aae046328c2e8fc315f6cdd0b8d28a44bf7dd51a5281"
+    },
+    {
+      "path": "core/src/main/assets/effects/barber_knife.png",
+      "before": null,
+      "after": "1c88288ac0323faf3e141160de573df033047913a2b0e0a9ba3db9dca6e653ee"
+    },
+    {
+      "path": "core/src/main/assets/environment/catacombs_source_matrix.png",
+      "before": null,
+      "after": "a9a60d66c3486c1c4d32eb5f3fb6c4132eb2d714c7528bfb9688aa552c5202b6"
+    },
+    {
+      "path": "core/src/main/assets/environment/tiles_barber_catacombs.png",
+      "before": null,
+      "after": "b46c52b1deddabf9d74d702ea04ca7a2ea922b411ca3449780f2ae2e955440db"
+    },
+    {
+      "path": "core/src/main/assets/messages/actors/actors.properties",
+      "before": "372d8a9cbab7d9b49caa316e3bf2439b8bb9a2053d9bba0c8af8261ac681a64c",
+      "after": "de0bf8858b24c6fe4eefd75840c2e10d93f43a2adeb26a494f374afb545b8de2"
+    },
+    {
+      "path": "core/src/main/assets/messages/actors/actors_ru.properties",
+      "before": "176e258436706059b6b94431e7c697488d4c55f556f95672e101cb17116151f7",
+      "after": "b9edb58c2abe8787a9510b8a117f32b6183a65b31c779e44cdd1dce4eb3e4e1c"
+    },
+    {
+      "path": "core/src/main/assets/messages/levels/levels.properties",
+      "before": "fc0772d8490a2bca39ed8a095c4c4f346e55a032fe697ea39af1351699fc6d86",
+      "after": "59de1669cc3835c5c6e4feff1ee4c2e35adb353fe0e2fd47323ea38c7739be41"
+    },
+    {
+      "path": "core/src/main/assets/messages/levels/levels_ru.properties",
+      "before": "4092b04bd517994b9c252f7de7cd772a78697b922685fa977e428dfcd1b3f1e1",
+      "after": "bee84e3e83153cd86fde93bcbddc256379973bfe276e6fee22aec979b653afb2"
+    },
+    {
+      "path": "core/src/main/assets/messages/misc/misc.properties",
+      "before": "6fa771f207856960309550e8761acf3c682a3b5cfb79839b03c1b8345bc90f89",
+      "after": "f35adefa9f92c8c92f985963426c48af9bee1b8c54b0b48d08d11152aa21aa3a"
+    },
+    {
+      "path": "core/src/main/assets/messages/misc/misc_ru.properties",
+      "before": "ebbb98fe7eb8339696efac2395bc71e89e8fa344df6b0568ce7c575f1fb01004",
+      "after": "cf0c01df9d9a9bdf9ca418c3f1af69bb3313d85d244e0d91dae297d2cd3b0c58"
+    },
+    {
+      "path": "core/src/main/assets/sprites/barber.png",
+      "before": null,
+      "after": "8469c369d40e1d00fc0426057c29a1a5505bf5e146083b410fa639bec336a7e6"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/Rankings.java",
+      "before": "aaec04ba12cb033931403155cfd15c5ca50d20fc577c8e5a0471da9d901c4d61",
+      "after": "9a388a362f5e88ad9bd73cd6d16aeddd035b6da3282581265f5fa99544bf6d6c"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/BarberBoss.java",
+      "before": null,
+      "after": "69e480967cf917f8b34436e78b1607b5db81bfb30a905c1baf779416197f8cb8"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/mobs/Mob.java",
+      "before": "c9a564b377a5cadfd98865c5a61541319db2f07249dcf85f7c0c2513373e4c59",
+      "after": "f23c62900091e8d289f303ebf5e05f4fcbf6b7acdae8770fdb7834cc5253adb6"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/content/BarberMemory.java",
+      "before": null,
+      "after": "ef2f7b3e82b01692d843e05ca8d501ab471f3ab7c098db0d19e052c38004d824"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/content/BarberRules.java",
+      "before": null,
+      "after": "a0ca650ad8ea68e0e9f7c9a5d96ced948dcd07e040684109f8791af69ab0d37f"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/content/CatacombContent.java",
+      "before": null,
+      "after": "9761d6317e018fbceb38bc21479d831fc398febff0cc8b54fa05c8184a9b207a"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/content/ContentBootstrap.java",
+      "before": "0835c2c35ae757c7fe0a49830308c195f85a29a7554c486c5f18de23e7a47f1a",
+      "after": "fadbc9345cfb5f624ab732c4d41fcc992e77c2b81a778260d5b7bd06a3177839"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/content/TenguItems.java",
+      "before": "872da6716ee975b7b2c688131418630aff2b8255accdd0cc0c04fde8a0ccea96",
+      "after": "4e456bffb9d66002cfb8c94c68a86de430cda626fb3036cc8ee68e9b7d1371bb"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/effects/BarberKnifeEffect.java",
+      "before": null,
+      "after": "6a7706f417ab6cc0d846541b58f3397d8c33da044c3209bceacb8c8a7aa79479"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/items/bombs/Bomb.java",
+      "before": "a94fa334b3a0d831776ad207fc1f5c626b4e998e33645043d2e90153907291b9",
+      "after": "e9c2ed2a2ba3d02990fe2c7f6504f700bca7710d95654ba1df91efd0619e3de0"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/BarberBossLevel.java",
+      "before": null,
+      "after": "e11849a4833b0bd2aa6d152d420b29b242f843b2d97994cb51f4f299180e9c6d"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/CatacombLayout.java",
+      "before": null,
+      "after": "99e0b321d082d93bee579ddc343e4f2052b9c4da86e0347820cb60360d661d85"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/CatacombLevel.java",
+      "before": null,
+      "after": "b2ce8c850cf8e17e13a6d12dbb01359b311e974069d0d61bcf4509ae29751f82"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/ForgeLevel.java",
+      "before": "79e20a3ad85f5683757c9c644548c0692c36750a61f147e11529a9682b755f07",
+      "after": "6a8766f661e170c115d7f459803a39428e0e170d97ef35181279bc3e4aa3525b"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/Level.java",
+      "before": "c4202ffdccd61dfc766bae0346df3b1e85fb627eec6f266e0c4165376d9b7e86",
+      "after": "0a1bf4079ae1f32dabdab417016000dd502876cd56564b2deeb7be7846b16e3a"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/levels/Terrain.java",
+      "before": "880d15d116b87a72ff6d3d8bc7ac4401632e87b7c8477b9a1891a27ac2efb010",
+      "after": "6929afb95ef0d702b6a0062abed53eee9e29555e85cadf82844f4f3252ccb7d4"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/scenes/GameScene.java",
+      "before": "7bb219c3fa5b3d6a2dcfecee6520400da6b98aecd163a70b2fead7c073d1d18d",
+      "after": "e4918cc5b89f6bca467476d7080e66d804c47ec6f7a00dce36b823d88676c9a7"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/BarberSprite.java",
+      "before": null,
+      "after": "b19dbdd4f7afe060d2077db324fcdb6145da1369604d0b60d65c398b0d5b5924"
+    },
+    {
+      "path": "core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/tiles/DungeonTerrainTilemap.java",
+      "before": "f01f7ee7a0fadcda8229addf08fce11f7b4546b737ab98f7e1a2c8babe474a00",
+      "after": "39fdc364305ac0343b86ce91adf1402d28153c95960edcee111c51926c8c9274"
+    },
+    {
+      "path": "docs/api/BARBER_CATACOMBS.md",
+      "before": null,
+      "after": "6d1fc6f6e44edd714b071018b059ab5889c2e3d5dfbf86870b96d0f6d0ea1837"
+    },
+    {
+      "path": "tests/alpha15/Alpha15Test.java",
+      "before": null,
+      "after": "bb6695a0e99bad2b02a8a09cde71f25f8003f95bed50ecdc98d15f6d5abbfda0"
+    },
+    {
+      "path": "tests/alpha15/run.ps1",
+      "before": null,
+      "after": "7b62e92523804da4bca628432be4fcd1246facda9fa1c21bd03c05f61ccf0c41"
+    },
+    {
+      "path": "tests/alpha15/run.sh",
+      "before": null,
+      "after": "32374c09238d6af4ee398bf10581e164823e270d35674a837f1676cb5ca61c39"
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+  "amalgam_snake": {
+    "file": "amalgam_snake.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 16,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "run": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        8,
+        9,
+        10,
+        9,
+        0
+      ],
+      "die": [
+        11,
+        12,
+        13,
+        15
+      ],
+      "hurt": [
+        14,
+        0
+      ]
+    },
+    "atlas_start": 0
+  },
+  "amalgam_thief": {
+    "file": "amalgam_thief.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 15,
+    "frames": 15,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "attack": [
+        10,
+        11,
+        12,
+        0
+      ],
+      "die": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        14
+      ],
+      "hurt": [
+        13,
+        0
+      ]
+    },
+    "atlas_start": 16
+  },
+  "amalgam_warlock": {
+    "file": "amalgam_warlock.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 13,
+    "frames": 13,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "attack": [
+        0,
+        5,
+        6
+      ],
+      "die": [
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "hurt": [
+        11,
+        0
+      ]
+    },
+    "atlas_start": 31
+  },
+  "amalgam_ghoul": {
+    "file": "amalgam_ghoul.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 16,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        0,
+        8,
+        9
+      ],
+      "crumple": [
+        0,
+        10,
+        11,
+        12
+      ],
+      "die": [
+        0,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "hurt": [
+        14,
+        0
+      ]
+    },
+    "atlas_start": 44
+  },
+  "amalgam_eye": {
+    "file": "amalgam_eye.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 12,
+    "frames": 12,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2
+      ],
+      "run": [
+        5,
+        6
+      ],
+      "charge": [
+        3,
+        4
+      ],
+      "attack": [
+        4,
+        3
+      ],
+      "die": [
+        7,
+        8,
+        9,
+        11
+      ],
+      "hurt": [
+        10,
+        0
+      ]
+    },
+    "atlas_start": 60
+  },
+  "amalgam_ghost": {
+    "file": "amalgam_ghost.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 10,
+    "frames": 10,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        0,
+        1
+      ],
+      "attack": [
+        0,
+        2,
+        3
+      ],
+      "die": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "hurt": [
+        8,
+        0
+      ]
+    },
+    "atlas_start": 72
+  },
+  "amalgam_bee": {
+    "file": "amalgam_bee.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 13,
+    "frames": 13,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2
+      ],
+      "run": [
+        0,
+        1,
+        2
+      ],
+      "attack": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "die": [
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "hurt": [
+        11,
+        0
+      ]
+    },
+    "atlas_start": 82
+  },
+  "you_warrior": {
+    "file": "you_warrior.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 23,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        13,
+        14,
+        15,
+        0
+      ],
+      "cast": [
+        16,
+        17,
+        16,
+        17
+      ],
+      "leap": [
+        18
+      ],
+      "hurt": [
+        21,
+        22,
+        0
+      ],
+      "die": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "atlas_start": 95
+  },
+  "you_mage": {
+    "file": "you_mage.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 23,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        13,
+        14,
+        15,
+        0
+      ],
+      "cast": [
+        16,
+        17,
+        16,
+        17
+      ],
+      "leap": [
+        18
+      ],
+      "hurt": [
+        21,
+        22,
+        0
+      ],
+      "die": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "atlas_start": 118
+  },
+  "you_rogue": {
+    "file": "you_rogue.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 23,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        13,
+        14,
+        15,
+        0
+      ],
+      "cast": [
+        16,
+        17,
+        16,
+        17
+      ],
+      "leap": [
+        18
+      ],
+      "hurt": [
+        21,
+        22,
+        0
+      ],
+      "die": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "atlas_start": 141
+  },
+  "you_huntress": {
+    "file": "you_huntress.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 23,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        13,
+        14,
+        15,
+        0
+      ],
+      "cast": [
+        16,
+        17,
+        16,
+        17
+      ],
+      "leap": [
+        18
+      ],
+      "hurt": [
+        21,
+        22,
+        0
+      ],
+      "die": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "atlas_start": 164
+  },
+  "you_duelist": {
+    "file": "you_duelist.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 23,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        13,
+        14,
+        15,
+        0
+      ],
+      "cast": [
+        16,
+        17,
+        16,
+        17
+      ],
+      "leap": [
+        18
+      ],
+      "hurt": [
+        21,
+        22,
+        0
+      ],
+      "die": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "atlas_start": 187
+  },
+  "you_cleric": {
+    "file": "you_cleric.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 23,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        13,
+        14,
+        15,
+        0
+      ],
+      "cast": [
+        16,
+        17,
+        16,
+        17
+      ],
+      "leap": [
+        18
+      ],
+      "hurt": [
+        21,
+        22,
+        0
+      ],
+      "die": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "atlas_start": 210
+  },
+  "you_phase2": {
+    "file": "you_phase2.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 10,
+    "frames": 10,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "run": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "attack": [
+        2,
+        3,
+        1
+      ],
+      "hurt_ripple": [
+        4,
+        5,
+        0
+      ],
+      "hurt_eyes": [
+        6,
+        0
+      ],
+      "hurt_teeth": [
+        7,
+        0
+      ],
+      "die": [
+        8,
+        9
+      ]
+    },
+    "atlas_start": 233
+  },
+  "mirror_tiles": {
+    "file": "mirror_tiles.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 8,
+    "frames": 22,
+    "animations": {},
+    "tiles": {
+      "0": "floor",
+      "1": "floor_glint",
+      "2": "floor_cracked",
+      "3": "wall",
+      "4": "wall_cracked",
+      "5": "chasm",
+      "6": "chasm_corner_ne",
+      "7": "chasm_corner_nw",
+      "8": "chasm_corner_sw",
+      "9": "chasm_corner_se",
+      "10": "door_closed",
+      "11": "door_open",
+      "12": "entrance_mirror",
+      "13": "shards",
+      "14": "stairs",
+      "15": "water",
+      "16": "ledge_n",
+      "17": "ledge_w",
+      "18": "ledge_s",
+      "19": "ledge_e",
+      "20": "door_locked",
+      "21": "floor_plain"
+    },
+    "atlas_start": 243
+  },
+  "entrance_mirror": {
+    "file": "entrance_mirror.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 3,
+    "frames": 3,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    "atlas_start": 265
+  }
+}
