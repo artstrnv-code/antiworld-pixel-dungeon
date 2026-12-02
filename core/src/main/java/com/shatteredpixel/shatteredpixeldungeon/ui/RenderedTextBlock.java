@@ -156,6 +156,8 @@ public class RenderedTextBlock extends Component {
 		layout();
 	}
 
+	public float zoom(){return zoom;}
+
 	public synchronized void zoom(float zoom){
 		this.zoom = zoom;
 		for (RenderedText word : words) {

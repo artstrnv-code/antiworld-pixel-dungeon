@@ -108,12 +108,15 @@ public class InterlevelScene extends PixelScene {
 	private IconButton btnHideStory;
 	
 	private static Thread thread;
-	private static Exception error = null;
+	private static volatile Exception error = null;
 	private float waitingTime;
 
 	public static int lastRegion = -1;
 
 	private RectF insets;
+    public static String pendingRegionIntro;
+    private boolean nativeStoryCandidate, loadingComplete;
+    private Image storyFade;
 
 	{
 		inGameScene = true;
@@ -122,6 +125,7 @@ public class InterlevelScene extends PixelScene {
 	@Override
 	public void create() {
 		super.create();
+        pendingRegionIntro = null;
 		
 		String loadingAsset;
 		int loadingDepth;
@@ -278,136 +282,9 @@ public class InterlevelScene extends PixelScene {
 		align(loadingText);
 		add(loadingText);
 
-		if (mode == Mode.DESCEND && lastRegion <= 5 && !DeviceCompat.isDebug()){
-			if (Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1)){
-					storyMessage = PixelScene.renderTextBlock(Document.INTROS.pageBody(region), 6);
-					storyMessage.maxWidth( PixelScene.landscape() ? 180 : 125);
-					storyMessage.setPos(insets.left+(w-storyMessage.width())/2f, insets.top+(h-storyMessage.height())/2f);
-
-					storyBG = new ShadowBox();
-					storyBG.boxRect(storyMessage.left()-10, storyMessage.top()-10, storyMessage.width()+20, storyMessage.height()+20);
-					storyBG.alpha(0.8f);
-					add(storyBG);
-					add(storyMessage);
-
-					btnContinue = new StyledButton(Chrome.Type.TOAST_TR, Messages.get(InterlevelScene.class, "continue"), 9){
-						@Override
-						protected void onClick() {
-							phase = Phase.FADE_OUT;
-							timeLeft = fadeTime;
-
-							btnContinue.enable(false);
-							Document.INTROS.readPage(region);
-						}
-					};
-					btnContinue.icon(Icons.STAIRS.get());
-					btnContinue.setSize(btnContinue.reqWidth()+10, 22);
-					btnContinue.visible = false;
-					btnContinue.enable(false);
-
-					KeyEvent.addKeyListener(new Signal.Listener<KeyEvent>() {
-						@Override
-						public boolean onSignal(KeyEvent keyEvent) {
-							if (!keyEvent.pressed && btnContinue.active){
-								if (btnHideStory.active && !btnHideStory.icon().visible){
-									btnHideStory.setRect(btnContinue.right()+2, btnContinue.top(), 20, 21);
-									align(btnHideStory);
-									btnHideStory.icon().visible = true;
-									btnHideStory.parent.add(new Tweener(parent, 0.5f) {
-										@Override
-										protected void updateValues(float progress) {
-											float uiAlpha = progress;
-											btnContinue.alpha(uiAlpha);
-											storyBG.alpha(uiAlpha*0.8f);
-											storyMessage.alpha(uiAlpha);
-											btnHideStory.icon().alpha(uiAlpha);
-											loadingText.alpha(uiAlpha);
-											im.am = uiAlpha;
-										}
-									});
-								} else {
-									phase = Phase.FADE_OUT;
-									timeLeft = fadeTime;
-									btnContinue.enable(false);
-									Document.INTROS.readPage(region);
-								}
-								return true;
-							}
-							return false;
-						}
-					});
-
-					btnContinue.setPos(insets.left + (w - btnContinue.width())/2f, storyMessage.bottom()+10);
-					add(btnContinue);
-
-					btnHideStory = new IconButton(Icons.CHEVRON.get()){
-						@Override
-						protected void onClick() {
-							if (btnContinue.alpha() != 0 && btnContinue.alpha() != 1){
-								return;
-							}
-							if (icon.visible) {
-								enable(false);
-								//button is effectively screen-sized, but invisible
-								parent.add(new Tweener(parent, 0.5f) {
-									@Override
-									protected void updateValues(float progress) {
-										float uiAlpha = 1 - progress;
-										btnContinue.alpha(uiAlpha);
-										storyBG.alpha(uiAlpha * 0.8f);
-										storyMessage.alpha(uiAlpha);
-										icon.alpha(uiAlpha);
-										loadingText.alpha(uiAlpha);
-										im.am = uiAlpha;
-									}
-
-									@Override
-									protected void onComplete() {
-										super.onComplete();
-										setRect(0, 0, Camera.main.width, Camera.main.height);
-										enable(true);
-										icon.visible = false;
-									}
-								});
-							} else {
-								setRect(btnContinue.right()+2, btnContinue.top(), 20, 21);
-								align(this);
-								icon.visible = true;
-								parent.add(new Tweener(parent, 0.5f) {
-									@Override
-									protected void updateValues(float progress) {
-										float uiAlpha = progress;
-										btnContinue.alpha(uiAlpha);
-										storyBG.alpha(uiAlpha*0.8f);
-										storyMessage.alpha(uiAlpha);
-										icon.alpha(uiAlpha);
-										loadingText.alpha(uiAlpha);
-										im.am = uiAlpha;
-									}
-								});
-							}
-						}
-
-						@Override
-						protected void onPointerDown() {
-							if (icon.visible) {
-								super.onPointerDown();
-							}
-						}
-					};
-					btnHideStory.icon().originToCenter();
-					btnHideStory.icon().angle = 180f;
-					btnHideStory.setRect(btnContinue.right()+2, btnContinue.top(), 20, 21);
-					align(btnHideStory);
-					btnHideStory.enable(false);
-					add(btnHideStory);
-
-					btnContinue.alpha(0);
-					storyBG.alpha(0);
-					storyMessage.alpha(0);
-					btnHideStory.icon().alpha(0);
-			}
-		}
+        storyFade = im;
+        nativeStoryCandidate = mode == Mode.DESCEND && lastRegion <= 5 && !DeviceCompat.isDebug()
+                && (Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1));
 
 		phase = Phase.FADE_IN;
 		timeLeft = fadeTime;
@@ -454,11 +331,6 @@ public class InterlevelScene extends PixelScene {
 						
 					}
 
-					synchronized (thread) {
-						if (phase == Phase.STATIC && error == null) {
-							afterLoading();
-						}
-					}
 				}
 			};
 			thread.start();
@@ -477,7 +349,7 @@ public class InterlevelScene extends PixelScene {
 			waitingTime += Game.elapsed;
 		}
 
-		if (mode != Mode.FALL && dots != Math.ceil(waitingTime / ((2*fadeTime)/3f))) {
+		if (fadeTime > 0 && mode != Mode.FALL && dots != Math.ceil(waitingTime / ((2*fadeTime)/3f))) {
 			String text = Messages.get(Mode.class, mode.name());
 			dots = (int)Math.ceil(waitingTime / ((2*fadeTime)/3f))%3;
 			switch (dots){
@@ -518,7 +390,7 @@ public class InterlevelScene extends PixelScene {
 			loadingText.alpha( Math.min(1, timeLeft+0.333f) );
 
 			if (btnContinue != null){
-				btnContinue.alpha((timeLeft/fadeTime));
+				btnContinue.alpha(fadeTime > 0 ? Math.max(0, timeLeft/fadeTime) : 0);
 				storyMessage.alpha(btnContinue.alpha());
 				storyBG.alpha(btnContinue.alpha()*0.8f);
 				btnHideStory.icon().alpha(btnContinue.alpha());
@@ -533,6 +405,7 @@ public class InterlevelScene extends PixelScene {
 			break;
 			
 		case STATIC:
+            if (!loadingComplete && thread != null && !thread.isAlive() && error == null) afterLoading();
 
 			if (btnContinue != null && textFadingIn) {
 				btnContinue.alpha(Math.min(1, btnContinue.alpha() + Game.elapsed));
@@ -610,7 +483,148 @@ public class InterlevelScene extends PixelScene {
 		}
 	}
 
-	private void afterLoading(){
+	private void createStory(String body, final int region) {
+        int w = (int)(Camera.main.width - insets.left - insets.right);
+        int h = (int)(Camera.main.height - insets.top - insets.bottom);
+		storyMessage = PixelScene.renderTextBlock(body, 6);
+		storyMessage.maxWidth( PixelScene.landscape() ? 180 : 125);
+		storyMessage.setPos(insets.left+(w-storyMessage.width())/2f, insets.top+(h-storyMessage.height())/2f);
+
+		storyBG = new ShadowBox();
+		storyBG.boxRect(storyMessage.left()-10, storyMessage.top()-10, storyMessage.width()+20, storyMessage.height()+20);
+		storyBG.alpha(0.8f);
+		add(storyBG);
+		add(storyMessage);
+
+		btnContinue = new StyledButton(Chrome.Type.TOAST_TR, Messages.get(InterlevelScene.class, "continue"), 9){
+			@Override
+			protected void onClick() {
+				phase = Phase.FADE_OUT;
+				timeLeft = fadeTime;
+
+				btnContinue.enable(false);
+				if (region > 0) Document.INTROS.readPage(region);
+			}
+		};
+		btnContinue.icon(Icons.STAIRS.get());
+		btnContinue.setSize(btnContinue.reqWidth()+10, 22);
+		btnContinue.visible = false;
+		btnContinue.enable(false);
+
+		KeyEvent.addKeyListener(new Signal.Listener<KeyEvent>() {
+			@Override
+			public boolean onSignal(KeyEvent keyEvent) {
+				if (!keyEvent.pressed && btnContinue.active){
+					if (btnHideStory.active && !btnHideStory.icon().visible){
+						btnHideStory.setRect(btnContinue.right()+2, btnContinue.top(), 20, 21);
+						align(btnHideStory);
+						btnHideStory.icon().visible = true;
+						btnHideStory.parent.add(new Tweener(parent, 0.5f) {
+							@Override
+							protected void updateValues(float progress) {
+								float uiAlpha = progress;
+								btnContinue.alpha(uiAlpha);
+								storyBG.alpha(uiAlpha*0.8f);
+								storyMessage.alpha(uiAlpha);
+								btnHideStory.icon().alpha(uiAlpha);
+								loadingText.alpha(uiAlpha);
+								storyFade.am = uiAlpha;
+							}
+						});
+					} else {
+						phase = Phase.FADE_OUT;
+						timeLeft = fadeTime;
+						btnContinue.enable(false);
+						if (region > 0) Document.INTROS.readPage(region);
+					}
+					return true;
+				}
+				return false;
+			}
+		});
+
+		btnContinue.setPos(insets.left + (w - btnContinue.width())/2f, storyMessage.bottom()+10);
+		add(btnContinue);
+
+		btnHideStory = new IconButton(Icons.CHEVRON.get()){
+			@Override
+			protected void onClick() {
+				if (btnContinue.alpha() != 0 && btnContinue.alpha() != 1){
+					return;
+				}
+				if (icon.visible) {
+					enable(false);
+					//button is effectively screen-sized, but invisible
+					parent.add(new Tweener(parent, 0.5f) {
+						@Override
+						protected void updateValues(float progress) {
+							float uiAlpha = 1 - progress;
+							btnContinue.alpha(uiAlpha);
+							storyBG.alpha(uiAlpha * 0.8f);
+							storyMessage.alpha(uiAlpha);
+							icon.alpha(uiAlpha);
+							loadingText.alpha(uiAlpha);
+							storyFade.am = uiAlpha;
+						}
+
+						@Override
+						protected void onComplete() {
+							super.onComplete();
+							setRect(0, 0, Camera.main.width, Camera.main.height);
+							enable(true);
+							icon.visible = false;
+						}
+					});
+				} else {
+					setRect(btnContinue.right()+2, btnContinue.top(), 20, 21);
+					align(this);
+					icon.visible = true;
+					parent.add(new Tweener(parent, 0.5f) {
+						@Override
+						protected void updateValues(float progress) {
+							float uiAlpha = progress;
+							btnContinue.alpha(uiAlpha);
+							storyBG.alpha(uiAlpha*0.8f);
+							storyMessage.alpha(uiAlpha);
+							icon.alpha(uiAlpha);
+							loadingText.alpha(uiAlpha);
+							storyFade.am = uiAlpha;
+						}
+					});
+				}
+			}
+
+			@Override
+			protected void onPointerDown() {
+				if (icon.visible) {
+					super.onPointerDown();
+				}
+			}
+		};
+		btnHideStory.icon().originToCenter();
+		btnHideStory.icon().angle = 180f;
+		btnHideStory.setRect(btnContinue.right()+2, btnContinue.top(), 20, 21);
+		align(btnHideStory);
+		btnHideStory.enable(false);
+		add(btnHideStory);
+
+		btnContinue.alpha(0);
+		storyBG.alpha(0);
+		storyMessage.alpha(0);
+		btnHideStory.icon().alpha(0);
+    }
+
+    private void afterLoading(){
+        if (loadingComplete) return;
+        loadingComplete = true;
+        String custom = com.shatteredpixel.shatteredpixeldungeon.content.RegionIntroAPI.region(Dungeon.level);
+        if (pendingRegionIntro != null) {
+            createStory(com.shatteredpixel.shatteredpixeldungeon.content.RegionIntroAPI.text(pendingRegionIntro), -1);
+        } else if (custom == null && Dungeon.branch == 0 && nativeStoryCandidate) {
+            int region = (Dungeon.depth + 4) / 5;
+            if (region >= 1 && region <= 5) createStory(Document.INTROS.pageBody(region), region);
+        }
+        pendingRegionIntro = null;
 		if (btnContinue != null){
 			btnContinue.visible = true;
 			float alpha = btnContinue.alpha();

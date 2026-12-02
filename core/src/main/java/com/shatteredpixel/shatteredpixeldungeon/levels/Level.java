@@ -330,7 +330,8 @@ public abstract class Level implements Bundlable {
 		
 		createMobs();
 		createItems();
-        if(!(this instanceof CatacombLevel)){
+        com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.afterGeneration(this);
+        if(!(this instanceof CatacombLevel)&&!(this instanceof GardenersTowerLevel)){
             com.shatteredpixel.shatteredpixeldungeon.content.Alpha81.afterGeneration(this);
             com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.afterGeneration(this);
             com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.afterGeneration(this);
@@ -375,6 +376,7 @@ public abstract class Level implements Bundlable {
 			}
 		}
 		createMobs();
+        com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.completeGroups(this);
 	}
 
 	public void playLevelMusic(){
@@ -791,7 +793,7 @@ public abstract class Level implements Bundlable {
 	public boolean spawnMob(int disLimit){
 		PathFinder.buildDistanceMap(Dungeon.hero.pos, BArray.or(passable, avoid, null));
 
-		Mob mob = createMob();
+		Mob mob = com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.replace(this, createMob());
 
 		rollForChampion(mob);
 		if (mob.state != mob.PASSIVE) {
@@ -804,6 +806,7 @@ public abstract class Level implements Bundlable {
 		} while ((mob.pos == -1 || PathFinder.distance[mob.pos] < disLimit) && tries > 0);
 
 		if (Dungeon.hero.isAlive() && mob.pos != -1 && PathFinder.distance[mob.pos] >= disLimit) {
+			if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.HardMobs.GnollConvict && !com.shatteredpixel.shatteredpixeldungeon.content.LinkedMobAPI.complete(this,(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.HardMobs.GnollConvict)mob,true)) return false;
 			GameScene.add( mob );
 			if (!mob.buffs(ChampionEnemy.class).isEmpty()){
 				GLog.w(Messages.get(ChampionEnemy.class, "warn"));

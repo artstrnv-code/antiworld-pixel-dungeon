@@ -1,0 +1,524 @@
+{
+  "drowned_rat": {
+    "file": "core/src/main/assets/sprites/drowned_rat.png",
+    "matrix": "drowned_rat_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 15,
+    "frames": 15,
+    "display_name_ru": "Крыса-утопленник",
+    "animations": {
+      "idle": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "run": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "attack": [
+        2,
+        3,
+        4,
+        5,
+        0
+      ],
+      "die": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "source": "SPD sprites/rat.png; RatSprite.java",
+    "notes": "Ванильные кадры, болотная палитра и желтоватый глаз."
+  },
+  "settling_snail": {
+    "file": "core/src/main/assets/sprites/settling_snail.png",
+    "matrix": "settling_snail_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 7,
+    "frames": 7,
+    "display_name_ru": "Улитка",
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "hurt": [
+        4
+      ],
+      "die": [
+        5,
+        6
+      ]
+    },
+    "source": "APD ALPHA19 snail.png",
+    "notes": "Точная копия кадров существующей улитки; при интеграции можно использовать исходный ресурс."
+  },
+  "slimy_snail": {
+    "file": "core/src/main/assets/sprites/slimy_snail.png",
+    "matrix": "slimy_snail_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 7,
+    "frames": 7,
+    "display_name_ru": "Осклизлая улитка",
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "hurt": [
+        4
+      ],
+      "die": [
+        5,
+        6
+      ]
+    },
+    "source": "APD ALPHA19 snail.png",
+    "notes": "Изменена палитра, добавлены капли едкой слизи."
+  },
+  "gnoll_skeleton": {
+    "file": "core/src/main/assets/sprites/gnoll_skeleton.png",
+    "matrix": "gnoll_skeleton_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 17,
+    "frames": 17,
+    "display_name_ru": "Скелет гнолла",
+    "animations": {
+      "idle": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        3
+      ],
+      "run": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "attack": [
+        14,
+        15,
+        16
+      ],
+      "die": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "source": "SPD sprites/skeleton.png; sprites/gnoll.png (reference)",
+    "notes": "Костяк ванильного скелета, изменённые уши и морда."
+  },
+  "sewage_slime": {
+    "file": "core/src/main/assets/sprites/sewage_slime.png",
+    "matrix": "sewage_slime_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 8,
+    "frames": 8,
+    "display_name_ru": "Слизень из г.",
+    "animations": {
+      "idle": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "run": [
+        0,
+        2,
+        3,
+        3,
+        2,
+        0
+      ],
+      "attack": [
+        2,
+        3,
+        4,
+        6,
+        5
+      ],
+      "die": [
+        0,
+        5,
+        6,
+        7
+      ]
+    },
+    "source": "SPD sprites/slime.png; SlimeSprite.java",
+    "notes": "Ванильная анимация, коричневая палитра."
+  },
+  "leukocyte": {
+    "file": "core/src/main/assets/sprites/leukocyte.png",
+    "matrix": "leukocyte_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "display_name_ru": "Лейкоцит",
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5,
+        0
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "source": "Original APD pixel matrices",
+    "notes": "Ручная базовая матрица, промежуточные кадры — дискретные деформации."
+  },
+  "phagocyte": {
+    "file": "core/src/main/assets/sprites/phagocyte.png",
+    "matrix": "phagocyte_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "display_name_ru": "Фагоцит",
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5,
+        0
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "source": "Original APD pixel matrices",
+    "notes": "Ручная базовая матрица, промежуточные кадры — дискретные деформации."
+  },
+  "red_blood_cell": {
+    "file": "core/src/main/assets/sprites/red_blood_cell.png",
+    "matrix": "red_blood_cell_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "display_name_ru": "Красная кровяная клетка",
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5,
+        0
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "source": "Original APD pixel matrices",
+    "notes": "Ручная базовая матрица, промежуточные кадры — дискретные деформации."
+  },
+  "atp_molecule": {
+    "file": "core/src/main/assets/sprites/atp_molecule.png",
+    "matrix": "atp_molecule_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "display_name_ru": "Молекула АТФ",
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5,
+        0
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "source": "Original APD pixel matrices",
+    "notes": "Ручная базовая матрица, промежуточные кадры — дискретные деформации."
+  },
+  "virus": {
+    "file": "core/src/main/assets/sprites/virus.png",
+    "matrix": "virus_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "display_name_ru": "Вирус",
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5,
+        0
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "source": "Original APD pixel matrices",
+    "notes": "Ручная базовая матрица, промежуточные кадры — дискретные деформации."
+  },
+  "tiles_settling_tanks": {
+    "file": "core/src/main/assets/environment/tiles_settling_tanks.png",
+    "matrix": "tiles_settling_tanks_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 512,
+    "source": "SPD environment/tiles_sewers.png",
+    "type": "terrain_atlas",
+    "notes": "Исходные индексы тайлов сохранены; техническая болотная палитра."
+  },
+  "tiles_pulsating_place": {
+    "file": "core/src/main/assets/environment/tiles_pulsating_place.png",
+    "matrix": "tiles_pulsating_place_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 16,
+    "frames": 512,
+    "source": "SPD environment/tiles_halls.png",
+    "type": "terrain_atlas",
+    "notes": "Индексы ванильного атласа сохранены; органические поверхности, прожилки на полу."
+  },
+  "settling_sludge": {
+    "file": "core/src/main/assets/environment/settling_sludge.png",
+    "matrix": "settling_sludge_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 4,
+    "frames": 4,
+    "source": "Original APD pixel matrices",
+    "type": "surface_strip",
+    "variants": 4,
+    "notes": "Отдельные тайлы; семантика поверхности определяется будущим кодом."
+  },
+  "settling_bridge": {
+    "file": "core/src/main/assets/environment/settling_bridge.png",
+    "matrix": "settling_bridge_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 4,
+    "frames": 4,
+    "source": "Original APD pixel matrices",
+    "type": "surface_strip",
+    "variants": 4,
+    "notes": "Отдельные тайлы; семантика поверхности определяется будущим кодом."
+  },
+  "pulsating_blood": {
+    "file": "core/src/main/assets/environment/pulsating_blood.png",
+    "matrix": "pulsating_blood_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 4,
+    "frames": 4,
+    "source": "Original APD pixel matrices",
+    "type": "surface_strip",
+    "variants": 4,
+    "notes": "Отдельные тайлы; семантика поверхности определяется будущим кодом."
+  },
+  "pulsating_flesh": {
+    "file": "core/src/main/assets/environment/pulsating_flesh.png",
+    "matrix": "pulsating_flesh_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 4,
+    "frames": 4,
+    "source": "Original APD pixel matrices",
+    "type": "surface_strip",
+    "variants": 4,
+    "notes": "Отдельные тайлы; семантика поверхности определяется будущим кодом."
+  },
+  "pulsating_wall": {
+    "file": "core/src/main/assets/environment/pulsating_wall.png",
+    "matrix": "pulsating_wall_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 4,
+    "frames": 4,
+    "source": "Original APD pixel matrices",
+    "type": "surface_strip",
+    "variants": 4,
+    "notes": "Отдельные тайлы; семантика поверхности определяется будущим кодом."
+  },
+  "caustic_slime_icon": {
+    "file": "core/src/main/assets/interfaces/caustic_slime_icon.png",
+    "matrix": "caustic_slime_icon_matrix.json",
+    "frame_width": 8,
+    "frame_height": 8,
+    "columns": 1,
+    "frames": 1,
+    "source": "Original APD pixel matrix",
+    "type": "buff_icon"
+  },
+  "caustic_slime_icon_large": {
+    "file": "core/src/main/assets/interfaces/caustic_slime_icon_large.png",
+    "matrix": "caustic_slime_icon_large_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "source": "Original APD pixel matrix",
+    "type": "buff_icon_large"
+  },
+  "emotional_damage_icon": {
+    "file": "core/src/main/assets/interfaces/emotional_damage_icon.png",
+    "matrix": "emotional_damage_icon_matrix.json",
+    "frame_width": 8,
+    "frame_height": 8,
+    "columns": 1,
+    "frames": 1,
+    "source": "Original APD pixel matrix",
+    "type": "buff_icon"
+  },
+  "emotional_damage_icon_large": {
+    "file": "core/src/main/assets/interfaces/emotional_damage_icon_large.png",
+    "matrix": "emotional_damage_icon_large_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "source": "Original APD pixel matrix",
+    "type": "buff_icon_large"
+  },
+  "marked_icon": {
+    "file": "core/src/main/assets/interfaces/marked_icon.png",
+    "matrix": "marked_icon_matrix.json",
+    "frame_width": 8,
+    "frame_height": 8,
+    "columns": 1,
+    "frames": 1,
+    "source": "Original APD pixel matrix",
+    "type": "buff_icon"
+  },
+  "marked_icon_large": {
+    "file": "core/src/main/assets/interfaces/marked_icon_large.png",
+    "matrix": "marked_icon_large_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "source": "Original APD pixel matrix",
+    "type": "buff_icon_large"
+  },
+  "unlock_settling_tanks": {
+    "file": "core/src/main/assets/interfaces/unlock_settling_tanks.png",
+    "matrix": "unlock_settling_tanks_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "source": "Original APD pixel matrix",
+    "type": "unlock_icon"
+  },
+  "unlock_pulsating_place": {
+    "file": "core/src/main/assets/interfaces/unlock_pulsating_place.png",
+    "matrix": "unlock_pulsating_place_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "source": "Original APD pixel matrix",
+    "type": "unlock_icon"
+  },
+  "leukocyte_cloud": {
+    "file": "core/src/main/assets/environment/leukocyte_cloud.png",
+    "matrix": "leukocyte_cloud_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 4,
+    "frames": 4,
+    "source": "Original APD pixel matrices",
+    "type": "effect_strip"
+  },
+  "pulsating_warning": {
+    "file": "core/src/main/assets/environment/pulsating_warning.png",
+    "matrix": "pulsating_warning_matrix.json",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 4,
+    "frames": 4,
+    "source": "Original APD pixel matrices",
+    "type": "effect_strip"
+  }
+}

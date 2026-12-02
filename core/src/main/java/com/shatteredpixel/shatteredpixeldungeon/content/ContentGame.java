@@ -207,8 +207,25 @@ public final class ContentGame {
                 Collections.unmodifiableMap(copy), RouteRegistry.always()));
         copy.forEach((floor, cls) -> variantClasses.put(cls, floor));
     }
+    /** DEV only: choose an ungenerated region's variant without modifying profile unlocks. */
+    public static boolean debugSelectRegion(int depth,int branch,String id) {
+        if (!com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.available()
+                || !Dungeon.debugRun || Dungeon.daily || Dungeon.dailyReplay || !run.enabled() || branch!=0) return false;
+        var floor=RouteGame.floor(depth,branch);
+        var variant=regionVariants.entry(id);
+        if(floor==null || variant==null || !variant.pool.equals(floor.region) || !variant.value.containsKey(floor.id)) return false;
+        if(regionVariantSelected(id)) return true;
+        for(var f:RouteGame.floors()) if(f.address.branch==0 && f.region.equals(floor.region)
+                && Dungeon.levelHasBeenGenerated(f.address.depth,0)) return false;
+        for(var e:regionVariants.entries()) if(e.pool.equals(floor.region) && run.used("debug.region."+e.id)) return false;
+        run.consume("debug.region."+id);
+        return true;
+    }
     private static ContentRegistry.Entry<Map<String,Class<? extends Level>>,RouteRegistry.Context> regionChoice(String region) {
         if (!run.enabled()) return null;
+        if (Dungeon.debugRun && com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.available()) {
+            for (var entry : regionVariants.entries()) if(entry.pool.equals(region) && run.used("debug.region."+entry.id)) return entry;
+        }
         // Old saves keep their original set of region variants after a content update.
         if (region.equals("sewers") && run.used("region.force.native")) return null;
         var options = regionVariants.eligible(region, context, run::unlocked, e -> run.used("region.available." + e.id));

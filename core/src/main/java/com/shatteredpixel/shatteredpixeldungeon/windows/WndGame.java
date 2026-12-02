@@ -62,6 +62,13 @@ public class WndGame extends Window {
 		curBtn.icon(Icons.get(Icons.PREFS));
 
         
+        if (com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.available()
+                && Dungeon.hero != null && Dungeon.hero.isAlive() && !Dungeon.daily && !Dungeon.dailyReplay) {
+            addButton(new RedButton(Messages.get(WndForkDebug.class, "title")) {
+                @Override protected void onClick() { hide(); WndForkDebug.open(); }
+            });
+        }
+
 		// Challenges window
 		if (Dungeon.challenges > 0) {
 			addButton( curBtn = new RedButton( Messages.get(this, "challenges") ) {

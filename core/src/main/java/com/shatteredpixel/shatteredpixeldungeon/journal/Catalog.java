@@ -169,6 +169,8 @@ public enum Catalog {
 		}
 	}
 
+    public static void registerFork(Catalog category,Class<?> c){for(Catalog existing:values())if(existing.seen.containsKey(c))return;category.addItems(c);}
+
 	public String title(){
 		return Messages.get(this, name() + ".title");
 	}

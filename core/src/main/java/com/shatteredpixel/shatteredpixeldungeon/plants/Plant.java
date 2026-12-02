@@ -60,6 +60,7 @@ public abstract class Plant implements Bundlable {
 	public void trigger(){
 
 		Char ch = Actor.findChar(pos);
+        if(ch==Dungeon.hero && Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel && com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel.symbiosis() && (this instanceof Firebloom||this instanceof Blindweed||this instanceof Sorrowmoss||this instanceof Stormvine||this instanceof Icecap||this instanceof Devilberry))return;
 
 		if (ch instanceof Hero){
 			((Hero) ch).interrupt();

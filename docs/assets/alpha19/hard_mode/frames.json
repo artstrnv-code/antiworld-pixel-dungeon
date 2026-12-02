@@ -1,0 +1,851 @@
+{
+  "snail": {
+    "file": "snail.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 7,
+    "frames": 7,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "hurt": [
+        4
+      ],
+      "die": [
+        5,
+        6
+      ]
+    },
+    "display_name_ru": "Улитка",
+    "style": "crawl"
+  },
+  "nightmare_ant": {
+    "file": "nightmare_ant.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Кошмарный муравей",
+    "style": "crawl"
+  },
+  "gaunt_albino_rat": {
+    "file": "gaunt_albino_rat.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Осунувшаяся крыса-альбинос",
+    "style": "crawl"
+  },
+  "snowball": {
+    "file": "snowball.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 7,
+    "frames": 7,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "hurt": [
+        4
+      ],
+      "die": [
+        5,
+        6
+      ]
+    },
+    "display_name_ru": "Снежный ком",
+    "style": "roll"
+  },
+  "gnoll_convict": {
+    "file": "gnoll_convict.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Гнолл-каторжник",
+    "style": "walk"
+  },
+  "sleeping_guard": {
+    "file": "sleeping_guard.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 11,
+    "frames": 11,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1",
+      "sleep_0",
+      "sleep_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ],
+      "sleep": [
+        9,
+        10
+      ]
+    },
+    "display_name_ru": "Спящий стражник",
+    "style": "heavy"
+  },
+  "imp": {
+    "file": "imp.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Чёрт",
+    "style": "walk"
+  },
+  "torturer": {
+    "file": "torturer.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Пытающий",
+    "style": "walk"
+  },
+  "piper": {
+    "file": "piper.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Дудочник",
+    "style": "walk"
+  },
+  "trumpeter": {
+    "file": "trumpeter.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Трубач",
+    "style": "walk"
+  },
+  "egg_within_egg": {
+    "file": "egg_within_egg.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 7,
+    "frames": 7,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "hurt_0",
+      "die_0",
+      "die_1",
+      "crack_0",
+      "crack_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "hurt": [
+        2
+      ],
+      "die": [
+        3,
+        4
+      ],
+      "crack": [
+        5,
+        6
+      ]
+    },
+    "display_name_ru": "Яйцо в яйце",
+    "style": "egg"
+  },
+  "rotten_egg": {
+    "file": "rotten_egg.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 7,
+    "frames": 7,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "hurt_0",
+      "die_0",
+      "die_1",
+      "crack_0",
+      "crack_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "hurt": [
+        2
+      ],
+      "die": [
+        3,
+        4
+      ],
+      "crack": [
+        5,
+        6
+      ]
+    },
+    "display_name_ru": "Тухлое яйцо",
+    "style": "egg"
+  },
+  "bearded_elder": {
+    "file": "bearded_elder.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Бородач",
+    "style": "walk"
+  },
+  "flaming_assassin": {
+    "file": "flaming_assassin.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Убийца с огнём",
+    "style": "walk"
+  },
+  "sql_specialist": {
+    "file": "sql_specialist.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "SQL-специалист",
+    "style": "walk"
+  },
+  "backed_up_automaton": {
+    "file": "backed_up_automaton.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Бэкапнутый автоматон",
+    "style": "heavy"
+  },
+  "ordinary_demon": {
+    "file": "ordinary_demon.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Заурядный демон",
+    "style": "walk"
+  },
+  "jack_in_the_box": {
+    "file": "jack_in_the_box.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Чёрт из табакерки",
+    "style": "spring"
+  },
+  "vampire": {
+    "file": "vampire.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Вампир",
+    "style": "walk"
+  },
+  "vampire_bat": {
+    "file": "vampire_bat.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 9,
+    "frames": 9,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ]
+    },
+    "display_name_ru": "Вампир — летучая мышь",
+    "style": "fly"
+  },
+  "sleeping_dead": {
+    "file": "sleeping_dead.png",
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 11,
+    "frames": 11,
+    "names": [
+      "idle_0",
+      "idle_1",
+      "run_0",
+      "run_1",
+      "attack_0",
+      "attack_1",
+      "hurt_0",
+      "die_0",
+      "die_1",
+      "sleep_0",
+      "sleep_1"
+    ],
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3
+      ],
+      "attack": [
+        4,
+        5
+      ],
+      "hurt": [
+        6
+      ],
+      "die": [
+        7,
+        8
+      ],
+      "sleep": [
+        9,
+        10
+      ]
+    },
+    "display_name_ru": "Спящий мертвец",
+    "style": "heavy"
+  }
+}

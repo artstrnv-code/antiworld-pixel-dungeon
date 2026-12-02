@@ -1,0 +1,1044 @@
+[
+  {
+    "name": "apd_city_guard",
+    "path": "core/src/main/assets/sprites/apd_city_guard.png",
+    "matrix": "art_matrices/alpha22/apd_city_guard.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_city_guard.palette.json",
+    "size": [
+      240,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 15,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        8,
+        9,
+        10
+      ],
+      "die": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "source": "guard.png",
+    "note": "Original 12x16 body on 16x16 canvas; hammer and gills."
+  },
+  {
+    "name": "apd_withered_elder",
+    "path": "core/src/main/assets/sprites/apd_withered_elder.png",
+    "matrix": "art_matrices/alpha22/apd_withered_elder.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_withered_elder.palette.json",
+    "size": [
+      224,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 14,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        0,
+        8,
+        9
+      ],
+      "die": [
+        0,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "source": "ghoul.png",
+    "note": "Bent posture; wrinkles and cane."
+  },
+  {
+    "name": "apd_city_lady",
+    "path": "core/src/main/assets/sprites/apd_city_lady.png",
+    "matrix": "art_matrices/alpha22/apd_city_lady.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_city_lady.palette.json",
+    "size": [
+      256,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 16,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2
+      ],
+      "run": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "attack": [
+        9,
+        10,
+        11
+      ],
+      "die": [
+        12
+      ],
+      "block_open": [
+        13,
+        14,
+        15
+      ],
+      "block_hold": [
+        15
+      ],
+      "block_close": [
+        15,
+        14,
+        13
+      ]
+    },
+    "source": "succubus.png",
+    "note": "Closed and open umbrella; 12x15 body retained."
+  },
+  {
+    "name": "apd_tritonian_mage",
+    "path": "core/src/main/assets/sprites/apd_tritonian_mage.png",
+    "matrix": "art_matrices/alpha22/apd_tritonian_mage.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_tritonian_mage.palette.json",
+    "size": [
+      132,
+      15
+    ],
+    "frame": [
+      12,
+      15
+    ],
+    "count": 11,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "attack": [
+        0,
+        5,
+        6
+      ],
+      "die": [
+        0,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "source": "warlock.png",
+    "note": "Blue robes, gills and light focus."
+  },
+  {
+    "name": "apd_acromant",
+    "path": "core/src/main/assets/sprites/apd_acromant.png",
+    "matrix": "art_matrices/alpha22/apd_acromant.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_acromant.palette.json",
+    "size": [
+      160,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 10,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        0,
+        2,
+        0,
+        3
+      ],
+      "consume": [
+        0,
+        4,
+        5,
+        0
+      ],
+      "die": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "source": "spinner.png",
+    "note": "Crawling silhouette and suction mouth."
+  },
+  {
+    "name": "apd_berry_bush",
+    "path": "core/src/main/assets/sprites/apd_berry_bush.png",
+    "matrix": "art_matrices/alpha22/apd_berry_bush.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_berry_bush.palette.json",
+    "size": [
+      144,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 9,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "attack": [
+        2,
+        3,
+        4,
+        0
+      ],
+      "die": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "source": "rot_heart.png",
+    "note": "Berry clusters; stationary."
+  },
+  {
+    "name": "apd_blooming_eye",
+    "path": "core/src/main/assets/sprites/apd_blooming_eye.png",
+    "matrix": "art_matrices/alpha22/apd_blooming_eye.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_blooming_eye.palette.json",
+    "size": [
+      160,
+      18
+    ],
+    "frame": [
+      16,
+      18
+    ],
+    "count": 10,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2
+      ],
+      "grow": [
+        3,
+        4,
+        3,
+        2
+      ],
+      "die": [
+        7,
+        8,
+        9
+      ]
+    },
+    "source": "eye.png",
+    "note": "Vanilla eye core, petals and roots."
+  },
+  {
+    "name": "apd_tear_king_p1",
+    "path": "core/src/main/assets/sprites/apd_tear_king_p1.png",
+    "matrix": "art_matrices/alpha22/apd_tear_king_p1.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_tear_king_p1.palette.json",
+    "size": [
+      192,
+      72
+    ],
+    "frame": [
+      24,
+      24
+    ],
+    "count": 19,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2
+      ],
+      "run": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "attack": [
+        9,
+        10,
+        11
+      ],
+      "cast": [
+        16,
+        17,
+        18
+      ],
+      "die": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "source": "king.png",
+    "note": "Phase 1; 20x20 body on 24x24 canvas; final death animation only after air."
+  },
+  {
+    "name": "apd_tear_king_p2",
+    "path": "core/src/main/assets/sprites/apd_tear_king_p2.png",
+    "matrix": "art_matrices/alpha22/apd_tear_king_p2.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_tear_king_p2.palette.json",
+    "size": [
+      192,
+      72
+    ],
+    "frame": [
+      24,
+      24
+    ],
+    "count": 19,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2
+      ],
+      "run": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "attack": [
+        9,
+        10,
+        11
+      ],
+      "cast": [
+        16,
+        17,
+        18
+      ],
+      "die": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "source": "king.png",
+    "note": "Phase 2; 20x20 body on 24x24 canvas; final death animation only after air."
+  },
+  {
+    "name": "apd_tear_king_p3",
+    "path": "core/src/main/assets/sprites/apd_tear_king_p3.png",
+    "matrix": "art_matrices/alpha22/apd_tear_king_p3.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_tear_king_p3.palette.json",
+    "size": [
+      192,
+      72
+    ],
+    "frame": [
+      24,
+      24
+    ],
+    "count": 19,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        2
+      ],
+      "run": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "attack": [
+        9,
+        10,
+        11
+      ],
+      "cast": [
+        16,
+        17,
+        18
+      ],
+      "die": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "source": "king.png",
+    "note": "Phase 3; 20x20 body on 24x24 canvas; final death animation only after air."
+  },
+  {
+    "name": "apd_gardener",
+    "path": "core/src/main/assets/sprites/apd_gardener.png",
+    "matrix": "art_matrices/alpha22/apd_gardener.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_gardener.palette.json",
+    "size": [
+      192,
+      72
+    ],
+    "frame": [
+      24,
+      24
+    ],
+    "count": 20,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        0,
+        8,
+        9
+      ],
+      "jump": [
+        14,
+        15,
+        4
+      ],
+      "tentacle": [
+        16,
+        17,
+        0
+      ],
+      "cast": [
+        18,
+        0
+      ],
+      "die": [
+        10,
+        11,
+        12,
+        13,
+        19
+      ]
+    },
+    "source": "ghoul.png",
+    "note": "Human body with hand-drawn puppet vines; 24x24 canvas."
+  },
+  {
+    "name": "apd_small_bubble",
+    "path": "core/src/main/assets/effects/apd_small_bubble.png",
+    "matrix": "art_matrices/alpha22/apd_small_bubble.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_small_bubble.palette.json",
+    "size": [
+      64,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 4,
+    "animations": {
+      "loop": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "source": "hand-defined pixels; SPD 16x16 tile convention",
+    "note": ""
+  },
+  {
+    "name": "apd_air_column",
+    "path": "core/src/main/assets/environment/apd_air_column.png",
+    "matrix": "art_matrices/alpha22/apd_air_column.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_air_column.palette.json",
+    "size": [
+      96,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 6,
+    "animations": {
+      "loop": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "source": "hand-defined pixels; SPD 16x16 tile convention",
+    "note": ""
+  },
+  {
+    "name": "apd_sealed_bubble",
+    "path": "core/src/main/assets/sprites/apd_sealed_bubble.png",
+    "matrix": "art_matrices/alpha22/apd_sealed_bubble.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_sealed_bubble.palette.json",
+    "size": [
+      16,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 1,
+    "animations": {},
+    "source": "hand-defined pixels; SPD 16x16 tile convention",
+    "note": ""
+  },
+  {
+    "name": "apd_air_pocket",
+    "path": "core/src/main/assets/effects/apd_air_pocket.png",
+    "matrix": "art_matrices/alpha22/apd_air_pocket.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_air_pocket.palette.json",
+    "size": [
+      64,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 4,
+    "animations": {
+      "loop": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "source": "hand-defined pixels; SPD 16x16 tile convention",
+    "note": ""
+  },
+  {
+    "name": "apd_tower_tentacle",
+    "path": "core/src/main/assets/environment/apd_tower_tentacle.png",
+    "matrix": "art_matrices/alpha22/apd_tower_tentacle.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_tower_tentacle.palette.json",
+    "size": [
+      96,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 6,
+    "animations": {
+      "idle": [
+        0,
+        1
+      ],
+      "grab": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "source": "rot_lasher.png",
+    "note": "Transition grab overlay; hero movement integration later."
+  },
+  {
+    "name": "apd_tritonian_ray",
+    "path": "core/src/main/assets/effects/apd_tritonian_ray.png",
+    "matrix": "art_matrices/alpha22/apd_tritonian_ray.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_tritonian_ray.palette.json",
+    "size": [
+      16,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 1,
+    "animations": {},
+    "source": "effects/light_ray.png",
+    "note": ""
+  },
+  {
+    "name": "apd_berry_ray",
+    "path": "core/src/main/assets/effects/apd_berry_ray.png",
+    "matrix": "art_matrices/alpha22/apd_berry_ray.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_berry_ray.palette.json",
+    "size": [
+      16,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 1,
+    "animations": {},
+    "source": "effects/light_ray.png",
+    "note": ""
+  },
+  {
+    "name": "apd_ray_warning",
+    "path": "core/src/main/assets/effects/apd_ray_warning.png",
+    "matrix": "art_matrices/alpha22/apd_ray_warning.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_ray_warning.palette.json",
+    "size": [
+      32,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 2,
+    "animations": {
+      "blink": [
+        0,
+        1
+      ]
+    },
+    "source": "hand-defined pixels",
+    "note": ""
+  },
+  {
+    "name": "apd_tentacle_warning",
+    "path": "core/src/main/assets/effects/apd_tentacle_warning.png",
+    "matrix": "art_matrices/alpha22/apd_tentacle_warning.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_tentacle_warning.palette.json",
+    "size": [
+      32,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 2,
+    "animations": {
+      "blink": [
+        0,
+        1
+      ]
+    },
+    "source": "hand-defined pixels",
+    "note": ""
+  },
+  {
+    "name": "apd_berry_projectile",
+    "path": "core/src/main/assets/effects/apd_berry_projectile.png",
+    "matrix": "art_matrices/alpha22/apd_berry_projectile.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_berry_projectile.palette.json",
+    "size": [
+      16,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 1,
+    "animations": {},
+    "source": "hand-defined pixels",
+    "note": ""
+  },
+  {
+    "name": "apd_garden_slime",
+    "path": "core/src/main/assets/environment/apd_garden_slime.png",
+    "matrix": "art_matrices/alpha22/apd_garden_slime.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_garden_slime.palette.json",
+    "size": [
+      16,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 1,
+    "animations": {},
+    "source": "hand-defined pixels",
+    "note": ""
+  },
+  {
+    "name": "apd_garden_poison_slime",
+    "path": "core/src/main/assets/environment/apd_garden_poison_slime.png",
+    "matrix": "art_matrices/alpha22/apd_garden_poison_slime.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_garden_poison_slime.palette.json",
+    "size": [
+      16,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 1,
+    "animations": {},
+    "source": "hand-defined pixels",
+    "note": ""
+  },
+  {
+    "name": "apd_oxygen_hud",
+    "path": "core/src/main/assets/ui/apd_oxygen_hud.png",
+    "matrix": "art_matrices/alpha22/apd_oxygen_hud.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_oxygen_hud.palette.json",
+    "size": [
+      80,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 5,
+    "animations": {},
+    "source": "hand-defined pixels; native 16x16",
+    "note": "Indices 0..4 = empty to full."
+  },
+  {
+    "name": "apd_refraction_p1",
+    "path": "core/src/main/assets/effects/apd_refraction_p1.png",
+    "matrix": "art_matrices/alpha22/apd_refraction_p1.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_refraction_p1.palette.json",
+    "size": [
+      64,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 4,
+    "animations": {
+      "loop": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "source": "hand-defined pixel wave overlay",
+    "note": "Visual texture only; trajectory distortion is game logic."
+  },
+  {
+    "name": "apd_refraction_p2",
+    "path": "core/src/main/assets/effects/apd_refraction_p2.png",
+    "matrix": "art_matrices/alpha22/apd_refraction_p2.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_refraction_p2.palette.json",
+    "size": [
+      64,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 4,
+    "animations": {
+      "loop": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "source": "hand-defined pixel wave overlay",
+    "note": "Visual texture only; trajectory distortion is game logic."
+  },
+  {
+    "name": "apd_refraction_p3",
+    "path": "core/src/main/assets/effects/apd_refraction_p3.png",
+    "matrix": "art_matrices/alpha22/apd_refraction_p3.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_refraction_p3.palette.json",
+    "size": [
+      64,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 4,
+    "animations": {
+      "loop": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "source": "hand-defined pixel wave overlay",
+    "note": "Visual texture only; trajectory distortion is game logic."
+  },
+  {
+    "name": "tiles_apd_city_of_tears",
+    "path": "core/src/main/assets/environment/tiles_apd_city_of_tears.png",
+    "matrix": "art_matrices/alpha22/tiles_apd_city_of_tears.matrix.txt",
+    "palette": "art_matrices/alpha22/tiles_apd_city_of_tears.palette.json",
+    "size": [
+      256,
+      512
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 512,
+    "animations": {},
+    "source": "environment/tiles_city.png",
+    "note": "Full 256x512 atlas; coordinates and alpha mask preserved."
+  },
+  {
+    "name": "tiles_apd_gardeners_tower",
+    "path": "core/src/main/assets/environment/tiles_apd_gardeners_tower.png",
+    "matrix": "art_matrices/alpha22/tiles_apd_gardeners_tower.matrix.txt",
+    "palette": "art_matrices/alpha22/tiles_apd_gardeners_tower.palette.json",
+    "size": [
+      256,
+      512
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 512,
+    "animations": {},
+    "source": "environment/tiles_city.png",
+    "note": "Full 256x512 atlas; coordinates and alpha mask preserved."
+  },
+  {
+    "name": "water_apd_city_of_tears",
+    "path": "core/src/main/assets/environment/water_apd_city_of_tears.png",
+    "matrix": "art_matrices/alpha22/water_apd_city_of_tears.matrix.txt",
+    "palette": "art_matrices/alpha22/water_apd_city_of_tears.palette.json",
+    "size": [
+      32,
+      32
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 4,
+    "animations": {},
+    "source": "environment/water3.png",
+    "note": ""
+  },
+  {
+    "name": "reference_rot_heart",
+    "path": "core/src/main/assets/apd_art_reference/reference_rot_heart.png",
+    "matrix": "art_matrices/alpha22/reference_rot_heart.matrix.txt",
+    "palette": "art_matrices/alpha22/reference_rot_heart.palette.json",
+    "size": [
+      128,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 8,
+    "animations": {},
+    "source": "sprites/rot_heart.png",
+    "note": "Unchanged source, reference only; reuse existing game asset."
+  },
+  {
+    "name": "reference_rot_lasher",
+    "path": "core/src/main/assets/apd_art_reference/reference_rot_lasher.png",
+    "matrix": "art_matrices/alpha22/reference_rot_lasher.matrix.txt",
+    "palette": "art_matrices/alpha22/reference_rot_lasher.palette.json",
+    "size": [
+      128,
+      16
+    ],
+    "frame": [
+      12,
+      16
+    ],
+    "count": 7,
+    "animations": {},
+    "source": "sprites/rot_lasher.png",
+    "note": "Unchanged source, reference only; reuse existing game asset."
+  },
+  {
+    "name": "reference_devilberry",
+    "path": "core/src/main/assets/apd_art_reference/reference_devilberry.png",
+    "matrix": "art_matrices/alpha22/reference_devilberry.matrix.txt",
+    "palette": "art_matrices/alpha22/reference_devilberry.palette.json",
+    "size": [
+      112,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 7,
+    "animations": {},
+    "source": "sprites/devilberry.png",
+    "note": "Unchanged source, reference only; reuse existing game asset."
+  },
+  {
+    "name": "reference_lotus",
+    "path": "core/src/main/assets/apd_art_reference/reference_lotus.png",
+    "matrix": "art_matrices/alpha22/reference_lotus.matrix.txt",
+    "palette": "art_matrices/alpha22/reference_lotus.palette.json",
+    "size": [
+      32,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 2,
+    "animations": {},
+    "source": "sprites/lotus.png",
+    "note": "Unchanged source, reference only; reuse existing game asset."
+  },
+  {
+    "name": "reference_terrain_features",
+    "path": "core/src/main/assets/apd_art_reference/reference_terrain_features.png",
+    "matrix": "art_matrices/alpha22/reference_terrain_features.matrix.txt",
+    "palette": "art_matrices/alpha22/reference_terrain_features.palette.json",
+    "size": [
+      256,
+      512
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 512,
+    "animations": {},
+    "source": "environment/terrain_features.png",
+    "note": "Unchanged plant and trap atlas; reuse existing assets."
+  },
+  {
+    "name": "apd_icon_purple",
+    "path": "core/src/main/assets/apd_art_reference/apd_icon_purple.png",
+    "matrix": "art_matrices/alpha22/apd_icon_purple.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_icon_purple.palette.json",
+    "size": [
+      16,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 1,
+    "animations": {},
+    "source": "sprites/items.png: CHEST index 36",
+    "note": "Icon variant only; not installed as launcher icon."
+  },
+  {
+    "name": "apd_icon_red",
+    "path": "core/src/main/assets/apd_art_reference/apd_icon_red.png",
+    "matrix": "art_matrices/alpha22/apd_icon_red.matrix.txt",
+    "palette": "art_matrices/alpha22/apd_icon_red.palette.json",
+    "size": [
+      16,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 1,
+    "animations": {},
+    "source": "sprites/items.png: CHEST index 36",
+    "note": "Icon variant only; not installed as launcher icon."
+  },
+  {
+    "name": "reference_chest",
+    "path": "core/src/main/assets/apd_art_reference/reference_chest.png",
+    "matrix": "art_matrices/alpha22/reference_chest.matrix.txt",
+    "palette": "art_matrices/alpha22/reference_chest.palette.json",
+    "size": [
+      16,
+      16
+    ],
+    "frame": [
+      16,
+      16
+    ],
+    "count": 1,
+    "animations": {},
+    "source": "sprites/items.png: CHEST index 36",
+    "note": "Unmodified original chest."
+  }
+]

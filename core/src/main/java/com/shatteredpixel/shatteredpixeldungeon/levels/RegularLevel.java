@@ -264,7 +264,7 @@ public abstract class RegularLevel extends Level {
 
 		ArrayList<Mob> spawning = new ArrayList<>();
 		while (spawning.size() < mobsToSpawn){
-			Mob mob = createMob();
+			Mob mob = com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.replace(this, createMob());
 			rollForChampion(mob);
 			spawning.add(mob);
 		}
@@ -604,7 +604,8 @@ public abstract class RegularLevel extends Level {
 
 			//chance to find a page is 0/25/50/75/100% for floors 1/2/3/4/5+
 			float dropChance = 0.25f*(Dungeon.depth-1);
-			if (!missingPages.isEmpty() && Random.Float() < dropChance){
+			if (com.shatteredpixel.shatteredpixeldungeon.content.RegionIntroAPI.nativeDocuments(this)
+                    && !missingPages.isEmpty() && Random.Float() < dropChance){
 				GuidePage p = new GuidePage();
 				p.page(missingPages.get(0));
 				int cell = randomDropCell();
@@ -619,7 +620,8 @@ public abstract class RegularLevel extends Level {
 		//lore pages
 		//TODO a fair bit going on here, I might want to refactor/externalize this in the future
 		Random.pushGenerator( Random.Long() );
-			if (spawnNativeRegionLore() && Document.ADVENTURERS_GUIDE.allPagesFound()){
+			if (spawnNativeRegionLore() && com.shatteredpixel.shatteredpixeldungeon.content.RegionIntroAPI.nativeDocuments(this)
+                    && Document.ADVENTURERS_GUIDE.allPagesFound()){
 
 				int region = 1+(Dungeon.depth-1)/5;
 

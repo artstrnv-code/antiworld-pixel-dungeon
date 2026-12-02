@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame;
 import com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Amok;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awareness;
@@ -69,6 +70,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.secret.SecretRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Toolbar;
 import com.shatteredpixel.shatteredpixeldungeon.utils.DungeonSeed;
@@ -428,7 +430,16 @@ public class Dungeon {
 		hero.pos = pos;
         if(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ParadiseLevel){for(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff b:hero.buffs())if(b.type==com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.buffType.NEGATIVE)b.detach();}
 		RouteGame.migrateEntry(level);
+        if (InterlevelScene.mode != InterlevelScene.Mode.CONTINUE
+                && InterlevelScene.mode != InterlevelScene.Mode.RESURRECT
+                && InterlevelScene.mode != InterlevelScene.Mode.RESET) {
+            InterlevelScene.pendingRegionIntro = com.shatteredpixel.shatteredpixeldungeon.content.RegionIntroAPI.claim(level);
+        }
 		RouteGame.arrived();
+        if (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL) {
+            com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonusBuffs.EmotionalDamage harm=hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonusBuffs.EmotionalDamage.class);
+            if(harm!=null)harm.onDescent();
+        }
 
 		if (hero.buff(AscensionChallenge.class) != null){
 			hero.buff(AscensionChallenge.class).onLevelSwitch();
@@ -438,6 +449,10 @@ public class Dungeon {
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.arrive(level);
 		com.shatteredpixel.shatteredpixeldungeon.content.TenguItems.onArrival(level, pos);
 
+        if(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CityOfTearsLevel){
+            com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen air=Buff.affect(hero,com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen.class);
+            if(((com.shatteredpixel.shatteredpixeldungeon.levels.CityOfTearsLevel)level).breathable(pos))air.change(40);
+        }else Buff.detach(hero,com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen.class);
 		Actor.init();
 
 		level.addRespawner();
@@ -696,6 +711,7 @@ public class Dungeon {
 		seed = bundle.contains( SEED ) ? bundle.getLong( SEED ) : DungeonSeed.randomSeed();
 		customSeedText = bundle.getString( CUSTOM_SEED );
         debugRun = bundle.getBoolean("fork_debug_run");
+        if (fullLoad) com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.resetGod();
 		daily = bundle.getBoolean( DAILY );
 		dailyReplay = bundle.getBoolean( DAILY_REPLAY );
 		MetaGame.restoreRun(bundle);

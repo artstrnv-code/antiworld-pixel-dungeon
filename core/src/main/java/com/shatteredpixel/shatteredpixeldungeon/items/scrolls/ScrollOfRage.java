@@ -44,6 +44,7 @@ public class ScrollOfRage extends Scroll {
 
 		detach(curUser.belongings.backpack);
 		for (Mob mob : Dungeon.level.mobs.toArray( new Mob[0] )) {
+			com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.alarm(mob,curUser.pos);
 			mob.beckon( curUser.pos );
 			if (mob.alignment != Char.Alignment.ALLY && Dungeon.level.heroFOV[mob.pos]) {
 				Buff.prolong(mob, Amok.class, 5f);

@@ -154,6 +154,10 @@ public class WandOfPrismaticLight extends DamageWand {
 
 	@Override
 	public void fx(Ballistica beam, Callback callback) {
+        if(com.shatteredpixel.shatteredpixeldungeon.content.RefractionAPI.wand(beam,beam.dist,false)){
+            for(int i=1;i<=beam.dist;i++)curUser.sprite.parent.add(new Beam.LightRay(DungeonTilemap.raisedTileCenterToWorld(beam.path.get(i-1)),DungeonTilemap.raisedTileCenterToWorld(beam.path.get(i))));
+            Sample.INSTANCE.play(Assets.Sounds.RAY);callback.call();return;
+        }
 		curUser.sprite.parent.add(
 				new Beam.LightRay(curUser.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(beam.collisionPos)));
 		Sample.INSTANCE.play( Assets.Sounds.RAY );

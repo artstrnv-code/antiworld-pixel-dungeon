@@ -900,7 +900,8 @@ public class ItemSpriteSheet {
     public static final int ROCKER_GUITAR=xy(1,44), MUSIC_RECORD_FIRST=xy(2,44);
     static {assignItemRect(ROCKER_GUITAR,16,16);for(int i=0;i<47;i++)assignItemRect(MUSIC_RECORD_FIRST+i,16,16);}
     public static final int BARBER_SCISSORS=xy(1,48), BARBER_COMB=xy(2,48), OGRIBATOR=xy(3,48), BARBER_BOLT=xy(4,48), MEAT_CUBE=xy(5,48), INFINITY_BOX=xy(6,48);
-    static {for(int i=BARBER_SCISSORS;i<=INFINITY_BOX;i++)assignItemRect(i,16,16);}
+    public static final int SEALED_BUBBLE=xy(7,48);
+    static {for(int i=BARBER_SCISSORS;i<=SEALED_BUBBLE;i++)assignItemRect(i,16,16);}
     //for smaller 8x8 icons that often accompany an item sprite
 	public static final int PRISM_SHARD=xy(10,17), SCROLL_UKGUR=xy(13,20), STONE_CHAOS=xy(13,22), POTION_TOURMALINE=xy(13,23);
     static {assignItemRect(PRISM_SHARD,16,16);assignItemRect(SCROLL_UKGUR,16,16);assignItemRect(SCROLL_UKGUR+16,16,16);assignItemRect(STONE_CHAOS,16,16);assignItemRect(POTION_TOURMALINE,16,16);assignItemRect(POTION_TOURMALINE+16,16,16);}

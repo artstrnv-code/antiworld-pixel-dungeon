@@ -200,6 +200,8 @@ public enum Bestiary {
 		return seen.keySet();
 	}
 
+    public static void registerFork(Bestiary category,Class<?> c){for(Bestiary existing:values())if(existing.seen.containsKey(c))return;category.addEntities(c);}
+
 	public String title(){
 		return Messages.get(this, name() + ".title");
 	}

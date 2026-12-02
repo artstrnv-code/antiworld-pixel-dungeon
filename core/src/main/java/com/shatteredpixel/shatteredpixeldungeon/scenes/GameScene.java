@@ -775,6 +775,7 @@ public class GameScene extends PixelScene {
 		if (!invVisible) toggleInvPane();
 		fadeIn();
         if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.VoidLevel)((com.shatteredpixel.shatteredpixeldungeon.levels.VoidLevel)Dungeon.level).transportAfterVictory();
+        if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenerBossLevel)((com.shatteredpixel.shatteredpixeldungeon.levels.GardenerBossLevel)Dungeon.level).showEnding();
         if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.BarberBossLevel)((com.shatteredpixel.shatteredpixeldungeon.levels.BarberBossLevel)Dungeon.level).showEnding();
 
 		//re-show WndResurrect if needed
@@ -897,9 +898,14 @@ public class GameScene extends PixelScene {
 		if (notifyDelay > 0) notifyDelay -= Game.elapsed;
 
 		if (!Emitter.freezeEmitters) {
-			waterOfs -= 5 * Game.elapsed;
-			water.offsetTo( 0, waterOfs );
+			int phase=1;
+            if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.TearKingLevel)
+                for(Mob m:Dungeon.level.mobs)if(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TearsBosses.King){phase=((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TearsBosses.King)m).phase();break;}
+            waterOfs -= (5+4*(phase-1)) * Game.elapsed;
+            water.offsetTo( phase==1?0:(float)Math.sin(waterOfs*.25f)*phase, waterOfs );
 			waterOfs = water.offsetY(); //re-assign to account for auto adjust
+            if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CityOfTearsLevel)
+                for(com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap tile:new java.util.ArrayList<>(Dungeon.level.customTiles))if(tile instanceof com.shatteredpixel.shatteredpixeldungeon.tiles.TearsSurface)((com.shatteredpixel.shatteredpixeldungeon.tiles.TearsSurface)tile).animate(Game.elapsed);
 		}
 
 		if (!Actor.processing() && Dungeon.hero.isAlive()) {
@@ -1544,6 +1550,7 @@ public class GameScene extends PixelScene {
 			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
 				if (mob.sprite != null) {
 					mob.sprite.visible = mob.sprite.visibleOutOfFFOV || Dungeon.level.heroFOV[mob.pos];
+                    if(Dungeon.level.heroFOV[mob.pos]&&!Dungeon.debugRun)Bestiary.setSeen(mob.getClass());
 				}
 				if (mob instanceof Ghoul){
 					for (Ghoul.GhoulLifeLink link : mob.buffs(Ghoul.GhoulLifeLink.class)){

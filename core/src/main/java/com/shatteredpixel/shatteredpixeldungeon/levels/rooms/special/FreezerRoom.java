@@ -31,6 +31,7 @@ public class FreezerRoom extends SpecialRoom {
         Painter.set(level,decoration,Terrain.FREEZER);
         Heap reward=level.drop(Generator.random(Random.oneOf(Generator.Category.WAND, Generator.Category.RING, Generator.Category.ARTIFACT)),level.pointToCell(prize));
         reward.type=Heap.Type.CHEST; reward.autoExplored=true;
+        if(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FrozenSewerLevel)level.addItemToSpawn(new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLiquidFlame());
         door.set(Door.Type.REGULAR);
     }
 }

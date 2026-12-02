@@ -41,6 +41,7 @@ public class AlarmTrap extends Trap {
 	public void activate() {
 
 		for (Mob mob : Dungeon.level.mobs) {
+				com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.alarm(mob,pos);
 				mob.beckon( pos );
 		}
 

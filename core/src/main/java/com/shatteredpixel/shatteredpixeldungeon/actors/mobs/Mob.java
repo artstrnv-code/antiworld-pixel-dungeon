@@ -272,6 +272,7 @@ public abstract class Mob extends Char {
 	
 	@Override
 	protected boolean act() {
+        if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel && com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel.symbiosis() && com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel.plantMob(this)){alignment=Alignment.NEUTRAL;state=PASSIVE;spend(TICK);return true;}
 		
 		super.act();
 		
@@ -1055,9 +1056,9 @@ public abstract class Mob extends Char {
 				Badges.validateHazardAssists();
 			}
 
-			rollToDropLoot();
-            if(com.shatteredpixel.shatteredpixeldungeon.content.BarberUnlocks.open(HeroClass.TAINTED_ROGUE)&&Random.Int(20)==0)Dungeon.level.drop(com.shatteredpixel.shatteredpixeldungeon.content.BarberUnlocks.key(),pos);
-            if(!(this instanceof BarberBoss))com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.loot(Dungeon.level,pos,.65f);
+			if(!(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel))rollToDropLoot();
+            if(!(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel)&&com.shatteredpixel.shatteredpixeldungeon.content.BarberUnlocks.open(HeroClass.TAINTED_ROGUE)&&Random.Int(20)==0)Dungeon.level.drop(com.shatteredpixel.shatteredpixeldungeon.content.BarberUnlocks.key(),pos);
+            if(!(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel)&&!(this instanceof BarberBoss))com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.loot(Dungeon.level,pos,.65f);
 
 			if (cause == Dungeon.hero || cause instanceof Weapon || cause instanceof Weapon.Enchantment){
 				if (Dungeon.hero.hasTalent(Talent.LETHAL_MOMENTUM)

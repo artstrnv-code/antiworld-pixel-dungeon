@@ -88,7 +88,7 @@ public class FrozenSewerLevel extends SewerLevel {
         // Keep room for native food, keys, quest rewards, random loot and traps on tiny floors.
         count = Math.min(count, Math.max(1,distant.size()-12));
         for (int n=0; n<count && !distant.isEmpty(); n++) {
-            Mob mob = createMob();
+            Mob mob = com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.replace(this, createMob());
             int index = -1;
             for (int i=0; i<distant.size(); i++) if (!mob.properties().contains(Char.Property.LARGE) || openSpace[distant.get(i)]) { index=i; break; }
             if (index < 0) continue;

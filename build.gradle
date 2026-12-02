@@ -4,7 +4,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:9.3.3'
+        classpath 'com.android.tools.build:gradle:9.2.1'
     }
 }
 
@@ -15,8 +15,8 @@ allprojects {
         appPackageName = 'com.spdfork.game'
 
         //Full releases gets +2 on version code, needed for an F-Droid quirk
-        appVersionCode = 1000
-        appVersionName = '4.0.3-ALPHA18' + ((findProperty('apdDev') ?: 'false').toString().toBoolean() ? '-DEV' : '')
+        appVersionCode = 1008
+        appVersionName = '4.0.3-ALPHA22' + ((findProperty('apdDev') ?: 'false').toString().toBoolean() ? '-DEV' : '')
 
         appJavaCompatibility = JavaVersion.VERSION_11
 

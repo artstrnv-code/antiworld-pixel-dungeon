@@ -35,6 +35,7 @@ public class BuffIcon extends Image {
 	private static final int LRG_SIZE = 16;
 
 	private final boolean large;
+    private String customPath;
 
 	public BuffIcon(Buff buff, boolean large){
 		super( large ? Assets.Interfaces.BUFFS_LARGE : Assets.Interfaces.BUFFS_SMALL );
@@ -49,11 +50,18 @@ public class BuffIcon extends Image {
 	}
 
 	public void refresh(Buff buff){
-		refresh(buff.icon());
-		buff.tintIcon(this);
+		String id=null;
+        if(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen)id="oxygen";
+        if(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonusBuffs.Marked)id="marked";
+        else if(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonusBuffs.CausticSlime)id="caustic_slime";
+        else if(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonusBuffs.EmotionalDamage)id="emotional_damage";
+        if(id!=null){String path="interfaces/"+id+"_icon"+(large?"_large":"")+".png";if(!path.equals(customPath)){texture(path);scale.set(large?1f:7f/8f);customPath=path;}return;}
+        refresh(buff.icon());
+        buff.tintIcon(this);
 	}
 
 	public void refresh(int icon){
+        if(customPath!=null){texture(large?Assets.Interfaces.BUFFS_LARGE:Assets.Interfaces.BUFFS_SMALL);scale.set(1f);customPath=null;}
 		if (large){
 			if (largeFilm == null) largeFilm = new TextureFilm(texture, LRG_SIZE, LRG_SIZE);
 			frame(largeFilm.get(icon));

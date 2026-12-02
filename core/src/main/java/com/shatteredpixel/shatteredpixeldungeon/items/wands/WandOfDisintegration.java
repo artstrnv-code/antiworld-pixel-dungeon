@@ -145,6 +145,10 @@ public class WandOfDisintegration extends DamageWand {
 
 	@Override
 	public void fx(Ballistica beam, Callback callback) {
+        if(com.shatteredpixel.shatteredpixeldungeon.content.RefractionAPI.wand(beam,distance(),true)){
+            for(int i=1;i<=beam.dist;i++)curUser.sprite.parent.add(new Beam.DeathRay(DungeonTilemap.raisedTileCenterToWorld(beam.path.get(i-1)),DungeonTilemap.raisedTileCenterToWorld(beam.path.get(i))));
+            Sample.INSTANCE.play(Assets.Sounds.RAY);callback.call();return;
+        }
 		
 		int cell = beam.path.get(Math.min(beam.dist, distance()));
 		curUser.sprite.parent.add(new Beam.DeathRay(curUser.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( cell )));

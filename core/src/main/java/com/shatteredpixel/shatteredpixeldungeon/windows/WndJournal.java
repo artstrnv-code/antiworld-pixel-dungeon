@@ -777,6 +777,7 @@ public class WndJournal extends WndTabbed {
 			if (Item.class.isAssignableFrom(itemClass)) {
 
 				Item item = (Item) Reflection.newInstance(itemClass);
+                if(item==null)continue;
 
 				if (seen) {
 					if (item instanceof Ring) {
@@ -909,6 +910,7 @@ public class WndJournal extends WndTabbed {
 			if (Mob.class.isAssignableFrom(entityCls)) {
 
 				mob = (Mob) Reflection.newInstance(entityCls);
+                if(mob==null)continue;
 
 				if (mob instanceof Mimic || mob instanceof Pylon || mob instanceof CrystalSpire) {
 					mob.alignment = Char.Alignment.ENEMY;
@@ -925,6 +927,7 @@ public class WndJournal extends WndTabbed {
 				}
 
 				CharSprite sprite = mob.sprite();
+                if(sprite==null)continue;
 				sprite.idle();
 
 				icon = new Image(sprite);
@@ -944,7 +947,8 @@ public class WndJournal extends WndTabbed {
 					} else {
 						desc = Messages.get(CatalogTab.class, "not_seen_ally");
 					}
-					desc += "\n\n" + Messages.get(mob, "discover_hint");
+					String hint=Messages.get(mob, "discover_hint");
+                    if(!Messages.NO_TEXT_FOUND.equals(hint))desc += "\n\n" + hint;
 				}
 
 				//we have to clip the bounds of the sprite if it's too large

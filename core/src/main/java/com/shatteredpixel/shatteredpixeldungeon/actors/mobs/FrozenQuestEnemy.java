@@ -17,7 +17,7 @@ public abstract class FrozenQuestEnemy extends Mob {
     protected int[] warned=new int[0];protected int cooldown=0;
     public boolean questTarget=false;
     protected boolean seesHero(){return state==HUNTING&&Dungeon.hero.isAlive()&&Dungeon.hero.invisible<=0&&new Ballistica(pos,Dungeon.hero.pos,Ballistica.STOP_TARGET|Ballistica.STOP_SOLID).collisionPos==Dungeon.hero.pos;}
-    protected boolean warn(int[] cells){warned=cells;float delay=com.shatteredpixel.shatteredpixeldungeon.bosses.TelegraphedAttack.warningTime(Dungeon.hero.cooldown());for(int p:cells)GameScene.targetedCell(p,delay);Dungeon.hero.interrupt();spendConstant(delay);return true;}
+    protected boolean warn(int[] cells){warned=cells;float delay=com.shatteredpixel.shatteredpixeldungeon.bosses.TelegraphedAttack.warningTime(Dungeon.hero.cooldown());if(this instanceof SteelCrab)delay+=2f;for(int p:cells)GameScene.targetedCell(p,delay);Dungeon.hero.interrupt();spendConstant(delay);return true;}
     protected boolean resolve(int min,int max){
         if(warned.length==0)return false;
         for(int p:warned){if(!Dungeon.level.insideMap(p)||Dungeon.level.solid[p])continue;

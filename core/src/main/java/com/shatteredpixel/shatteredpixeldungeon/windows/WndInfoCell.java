@@ -84,6 +84,11 @@ public class WndInfoCell extends Window {
 	}
 
 	public static String cellName( int cell ){
+        com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition bonus=Dungeon.level.getTransition(cell);
+        if(bonus!=null&&bonus.forkRoute!=null){
+            if(bonus.forkRoute.equals("settling_tanks.enter"))return Messages.get(com.shatteredpixel.shatteredpixeldungeon.levels.BonusLevel.class,"settling_tanks_name");
+            if(bonus.forkRoute.equals("pulsating_place.enter"))return Messages.get(com.shatteredpixel.shatteredpixeldungeon.levels.BonusLevel.class,"pulsating_place_name");
+        }
         if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.VoidLevel){
             com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition t=Dungeon.level.getTransition(cell);
             if(t!=null){String name=((com.shatteredpixel.shatteredpixeldungeon.levels.VoidLevel)Dungeon.level).routeName(t);if(name!=null)return name;}

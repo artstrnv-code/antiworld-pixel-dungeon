@@ -115,6 +115,7 @@ public final class RouteGame {
     }
     public static RouteRegistry.Floor<Level> floor(String id) { return graph.floor(id); }
     public static boolean hasRegion(String id) { return graph.regions().contains(id); }
+    public static List<RouteRegistry.Floor<Level>> floors() { return graph.floors(); }
     public static boolean hasBoss(String id) { return graph.hasBoss(id); }
     public static RouteRegistry.Floor<Level> currentFloor() { return floor(Dungeon.depth, Dungeon.branch); }
     public static Level create(int depth, int branch) {
@@ -234,6 +235,7 @@ public final class RouteGame {
     public static boolean allowed(LevelTransition t) {
         if(t.forkReserved!=null)return false;
         if(Dungeon.level instanceof VoidLevel && !((VoidLevel)Dungeon.level).allowRoute(t))return false;
+        if(Dungeon.level instanceof TearKingLevel && com.shatteredpixel.shatteredpixeldungeon.content.TearsContent.down(20).equals(t.forkRoute) && !((TearKingLevel)Dungeon.level).defeated())return false;
         if (t.forkRoute == null) return Dungeon.branch < 2 && t.destBranch < 2;
         return matchesRoute(t) && graph.route(t.forkRoute).allowed(run);
     }
@@ -247,6 +249,7 @@ public final class RouteGame {
     /** Called before native quest-specific overrides, which only understand native branches. */
     public static boolean activate(Hero hero, LevelTransition t) {
         if (t.forkRoute == null || Dungeon.level.locked || !hero.isAlive() || !t.inside(hero.pos) || !allowed(t)) return false;
+        if(Dungeon.level instanceof TearKingLevel && com.shatteredpixel.shatteredpixeldungeon.content.TearsContent.down(20).equals(t.forkRoute) && !((TearKingLevel)Dungeon.level).transporting())return Dungeon.level.activateTransition(hero,t);
         if (com.shatteredpixel.shatteredpixeldungeon.content.MirrorContent.ENTRY.equals(t.forkRoute))
             return com.shatteredpixel.shatteredpixeldungeon.content.MirrorContent.prompt(hero,t,()->activateDirect(t));
         return activateDirect(t);
@@ -284,6 +287,8 @@ public final class RouteGame {
         if (f == null || !graph.bossAt(bossId, f.id) || !ContentGame.bossMatches(bossId, Dungeon.level)) return false;
         MetaGame.event("boss." + bossId);
         com.shatteredpixel.shatteredpixeldungeon.content.VoidRouteAPI.bossDefeated();
+        com.shatteredpixel.shatteredpixeldungeon.content.BonusRegionAPI.bossDefeated();
+        com.shatteredpixel.shatteredpixeldungeon.content.TearsContent.offer();
         // Keep DEV1 event aliases for existing extension rules, but only after validation.
         switch (bossId) {
             case "goo": case "tengu": case "dm300": case "dwarf_king": case "yog":

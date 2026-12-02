@@ -14,7 +14,10 @@ public class WndUnlockNotice extends Window {
         if(Messages.NO_TEXT_FOUND.equals(title))title=id;
         int separator=title.indexOf(" — ");if(separator>=0)title=title.substring(0,separator);
         RenderedTextBlock name=PixelScene.renderTextBlock(title,8);name.maxWidth(width-4);name.setPos((width-name.width())/2,3);add(name);
-        ItemSprite icon=new ItemSprite(Alpha71.ICONS.getOrDefault(id,ItemSpriteSheet.MISSING_ITEM));icon.x=(width-16)/2f;icon.y=name.bottom()+5;add(icon);
+        com.watabou.noosa.Image icon;
+        if(id.equals(com.shatteredpixel.shatteredpixeldungeon.content.BonusRegionAPI.TANKS))icon=new com.watabou.noosa.Image("interfaces/unlock_settling_tanks.png");
+        else if(id.equals(com.shatteredpixel.shatteredpixeldungeon.content.BonusRegionAPI.FLESH))icon=new com.watabou.noosa.Image("interfaces/unlock_pulsating_place.png");
+        else icon=new ItemSprite(Alpha71.ICONS.getOrDefault(id,ItemSpriteSheet.MISSING_ITEM));icon.x=(width-16)/2f;icon.y=name.bottom()+5;add(icon);
         RenderedTextBlock footer=PixelScene.renderTextBlock(Messages.get(this,"footer"),7);footer.maxWidth(width-4);footer.setPos((width-footer.width())/2,icon.y+21);add(footer);resize(width,(int)footer.bottom()+4);
     }
     @Override public void update(){ super.update();remaining-=Game.elapsed;if(remaining<=0)hide(); }

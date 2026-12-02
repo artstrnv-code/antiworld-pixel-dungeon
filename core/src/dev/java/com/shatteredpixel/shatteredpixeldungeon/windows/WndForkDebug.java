@@ -49,11 +49,60 @@ public final class WndForkDebug {
         Game.scene().addToFront(new WndMessage(msg(debug ? "debug_selected" : "normal_selected")));
     }
     public static void open() {
+        if (!DevToolsAPI.canOpen()) return;
+        if (!DevToolsAPI.isDebugRun()) {
+            GameScene.show(new WndOptions(msg("title"),msg("convert_desc"),msg("ok"),msg("cancel")) {
+                @Override protected void onSelect(int i) {
+                    if(i==0) {
+                        if(DevToolsAPI.enableCurrentRun()) open();
+                        else GameScene.show(new WndMessage(msg("wait_turn")));
+                    }
+                }
+            });
+            return;
+        }
         if (!requireReady()) return;
-        GameScene.show(new WndOptions(msg("title"),msg("run_desc"),msg("items"),msg("mobs"),msg("hero"),msg("teleport"),msg("buffs"),"Божественный режим / God mode") {
+        GameScene.show(new WndOptions(msg("title"),msg("run_desc"),msg("teleport"),msg(DevToolsAPI.god()?"god_off":"god_on")) {
             @Override protected void onSelect(int i) {
-                if (i==0) search(); else if(i==1) mobs(); else if(i==2) hero(); else if(i==3) teleport(); else if(i==4) buffs(); else {DevToolsAPI.toggleGod();GameScene.show(new WndMessage("God mode: "+DevToolsAPI.god()));}
+                if(i==0) teleportMenu();
+                else if(requireReady()){DevToolsAPI.toggleGod();GameScene.show(new WndMessage(msg(DevToolsAPI.god()?"god_enabled":"god_disabled")));}
             }
+        });
+    }
+    private static void teleportMenu() {
+        GameScene.show(new WndOptions(msg("teleport"),msg("teleport_choose"),msg("teleport_manual"),msg("teleport_region"),msg("teleport_variant")) {
+            @Override protected void onSelect(int i){if(i==0)teleport();else if(i==1)regionList();else variantList();}
+        });
+    }
+    private static void regionList(){
+        Map<String,List<com.shatteredpixel.shatteredpixeldungeon.routes.RouteRegistry.Floor<com.shatteredpixel.shatteredpixeldungeon.levels.Level>>> groups=new LinkedHashMap<>();
+        for(var f:com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.floors()) {
+            String id=f.region;
+            if(id.equals("void"))id += " / "+f.address.branch;
+            groups.computeIfAbsent(id,k->new ArrayList<>()).add(f);
+        }
+        List<String> ids=new ArrayList<>(groups.keySet());List<String> labels=new ArrayList<>();
+        for(String id:ids){String key=id.split(" / ")[0];String label=msg("region_"+key);if(Messages.NO_TEXT_FOUND.equals(label))label=key;labels.add(label+id.substring(key.length()));}
+        choose(labels,0,i->floorList(groups.get(ids.get(i)),null));
+    }
+    private static void variantList(){
+        String[] ids={FrozenContent.ID,com.shatteredpixel.shatteredpixeldungeon.content.GehennaContent.ID,com.shatteredpixel.shatteredpixeldungeon.content.DinosaurContent.ID,com.shatteredpixel.shatteredpixeldungeon.content.ServerContent.ID,com.shatteredpixel.shatteredpixeldungeon.content.ShadowContent.ID};
+        String[] pools={"sewers","prison","caves","city","halls"};
+        String[] names={"frozen_sewers","gehenna","dinosaur_caves","server_room","shadow_zone"};
+        List<String> labels=new ArrayList<>();for(String name:names)labels.add(msg("region_"+name));
+        choose(labels,0,i->{List<com.shatteredpixel.shatteredpixeldungeon.routes.RouteRegistry.Floor<com.shatteredpixel.shatteredpixeldungeon.levels.Level>> floors=new ArrayList<>();
+            for(var f:com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.floors())if(f.address.branch==0&&f.region.equals(pools[i])&&!(i==4&&f.boss))floors.add(f);
+            floorList(floors,ids[i]);});
+    }
+    private static void floorList(List<com.shatteredpixel.shatteredpixeldungeon.routes.RouteRegistry.Floor<com.shatteredpixel.shatteredpixeldungeon.levels.Level>> floors,String variant){
+        List<String> names=new ArrayList<>();for(var f:floors)names.add(f.address.depth+" / "+f.address.branch+(f.boss?" [Boss]":""));
+        choose(names,0,i->{var f=floors.get(i);if(requireReady()&&!DevToolsAPI.teleport(f.address.depth,f.address.branch,variant))GameScene.show(new WndMessage(msg("teleport_blocked")));});
+    }
+    private static void choose(List<String> labels,int page,java.util.function.IntConsumer selected){
+        int start=page*5,end=Math.min(labels.size(),start+5);List<String> opts=new ArrayList<>(labels.subList(start,end));
+        int prev=page>0?opts.size():-1;if(prev>=0)opts.add("<");int next=end<labels.size()?opts.size():-1;if(next>=0)opts.add(">");
+        GameScene.show(new WndOptions(msg("teleport"),(page+1)+" / "+((labels.size()+4)/5),opts.toArray(new String[0])){
+            @Override protected void onSelect(int i){if(i==prev)choose(labels,page-1,selected);else if(i==next)choose(labels,page+1,selected);else selected.accept(start+i);}
         });
     }
     private static boolean requireReady() {
@@ -152,7 +201,7 @@ public final class WndForkDebug {
             @Override public void onSelect(boolean yes,String text) {
                 if(!yes || !requireReady())return;try{String[] args=text.trim().split("\\s+");if(args.length>2)throw new IllegalArgumentException();
                     int d=Integer.parseInt(args[0]),b=args.length==2?Integer.parseInt(args[1]):0;
-                    if(com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.floor(d,b)==null)throw new IllegalArgumentException();DevToolsAPI.teleport(d,b);}catch(RuntimeException e){GameScene.show(new WndMessage(msg("invalid")));}
+                    if(com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.floor(d,b)==null)throw new IllegalArgumentException();if(!DevToolsAPI.teleport(d,b,null))GameScene.show(new WndMessage(msg("teleport_blocked")));}catch(RuntimeException e){GameScene.show(new WndMessage(msg("invalid")));}
             }
         });
     }

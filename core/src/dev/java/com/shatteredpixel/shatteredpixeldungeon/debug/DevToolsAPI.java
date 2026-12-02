@@ -24,7 +24,15 @@ public final class DevToolsAPI {
     public static boolean unlockAll(){return unlockAll && !Dungeon.daily && !Dungeon.dailyReplay;}
     public static void toggleUnlockAll(){unlockAll=!unlockAll;if(unlockAll)nextRun=true;}
     public static boolean god(){return god && isDebugRun();}
-    public static void toggleGod(){if(isDebugRun())god=!god;}
+    public static void toggleGod(){if(canUse())god=!god;}
+    public static void resetGod(){god=false;}
+    public static boolean canOpen(){return !Dungeon.daily && !Dungeon.dailyReplay && Dungeon.hero != null && Dungeon.hero.isAlive();}
+    /** Explicit opt-in: a converted save can no longer award profile rewards. */
+    public static boolean enableCurrentRun(){
+        if(!canOpen() || !ready())return false;
+        Dungeon.debugRun=true;
+        return true;
+    }
     private DevToolsAPI() {}
     public static boolean available() { return true; }
     public static boolean pending() { return nextRun; }
@@ -47,7 +55,10 @@ public final class DevToolsAPI {
     public static boolean canUse() {
         // SPD leaves the current actor set to the hero while waiting for input.
         // A different actor's turn must still block debug mutations.
-        return isDebugRun() && Dungeon.hero != null && Dungeon.hero.isAlive()
+        return isDebugRun() && ready();
+    }
+    private static boolean ready(){
+        return canOpen()
             && Dungeon.level != null && Dungeon.hero.ready && Dungeon.hero.paralysed == 0
             && !Dungeon.hero.resting && Dungeon.hero.curAction == null
             && Actor.isCurrentOrIdle(Dungeon.hero) && !com.watabou.noosa.Game.switchingScene();
@@ -103,11 +114,15 @@ public final class DevToolsAPI {
     public static void teleport(int depth) {
         teleport(depth,0);
     }
-    public static void teleport(int depth,int branch) {
+    public static void teleport(int depth,int branch) { teleport(depth,branch,null); }
+    /** Select an alternate variant before generating its first floor, never overwrite saved maps. */
+    public static boolean teleport(int depth,int branch,String variant) {
         if (!canUse() || (depth==Dungeon.depth&&branch==Dungeon.branch)
-                || com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.floor(depth,branch)==null) return;
+                || com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.floor(depth,branch)==null) return false;
+        if (variant!=null && !ContentGame.debugSelectRegion(depth,branch,variant)) return false;
         InterlevelScene.returnDepth=depth; InterlevelScene.returnBranch=branch; InterlevelScene.returnPos=-1;
         InterlevelScene.mode=InterlevelScene.Mode.RETURN;
         ShatteredPixelDungeon.switchScene(InterlevelScene.class);
+        return true;
     }
 }

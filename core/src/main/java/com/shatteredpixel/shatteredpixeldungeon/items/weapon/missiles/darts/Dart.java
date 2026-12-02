@@ -154,6 +154,12 @@ public class Dart extends MissileWeapon {
 		}
 	}
 
+    /** A monster's shot must never use the hero's cached crossbow or ability state. */
+    public int procAsEnemy(Char attacker,Char defender,int damage){
+        Crossbow saved=bow;
+        try{bow=null;return proc(attacker,defender,damage);}finally{bow=saved;}
+    }
+
 	@Override
 	public int proc(Char attacker, Char defender, int damage) {
 		if (bow != null && !processingChargedShot){

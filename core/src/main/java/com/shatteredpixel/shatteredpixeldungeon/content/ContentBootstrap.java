@@ -23,7 +23,10 @@ public final class ContentBootstrap {
         Alpha81.register();
         MirrorContent.register();
         VoidRouteAPI.register();
+        BonusRegionAPI.register();
+        TearsContent.register();
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroAPI.register();
+        com.shatteredpixel.shatteredpixeldungeon.journal.ForkJournal.register();
         registered = true;
     }
 }

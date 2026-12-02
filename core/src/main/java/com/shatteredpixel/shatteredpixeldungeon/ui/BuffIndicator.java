@@ -346,7 +346,7 @@ public class BuffIndicator extends Component {
 		public void updateIcon(){
 			((BuffIcon)icon).refresh(buff);
 			//round up to the nearest pixel if <50% faded, otherwise round down
-			if (!large || buff.iconTextDisplay().isEmpty()) {
+			if ((!large && !(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen)) || buff.iconTextDisplay().isEmpty()) {
 				text.visible = false;
 				grey.visible = true;
 				float fadeHeight = GameMath.gate(0, buff.iconFadePercent(), 1) * icon.height();
@@ -361,7 +361,7 @@ public class BuffIndicator extends Component {
 				grey.visible = false;
 				if (buff.type == Buff.buffType.POSITIVE)        text.hardlight(CharSprite.POSITIVE);
 				else if (buff.type == Buff.buffType.NEGATIVE)   text.hardlight(CharSprite.NEGATIVE);
-				text.alpha(0.7f);
+				text.alpha(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen?1f:0.7f);
 
 				text.text(buff.iconTextDisplay());
 				text.measure();

@@ -97,6 +97,7 @@ public final class RouteRegistry<F> {
         if (endings.putIfAbsent(ending.id, ending) != null) throw new IllegalArgumentException("Duplicate ending: " + ending.id);
     }
     public Floor<F> floor(String id) { return floors.get(id); }
+    public List<Floor<F>> floors() { return Collections.unmodifiableList(new ArrayList<>(floors.values())); }
     public Floor<F> floor(Address address) { return addresses.get(address); }
     public Route route(String id) { return routes.get(id); }
     public Ending ending(String id) { return endings.get(id); }

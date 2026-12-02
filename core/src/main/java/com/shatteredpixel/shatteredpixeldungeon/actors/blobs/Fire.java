@@ -77,6 +77,7 @@ public class Fire extends Blob {
 							|| cur[cell-Dungeon.level.width()] > 0
 							|| cur[cell+Dungeon.level.width()] > 0)) {
 						if (com.shatteredpixel.shatteredpixeldungeon.levels.FrozenEnvironment.applies(Dungeon.level)
+                                && Dungeon.level.map[cell] != com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.ICE_BLOCK
                                 && !com.shatteredpixel.shatteredpixeldungeon.levels.FrozenRules.canSpread(true,com.watabou.utils.Random.Int(2))){off[cell]=0;continue;}
                         fire = com.shatteredpixel.shatteredpixeldungeon.levels.GehennaRules.applies(Dungeon.level) ? 8 : 4;
                         burn( cell );

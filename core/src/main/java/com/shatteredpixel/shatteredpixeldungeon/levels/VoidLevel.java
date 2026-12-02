@@ -73,7 +73,7 @@ public class VoidLevel extends Level {
     @Override protected void createMobs(){
         if(stage()==2){Vanishing boss=new Vanishing();boss.pos=p(11,7);boss.configure(VoidRouteAPI.origin().region);mobs.add(boss);return;}
         if(stage()!=0&&stage()!=1)return;
-        for(int i=0;i<10+VoidRouteAPI.origin().region;i++){int c=free();if(c<0)break;Mob m=Random.Float()<VoidRules.PETRIFY_CHANCE?new VoidStatue():createMob();if(m!=null){m.pos=c;mobs.add(m);}}
+        for(int i=0;i<10+VoidRouteAPI.origin().region;i++){int c=free();if(c<0)break;Mob m=Random.Float()<VoidRules.PETRIFY_CHANCE?new VoidStatue():HardBestiary.replace(this,createMob());if(m!=null){m.pos=c;mobs.add(m);}}
     }
     @Override protected void createItems(){
         itemsToSpawn.clear();if(stage()>1)return;
@@ -97,7 +97,7 @@ public class VoidLevel extends Level {
     @Override public void storeInBundle(Bundle b){super.storeInBundle(b);b.put("void_portals",portals);b.put("void_defeated",defeated);}
     @Override public void restoreFromBundle(Bundle b){super.restoreFromBundle(b);portals=b.getIntArray("void_portals");defeated=b.getBoolean("void_defeated");}
     public void victory(Item stolen){
-        if(defeated)return;defeated=true;unseal();GameScene.bossSlain();
+        if(defeated)return;defeated=true;com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.event("boss.vanishing");unseal();GameScene.bossSlain();
         if(stolen!=null){com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(Dungeon.hero,com.shatteredpixel.shatteredpixeldungeon.actors.buffs.VoidReturn.class).item=stolen;}
         Dungeon.hero.interrupt();
     }

@@ -45,7 +45,13 @@ public final class TaintedHeroAPI {
         if(h.belongings.armor()!=null)choices.add(h.belongings.armor());
         if(h.belongings.ring()!=null)choices.add(h.belongings.ring());
         if(h.belongings.misc() instanceof Ring)choices.add(h.belongings.misc());
-        Item i=choices.get(com.watabou.utils.Random.Int(choices.size()));if(i==null)h.STR++;else i.upgrade();
+        Item i=choices.get(com.watabou.utils.Random.Int(choices.size()));if(i==null){
+            h.STR++;
+            com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p(com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(TaintedHeroAPI.class,"trained_strength"));
+        }else{
+            i.upgrade();
+            com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p(com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(TaintedHeroAPI.class,"trained_equipment"));
+        }
     }
     public static int health(Hero h){int n=h.pointsInTalent(Talent.COOL_HEALTH);return TaintedRules.health(n);}
     public static void food(Hero h){int n=h.pointsInTalent(Talent.HEAL_MEAL);if(n>0)h.HP=Math.min(h.HT,h.HP+TaintedRules.meal(n));}

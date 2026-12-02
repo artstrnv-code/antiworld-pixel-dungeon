@@ -171,6 +171,7 @@ public class StartScene extends PixelScene {
 		
 		private Image hero;
 		private RenderedTextBlock name;
+        private float nameZoom;
 		private RenderedTextBlock lastPlayed;
 		
 		private Image steps;
@@ -189,6 +190,7 @@ public class StartScene extends PixelScene {
 			add( bg );
 			
 			name = PixelScene.renderTextBlock(9);
+            nameZoom = name.zoom();
 			add(name);
 
 			lastPlayed = PixelScene.renderTextBlock(6);
@@ -302,8 +304,11 @@ public class StartScene extends PixelScene {
 				hero.y = y + (height - hero.height())/2f;
 				align(hero);
 				
-				name.setPos(
-						hero.x + hero.width() + 6,
+                name.zoom(nameZoom);
+                float available = Math.max(1, x+width-42-(hero.x+hero.width()+6));
+                if(name.width()>available)name.zoom(nameZoom*available/name.width());
+                name.setPos(
+                        hero.x + hero.width() + 6,
 						y + (height - name.height() - lastPlayed.height() - 2)/2f
 				);
 				align(name);
