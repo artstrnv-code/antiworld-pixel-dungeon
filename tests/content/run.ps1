@@ -4,7 +4,7 @@ $out = Join-Path ([System.IO.Path]::GetTempPath()) ('spd-content-' + [guid]::New
 try {
     New-Item -ItemType Directory -Path $out | Out-Null
     $src = 'core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/content'
-    javac --release 11 -Xlint:all -d $out "$src/ContentRegistry.java" "$src/ContentRun.java" "$src/AlphaBalance.java" 'tests/content/ContentCoreTest.java'
+    javac --release 11 -Xlint:all -d $out "$src/ContentRegistry.java" "$src/ContentRun.java" "$src/../utils/ExtendedSeed.java" "$src/AlphaBalance.java" 'tests/content/ContentCoreTest.java'
     if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }
     java -cp $out ContentCoreTest
     if ($LASTEXITCODE -ne 0) { throw 'Test failed' }

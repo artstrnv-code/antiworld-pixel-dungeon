@@ -339,6 +339,7 @@ public enum Rankings {
 		rec.gameData.put( GAME_VERSION, Dungeon.initialVersion );
 
 		rec.gameData.put( SEED, Dungeon.seed );
+        rec.gameData.put(Dungeon.EXTENDED_SEED,Dungeon.extendedSeedCode());
 		rec.gameData.put( CUSTOM_SEED, Dungeon.customSeedText );
 		rec.gameData.put( DAILY, Dungeon.daily );
 		rec.gameData.put( DAILY_REPLAY, Dungeon.dailyReplay );
@@ -381,11 +382,13 @@ public enum Rankings {
 
 		if (rec.gameData.contains(SEED)){
 			Dungeon.seed = rec.gameData.getLong(SEED);
+            Dungeon.restoreExtendedSeed(rec.gameData.getString(Dungeon.EXTENDED_SEED));
 			Dungeon.customSeedText = rec.gameData.getString(CUSTOM_SEED);
 			Dungeon.daily = rec.gameData.getBoolean(DAILY);
 			Dungeon.dailyReplay = rec.gameData.getBoolean(DAILY_REPLAY);
 		} else {
 			Dungeon.seed = -1;
+            Dungeon.extendedSeed=null;
 			Dungeon.customSeedText = "";
 			Dungeon.daily = Dungeon.dailyReplay = false;
 		}

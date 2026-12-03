@@ -20,7 +20,7 @@ public class CityOfTearsLevel extends TearsBranchLevel {
     public void eraseAir(int c){TearsSurface t=at(c);if(t!=null&&(t.kind==TearsSurface.SMALL||t.kind==TearsSurface.COLUMN))t.remove(this);}
     public void spawnBubble(){java.util.ArrayList<Integer> cells=new java.util.ArrayList<>();for(int c=0;c<length();c++)if(open(c)&&at(c)==null&&Actor.findChar(c)==null&&distance(c,Dungeon.hero.pos)<=8)cells.add(c);if(!cells.isEmpty())surface(Random.element(cells),TearsSurface.SMALL,true);}
     @Override public Mob createMob(){int r=Random.Int(25);return r==0?new TearsMobs.Acromant():r<7?new TearsMobs.Guard():r<13?new TearsMobs.Elder():r<19?new TearsMobs.Lady():new TearsMobs.Mage();}
-    @Override protected void createMobs(){for(int i=0;i<18;i++)put(createMob(),free(5));}
+    @Override protected void createMobs(){for(int i=0;i<18;i++)put(com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.replace(this,createMob()),free(5));}
     @Override protected void createItems(){for(Item item:itemsToSpawn){int c=free(2);if(c>=0)drop(item,c);}itemsToSpawn.clear();for(int i=0;i<6;i++){int c=free(2);if(c>=0)drop(Generator.randomUsingDefaults(),c);}for(int i=0;i<4;i++){int c=free(1);if(c>=0)drop(new SealedBubble(),c);}for(int i=0;i<25;i++){int c=free(0);if(c>=0)surface(c,TearsSurface.SMALL,false);}}
     @Override public void occupyCell(Char ch){super.occupyCell(ch);if(!ch.isAlive())return;TearsSurface t=at(ch.pos);if(ch==Dungeon.hero){TearsOxygen air=Buff.affect(ch,TearsOxygen.class);if(breathable(ch.pos))air.change(TearsRules.OXYGEN);else if(t!=null&&t.kind==TearsSurface.SMALL){air.change(TearsRules.SMALL);t.remove(this);}}else if(ch instanceof TearsMobs.Elder&&breathable(ch.pos))ch.die(this);else if(ch instanceof TearsMobs.Acromant)eraseAir(ch.pos);}
 }

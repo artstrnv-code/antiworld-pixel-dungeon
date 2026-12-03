@@ -255,7 +255,7 @@ public class SPDSettings extends GameSettings {
 	}
 
 	public static String customSeed() {
-		return getString( KEY_CUSTOM_SEED, "", 20);
+		return getString( KEY_CUSTOM_SEED, "", 64);
 	}
 
 	public static void lastDaily( long value ){

@@ -80,15 +80,21 @@ public abstract class RemainsItem extends Item {
 
 	public static RemainsItem get(HeroClass cls){
 		switch (cls){
+            case TAINTED_WARRIOR:return new TaintedRemains.BrokenKettlebell();
+            case TAINTED_MAGE:return new TaintedRemains.CrackedFlask();
+            case TAINTED_ROGUE:return new TaintedRemains.FleshScrap();
+            case TAINTED_HUNTRESS:return new TaintedRemains.SproutedBag();
+            case TAINTED_DUELIST:return new TaintedRemains.WeldingShard();
+            case TAINTED_CLERIC:return new TaintedRemains.BloodyPage();
 			case WARRIOR: default:
 				return new SealShard();
 			case MAGE:
 				return new BrokenStaff();
 			case ROGUE:
 				return new CloakScrap();
-			case TAINTED_HUNTRESS: case HUNTRESS:
+			case HUNTRESS:
 				return new BowFragment();
-			case TAINTED_DUELIST: case DUELIST:
+			case DUELIST:
 				return new BrokenHilt();
 			case CLERIC:
 				return new TornPage();

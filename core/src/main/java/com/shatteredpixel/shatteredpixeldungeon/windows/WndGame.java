@@ -69,6 +69,12 @@ public class WndGame extends Window {
             });
         }
 
+        if (Dungeon.hero != null && Dungeon.hero.isAlive() && !Dungeon.daily && !Dungeon.dailyReplay) {
+            addButton(new RedButton("J+-") {
+                @Override protected void onClick() { hide(); WndJpmConsole.open(); }
+            });
+        }
+
 		// Challenges window
 		if (Dungeon.challenges > 0) {
 			addButton( curBtn = new RedButton( Messages.get(this, "challenges") ) {

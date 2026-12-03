@@ -1,2 +1,2 @@
 package com.shatteredpixel.shatteredpixeldungeon;
-public final class Dungeon { public static long seed; public static int branch; public static boolean daily,dailyReplay; }
+public final class Dungeon { public static long seed; public static com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed extendedSeed; public static int branch,depth,challenges; public static boolean daily,dailyReplay,debugRun; public static boolean levelHasBeenGenerated(int d,int b){return false;} public static boolean isChallenged(int mask){return (challenges&mask)!=0;} }

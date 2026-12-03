@@ -287,24 +287,15 @@ public enum Bestiary {
 		classConversions.put(VaultElemental.Shock.class,        Elemental.ShockElemental.class);
 		classConversions.put(VaultGolem.class,                  Golem.class);
 
-		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.TeamLead.class,DwarfKing.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.BossJunior.class,Ghoul.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.Junior.class,Ghoul.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.BossSysadmin.class,Warlock.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.Sysadmin.class,Warlock.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.BlueMonk.class,Monk.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.BlueSenior.class,Senior.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.BossMarvel.class,Golem.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.Marvel.class,Golem.class);
+		// APD boss summons share the corresponding APD regional entry.
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.BossJunior.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.Junior.class);
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.BossSysadmin.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.Sysadmin.class);
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.BossMarvel.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ServerMobs.Marvel.class);
         classConversions.put(DwarfKing.DKGhoul.class,           Ghoul.class);
 		classConversions.put(DwarfKing.DKWarlock.class,         Warlock.class);
 		classConversions.put(DwarfKing.DKMonk.class,            Monk.class);
 		classConversions.put(DwarfKing.DKGolem.class,           Golem.class);
 
-		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ShadowMobs.Incubus.class, Succubus.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ShadowMobs.ShadowScorpio.class, Scorpio.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ShadowMobs.Ripper.class, RipperDemon.class);
-        classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ShadowMobs.Spawner.class, DemonSpawner.class);
         classConversions.put(YogDzewa.YogRipper.class,          RipperDemon.class);
 		classConversions.put(YogDzewa.YogEye.class,             Eye.class);
 		classConversions.put(YogDzewa.YogScorpio.class,         Scorpio.class);

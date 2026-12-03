@@ -1,6 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.content;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -40,6 +41,14 @@ public final class ContentGame {
     private static java.util.function.IntSupplier itemBonus = () -> 0;
     public static void setItemChanceBonus(java.util.function.IntSupplier bonus) { itemBonus = Objects.requireNonNull(bonus); }
     public static boolean enabled() { return run.enabled(); }
+    public static double modMultiplier(){return Dungeon.extendedSeed==null?1d:Dungeon.extendedSeed.modMultiplier();}
+    private static int modNativeWeight(){return Dungeon.extendedSeed==null?ContentRegistry.NATIVE_WEIGHT:Dungeon.extendedSeed.nativeWeight(ContentRegistry.NATIVE_WEIGHT);}
+    public static boolean modRoll(String id,double probability){
+        if(Dungeon.extendedSeed==null || !run.enabled())return Random.Float()<probability;
+        return run.next("replacement."+id)<Math.min(1,probability*modMultiplier());
+    }
+    public static double regionRoll(String id,long key){return run.fixed("route."+id,key);}
+    public static float modReplacementRoll(String id){return run.enabled()?(float)run.next("replacement."+id):Random.Float();}
     private static int missingItemSprite;
     public static void setMissingItemSprite(int sprite) { missingItemSprite = sprite; }
     /** For custom factories and recipes only: never replace native SPD placeholders. */
@@ -73,6 +82,7 @@ public final class ContentGame {
         if (enabled) for (String id : MetaGame.unlockIds()) if (MetaGame.isUnlocked(id)) opened.add(id);
         if (enabled && InterestingAccess.allows("feature.mirror_room")) opened.add("feature.mirror_room");
         run.begin(Dungeon.seed, enabled, opened);
+        run.extended(Dungeon.extendedSeed);
         if (enabled) {
             for (var e : regionVariants.entries()) {int mode=MetaGame.isUnlocked(ParadiseContent.EDITOR)?ParadiseProfile.mode(e.id):0;if(mode!=1)run.consume("region.available."+e.id);if(mode==2)run.consume("region.force."+e.id);}
             if(MetaGame.isUnlocked(ParadiseContent.EDITOR))for(var e:items.entries()){int mode=ParadiseProfile.mode(e.id);if(mode==1)run.consume("editor.off."+e.id);else if(mode==2)run.consume("editor.force."+e.id);}
@@ -94,13 +104,14 @@ public final class ContentGame {
             boolean enabled = bundle.getBoolean(ENABLED);
             if ((Dungeon.daily || Dungeon.dailyReplay) && enabled) throw new IllegalArgumentException("Content in daily run");
             run.restore(Dungeon.seed, enabled, bundle.getStringArray(UNLOCKS), bundle.getStringArray(USED), bundle.getStringArray(COUNTERS));
+            run.extended(Dungeon.extendedSeed);
         } catch (RuntimeException ex) { throw new IOException("Invalid content run state", ex); }
     }
     public static boolean unlockedForRun(String id) { return run.unlocked(id); }
     /** Conditional source-specific replacement, with the same relative bonus as random pools. */
     public static boolean specialRoll(String id, double probability) {
         return run.enabled() && run.unlocked(id)
-                && run.next("special."+id) < Math.min(1d, probability*(1d+Math.max(0,itemBonus.getAsInt())/100d));
+                && run.next("special."+id) < Math.min(1d, probability*(probability>=1d?1d:modMultiplier())*(1d+Math.max(0,itemBonus.getAsInt())/100d));
     }
     private static void concrete(Class<?> cls) {
         Objects.requireNonNull(cls);
@@ -130,7 +141,7 @@ public final class ContentGame {
         List<ContentRegistry.Entry<Class<? extends Item>,RouteRegistry.Context>> options = items.eligible(
                 pool.name(), context, run::unlocked, e -> !run.used("editor.off."+e.id) && (!unique || !run.used("artifact." + e.id)));
         if (options.isEmpty()) return null;
-        var choice = ContentRegistry.choose(options, ContentRegistry.NATIVE_WEIGHT, run.next("item." + pool.name()), itemBonus.getAsInt()+(Dungeon.branch==MirrorContent.BRANCH?MirrorRules.RARE_WEIGHT_BONUS:0));
+        var choice = ContentRegistry.choose(options, modNativeWeight(), run.next("item." + pool.name()), itemBonus.getAsInt()+(Dungeon.branch==MirrorContent.BRANCH?MirrorRules.RARE_WEIGHT_BONUS:0));
         var forced=new ArrayList<ContentRegistry.Entry<Class<? extends Item>,RouteRegistry.Context>>();for(var option:options)if(run.used("editor.force."+option.id))forced.add(option);if(!forced.isEmpty())choice=forced.get(Math.min(forced.size()-1,(int)(run.next("forced."+pool.name())*forced.size())));
         if (choice == null) return null;
         Item item = Objects.requireNonNull(Reflection.newInstance(choice.value), "Invalid item factory: " + choice.id).random();
@@ -168,7 +179,7 @@ public final class ContentGame {
         options.sort(Comparator.comparing(e -> e.id));
         ArrayList<Class<? extends Mob>> result = new ArrayList<>(nativeMobs);
         for (int i=0; i<result.size(); i++) {
-            var choice = ContentRegistry.choose(options, ContentRegistry.NATIVE_WEIGHT, run.next("mob."+floor.id));
+            var choice = ContentRegistry.choose(options, modNativeWeight(), run.next("mob."+floor.id));
             if (choice != null) result.set(i, choice.value);
         }
         return result;
@@ -207,10 +218,9 @@ public final class ContentGame {
                 Collections.unmodifiableMap(copy), RouteRegistry.always()));
         copy.forEach((floor, cls) -> variantClasses.put(cls, floor));
     }
-    /** DEV only: choose an ungenerated region's variant without modifying profile unlocks. */
+    /** Debug-run tools: choose an ungenerated region variant without modifying profile unlocks. */
     public static boolean debugSelectRegion(int depth,int branch,String id) {
-        if (!com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.available()
-                || !Dungeon.debugRun || Dungeon.daily || Dungeon.dailyReplay || !run.enabled() || branch!=0) return false;
+        if (!Dungeon.debugRun || Dungeon.daily || Dungeon.dailyReplay || !run.enabled() || branch!=0) return false;
         var floor=RouteGame.floor(depth,branch);
         var variant=regionVariants.entry(id);
         if(floor==null || variant==null || !variant.pool.equals(floor.region) || !variant.value.containsKey(floor.id)) return false;
@@ -223,7 +233,7 @@ public final class ContentGame {
     }
     private static ContentRegistry.Entry<Map<String,Class<? extends Level>>,RouteRegistry.Context> regionChoice(String region) {
         if (!run.enabled()) return null;
-        if (Dungeon.debugRun && com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.available()) {
+        if (Dungeon.debugRun) {
             for (var entry : regionVariants.entries()) if(entry.pool.equals(region) && run.used("debug.region."+entry.id)) return entry;
         }
         // Old saves keep their original set of region variants after a content update.
@@ -231,7 +241,12 @@ public final class ContentGame {
         var options = regionVariants.eligible(region, context, run::unlocked, e -> run.used("region.available." + e.id));
         for (var option : options) if (run.used("region.force." + option.id)) return option;
         if (options.isEmpty()) return null;
-        return ContentRegistry.choose(options, ContentRegistry.NATIVE_WEIGHT, run.fixed("region."+region, 0));
+        return ContentRegistry.choose(options, ContentRegistry.NATIVE_WEIGHT, run.fixed("region."+region, Dungeon.isChallenged(Challenges.TANGLED) ? variantDepth(region) : 0));
+    }
+    private static int variantDepth(String region){
+        int first=1,last=1;boolean found=false;
+        for(var f:RouteGame.floors())if(f.address.branch==0&&f.region.equals(region)){if(!found){first=last=f.address.depth;found=true;}else{first=Math.min(first,f.address.depth);last=Math.max(last,f.address.depth);}}
+        return found?Math.max(first,Math.min(last,Dungeon.depth)):Dungeon.depth;
     }
     public static boolean regionVariantSelected(String id) {
         var entry = regionVariants.entry(id);

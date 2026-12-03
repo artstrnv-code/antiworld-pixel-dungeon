@@ -36,6 +36,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SacrificialFire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AdrenalineSurge;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Alpha25Buffs;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArtifactRecharge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awareness;
@@ -281,7 +282,7 @@ public class Hero extends Char {
 	}
 
 	public int STR() {
-		int strBonus = 0;
+		int strBonus = buff(Alpha25Buffs.KettlebellStrength.class)!=null?1:0;
 
 		strBonus += RingOfMight.strengthBonus( this );
 		
@@ -704,7 +705,8 @@ public class Hero extends Char {
 			dr += buff(HoldFast.class).armorBonus();
 		}
 		
-		return TaintedRogueAPI.defense(this,dr);
+		Alpha25Buffs.FleshDefense remains=buff(Alpha25Buffs.FleshDefense.class);
+        return TaintedRogueAPI.defense(this,dr)+(remains==null?0:remains.bonus);
 	}
 	
 	@Override
@@ -782,6 +784,7 @@ public class Hero extends Char {
 		}
 
 		speed = AscensionChallenge.modifyHeroSpeed(speed)*TaintedHeroAPI.speedFactor(this);
+        if(buff(Alpha25Buffs.Shiny.class)!=null)speed*=1.15f;
 		
 		return speed;
 		

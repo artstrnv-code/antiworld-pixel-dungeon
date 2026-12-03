@@ -209,7 +209,7 @@ public class WndHero extends WndTabbed {
 			} else if (!Dungeon.customSeedText.isEmpty()){
 				statSlot( Messages.get(this, "custom_seed"), "_" + Dungeon.customSeedText + "_" );
 			} else {
-				statSlot( Messages.get(this, "dungeon_seed"), DungeonSeed.convertToCode(Dungeon.seed) );
+				statSlot( Messages.get(this, "dungeon_seed"), Dungeon.shareSeed() );
 			}
 
 			pos += GAP;
@@ -222,7 +222,7 @@ public class WndHero extends WndTabbed {
 			do {
 				txt = PixelScene.renderTextBlock( label, size );
 				size--;
-			} while (txt.width() >= WIDTH * 0.55f);
+			} while (size >= 4 && txt.width() >= WIDTH * 0.55f);
 			txt.setPos(0, pos + (6 - txt.height())/2);
 			PixelScene.align(txt);
 			add( txt );
@@ -231,8 +231,9 @@ public class WndHero extends WndTabbed {
 			do {
 				txt = PixelScene.renderTextBlock( value, size );
 				size--;
-			} while (txt.width() >= WIDTH * 0.45f);
-			txt.setPos(WIDTH * 0.55f, pos + (6 - txt.height())/2);
+			} while (size >= 4 && txt.width() >= WIDTH * 0.45f);
+            txt.maxWidth((int)(WIDTH * 0.45f));
+			txt.setPos(WIDTH * 0.55f, pos + Math.max(0,(6 - txt.height())/2));
 			PixelScene.align(txt);
 			add( txt );
 			

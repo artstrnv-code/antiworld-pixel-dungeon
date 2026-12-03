@@ -36,8 +36,8 @@ public final class Alpha81 {
     }
     public static boolean opened(String id){return ContentGame.enabled() && ContentGame.unlockedForRun(id);}
     public static Mob replace(Mob m){
-        if(m.getClass()==FrozenSlime.class && opened(IMP) && Random.Float()<.05f)return new IceImp();
-        if(m.getClass()==AngryThief.class && opened(BANDIT) && Random.Float()<.05f)return new BlackestBandit();
+        if(m.getClass()==FrozenSlime.class && opened(IMP) && ContentGame.modRoll("hard_rare",.05f))return new IceImp();
+        if(m.getClass()==AngryThief.class && opened(BANDIT) && ContentGame.modRoll("hard_rare",.05f))return new BlackestBandit();
         return m;
     }
     public static boolean greatCauldron(Level level,int cell){return level instanceof HallsLevel && Dungeon.depth==CAULDRON_DEPTH && opened(CAULDRON) && cell>=0 && cell<level.length() && level.map[cell]==Terrain.ALCHEMY;}

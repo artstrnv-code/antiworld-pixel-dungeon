@@ -208,10 +208,23 @@ public class Dungeon {
 	public static String customSeedText = "";
     public static boolean debugRun = false;
 	public static long seed;
+    public static com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed extendedSeed;
+    public static final String EXTENDED_SEED = "fork_seed_v1";
+    public static String extendedSeedCode(){return extendedSeed==null?"":extendedSeed.code();}
+    public static void restoreExtendedSeed(String text){
+        extendedSeed=com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed.parse(text);
+        if(extendedSeed!=null && extendedSeed.base!=seed) extendedSeed=null;
+    }
+    public static String shareSeed(){return extendedSeed==null?(DungeonSeed.isValid(seed)?DungeonSeed.convertToCode(seed):"?"):extendedSeed.code();}
+    private static void randomExtendedSeed(){
+        seed=DungeonSeed.randomSeed();
+        extendedSeed=new com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed(seed, Random.Long(456976L),Random.Long(308915776L),Random.Int(26));
+    }
 	public static long lastPlayed;
 
 	//we initialize the seed separately so that things like interlevelscene can access it early
 	public static void initSeed(){
+        extendedSeed=null;
 		if (daily) {
 			//Ensures that daily seeds are not in the range of user-enterable seeds
 			seed = SPDSettings.lastDaily() + DungeonSeed.TOTAL_SEEDS;
@@ -221,9 +234,10 @@ public class Dungeon {
 		} else if (!SPDSettings.customSeed().isEmpty()){
 			customSeedText = SPDSettings.customSeed();
 			seed = DungeonSeed.convertFromText(customSeedText);
+            restoreExtendedSeed(customSeedText);
 		} else {
 			customSeedText = "";
-			seed = DungeonSeed.randomSeed();
+			randomExtendedSeed();
 		}
 	}
 	
@@ -234,7 +248,7 @@ public class Dungeon {
         java.util.ArrayList<Integer> available=new java.util.ArrayList<>();for(int bit:Challenges.MASKS)if((challenges&bit)==0)available.add(bit);
         if(!available.isEmpty())challenges|=available.get(Random.Int(available.size()));
         Mob.clearHeldAllies(); Actor.clear();
-        seed=Random.Long();generatedLevels.clear();droppedItems.clear();depth=1;branch=0;
+        if(extendedSeed!=null)randomExtendedSeed();else seed=Random.Long();generatedLevels.clear();droppedItems.clear();depth=1;branch=0;
         RouteGame.beginRun();ContentGame.beginRun();LimitedDrops.reset();Notes.reset();chapters.clear();com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.reset();
         Ghost.Quest.reset();Wandmaker.Quest.reset();Blacksmith.Quest.reset();Imp.Quest.reset();
         Random.pushGenerator(seed+1);SpecialRoom.initForRun();SecretRoom.initForRun();Generator.fullReset();Random.popGenerator();
@@ -343,6 +357,7 @@ public class Dungeon {
 		level.create();
 		RouteGame.decorate(level);
 		ContentGame.decorate(level);
+		com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.generate(level);
 		RouteGame.validateLevel(level);
 		
 		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();
@@ -449,11 +464,12 @@ public class Dungeon {
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.arrive(level);
 		com.shatteredpixel.shatteredpixeldungeon.content.TenguItems.onArrival(level, pos);
 
-        if(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CityOfTearsLevel){
+        if(com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.underwater(level)){
             com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen air=Buff.affect(hero,com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen.class);
-            if(((com.shatteredpixel.shatteredpixeldungeon.levels.CityOfTearsLevel)level).breathable(pos))air.change(40);
+            if(com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.breathable(level,pos))air.change(40);
         }else Buff.detach(hero,com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen.class);
-		Actor.init();
+		if(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring.find(hero)!=null)Buff.affect(hero,com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring.Recharger.class);
+        Actor.init();
 
 		level.addRespawner();
 		
@@ -600,6 +616,7 @@ public class Dungeon {
 			bundle.put( INIT_VER, initialVersion );
 			bundle.put( VERSION, version = Game.versionCode );
 			bundle.put( SEED, seed );
+            bundle.put(EXTENDED_SEED,extendedSeedCode());
 			bundle.put( CUSTOM_SEED, customSeedText );
             bundle.put("fork_debug_run", debugRun);
 			bundle.put( DAILY, daily );
@@ -710,6 +727,7 @@ public class Dungeon {
 
 		seed = bundle.contains( SEED ) ? bundle.getLong( SEED ) : DungeonSeed.randomSeed();
 		customSeedText = bundle.getString( CUSTOM_SEED );
+        restoreExtendedSeed(bundle.getString(EXTENDED_SEED));
         debugRun = bundle.getBoolean("fork_debug_run");
         if (fullLoad) com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.resetGod();
 		daily = bundle.getBoolean( DAILY );
@@ -859,6 +877,7 @@ public class Dungeon {
 		info.version = bundle.getInt( VERSION );
 		info.challenges = bundle.getInt( CHALLENGES );
 		info.seed = bundle.getLong( SEED );
+        info.extendedSeed = bundle.getString(EXTENDED_SEED);
 		info.customSeed = bundle.getString( CUSTOM_SEED );
 		info.daily = bundle.getBoolean( DAILY );
 		info.dailyReplay = bundle.getBoolean( DAILY_REPLAY );

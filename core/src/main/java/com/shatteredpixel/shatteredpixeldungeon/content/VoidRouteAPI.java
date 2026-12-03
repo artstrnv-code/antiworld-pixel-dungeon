@@ -94,7 +94,7 @@ public final class VoidRouteAPI {
         if(RouteGame.context().event(tried))return;
         RouteGame.recordEvent(tried);
         if(!VoidRules.eligible(ContentGame.unlockedForRun(UNLOCK),h.HP,h.HT,h.lvl,equipmentScore(h),RouteGame.context().event(JUMP)))return;
-        if(Random.Float()>=VoidRules.ENTRY_CHANCE)return;
+        if((Dungeon.extendedSeed==null?Random.Float():ContentGame.regionRoll("void.entry",f.address.storageKey()))>=VoidRules.ENTRY_CHANCE)return;
         Level l=Dungeon.level;int best=-1,distance=Integer.MAX_VALUE;
         for(int cell=0;cell<l.length();cell++){
             if(!l.insideMap(cell)||(l.map[cell]!=Terrain.EMPTY&&l.map[cell]!=Terrain.EMPTY_SP&&l.map[cell]!=Terrain.EMPTY_DECO)||!l.passable[cell]||l.getTransition(cell)!=null||l.heaps.get(cell)!=null||Actor.findChar(cell)!=null)continue;

@@ -23,9 +23,9 @@ public final class DevToolsAPI {
     private static boolean nextRun, unlockAll, god;
     public static boolean unlockAll(){return unlockAll && !Dungeon.daily && !Dungeon.dailyReplay;}
     public static void toggleUnlockAll(){unlockAll=!unlockAll;if(unlockAll)nextRun=true;}
-    public static boolean god(){return god && isDebugRun();}
+    public static boolean god(){return (god && isDebugRun()) || com.shatteredpixel.shatteredpixeldungeon.jpm.game.JpmGameAPI.god();}
     public static void toggleGod(){if(canUse())god=!god;}
-    public static void resetGod(){god=false;}
+    public static void resetGod(){god=false;com.shatteredpixel.shatteredpixeldungeon.jpm.game.JpmGameAPI.resetGod();}
     public static boolean canOpen(){return !Dungeon.daily && !Dungeon.dailyReplay && Dungeon.hero != null && Dungeon.hero.isAlive();}
     /** Explicit opt-in: a converted save can no longer award profile rewards. */
     public static boolean enableCurrentRun(){

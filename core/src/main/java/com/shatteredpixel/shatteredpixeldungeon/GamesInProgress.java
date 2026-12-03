@@ -145,6 +145,7 @@ public class GamesInProgress {
 		info.challenges = Dungeon.challenges;
 
 		info.seed = Dungeon.seed;
+        info.extendedSeed = Dungeon.extendedSeedCode();
 		info.customSeed = Dungeon.customSeedText;
 		info.daily = Dungeon.daily;
 		info.dailyReplay = Dungeon.dailyReplay;
@@ -182,6 +183,7 @@ public class GamesInProgress {
 		public int challenges;
 
 		public long seed;
+        public String extendedSeed = "";
 		public String customSeed;
 		public boolean daily;
 		public boolean dailyReplay;

@@ -6,11 +6,13 @@ import java.util.*;
 public final class ContentRun {
     private boolean enabled;
     private long seed;
+    private com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed extended;
+    public void extended(com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed value){extended=value;}
     private final Set<String> unlocks = new TreeSet<>(), used = new TreeSet<>();
     private final Map<String,Long> counts = new TreeMap<>();
     public void begin(long seed, boolean enabled, Collection<String> unlocked) {
         Set<String> next = checked(unlocked);
-        this.seed = seed; this.enabled = enabled;
+        this.seed = seed; this.enabled = enabled; extended=null;
         unlocks.clear(); if (enabled) unlocks.addAll(next);
         used.clear(); counts.clear();
     }
@@ -35,7 +37,8 @@ public final class ContentRun {
         ContentRegistry.id(stream);
         long h = 0xcbf29ce484222325L;
         for (int i=0; i<stream.length(); i++) { h ^= stream.charAt(i); h *= 0x100000001b3L; }
-        long z = seed ^ h ^ (key * 0x9e3779b97f4a7c15L);
+        long streamSeed=extended==null?seed:(stream.startsWith("region.")||stream.startsWith("variant.")||stream.startsWith("route.")?extended.regionSeed():extended.contentSeed());
+        long z = streamSeed ^ h ^ (key * 0x9e3779b97f4a7c15L);
         z = (z ^ (z >>> 30)) * 0xbf58476d1ce4e5b9L;
         z = (z ^ (z >>> 27)) * 0x94d049bb133111ebL;
         z ^= z >>> 31;

@@ -41,7 +41,7 @@ public final class MechanicalHunterAPI {
     public static boolean robot(Char c){return c instanceof Hero&&((Hero)c).heroClass==HeroClass.TAINTED_DUELIST;}
     public static boolean tank(Hero h){return robot(h)&&h.subClass==HeroSubClass.TANK;}
     public static boolean master(Hero h){return robot(h)&&h.subClass==HeroSubClass.VIAL_MASTER;}
-    public static void init(Hero h){h.HT=h.HP=20;h.STR=10;SolderingIron i=new SolderingIron();i.collect();Dungeon.quickslot.setSlot(0,i);for(int k=0;k<4;k++)RobotPart.make(k,2).collect();}
+    public static void init(Hero h){h.HT=h.HP=20;h.STR=10;SolderingIron i=new SolderingIron();i.collect();Dungeon.quickslot.setSlot(0,i);for(int k=0;k<4;k++)RobotPart.make(k,2).collect();com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring spring=new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring();spring.collect();Dungeon.quickslot.setSlot(1,spring);Buff.affect(h,com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring.Recharger.class);}
     public static void onSubclass(Hero h){if(tank(h)){Cannon c=new Cannon();if(!c.collect())Dungeon.level.drop(c,h.pos);}}
     public static boolean immune(Class c){return ToxicGas.class.isAssignableFrom(c)||ParalyticGas.class.isAssignableFrom(c)||Poison.class.isAssignableFrom(c)||Bleeding.class.isAssignableFrom(c)||Burning.class.isAssignableFrom(c)||Fire.class.isAssignableFrom(c);}
     public static void wet(Char c){if(Dungeon.level!=null&&Dungeon.level.insideMap(c.pos)&&Dungeon.level.water[c.pos])Buff.affect(c,Corrosion.class).set(2f,2+Dungeon.scalingDepth()/5);}

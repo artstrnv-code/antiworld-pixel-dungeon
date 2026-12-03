@@ -6,11 +6,16 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.*;
 import com.watabou.utils.Random;
 /** The three ordinary colony roles and the rare NPC-grown mushroom. */
 public class FungalMob extends Mob {
+    private int danceTurns;
+    public boolean dancing(){return danceTurns>0;}
+    @Override public void beckon(int cell){super.beckon(cell);if(kind()==0||kind()==3)danceTurns=6;}
+    @Override public void storeInBundle(com.watabou.utils.Bundle b){super.storeInBundle(b);b.put("dance_turns",danceTurns);}
+    @Override public void restoreFromBundle(com.watabou.utils.Bundle b){super.restoreFromBundle(b);danceTurns=b.getInt("dance_turns");}
     {alignment=Alignment.ALLY;state=PASSIVE;EXP=0;lootChance=0;HP=HT=22;spriteClass=FungalSprite.class;properties.add(Property.IMMOVABLE);}
     @Override public boolean isImmune(Class effect){return com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas.class.isAssignableFrom(effect)||super.isImmune(effect);}
     public int kind(){return 0;}
     public void scale(){int lvl=TaintedHuntressAPI.huntress(Dungeon.hero)?Dungeon.hero.lvl:1;int ht=MyceliumRules.hp(kind(),lvl,TaintedHuntressAPI.mother(Dungeon.hero));if(com.shatteredpixel.shatteredpixeldungeon.levels.DinosaurTerrain.resin(Dungeon.level,pos))ht=Math.max(1,ht/2);if(ht!=HT){HP=Math.max(1,Math.min(ht,HP+ht-HT));HT=ht;}}
-    @Override protected boolean act(){scale();return super.act();}
+    @Override protected boolean act(){if(danceTurns>0)danceTurns--;scale();return super.act();}
     @Override public int damageRoll(){return 0;}
     @Override public boolean reset(){return true;}
     public static class Rat extends FungalMob {

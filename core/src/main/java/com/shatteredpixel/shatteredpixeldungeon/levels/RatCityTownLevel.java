@@ -77,7 +77,7 @@ public class RatCityTownLevel extends RegularLevel {
         int remaining=mobLimit();
         for(Mob m:mobs)if(m.alignment==Char.Alignment.ENEMY)remaining--;
         for(int i=0;i<remaining&&!cells.isEmpty();i++){
-            Mob m=createMob(); rollForChampion(m);
+            Mob m=com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.replace(this,createMob()); rollForChampion(m);
             int n=cells.size()-1;
             if(Char.hasProp(m,Char.Property.LARGE))while(n>=0&&!openSpace[cells.get(n)])n--;
             if(n>=0){m.pos=cells.remove(n);mobs.add(m);}

@@ -262,6 +262,7 @@ public class GameScene extends PixelScene {
 		DungeonTileSheet.setupVariance(Dungeon.level.map.length, Dungeon.seedCurDepth());
 		
 		tiles = new DungeonTerrainTilemap();
+        if(com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.enabled())tiles.hardlight(.65f,.82f,1f);
 		terrain.add( tiles );
         if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ForgeBossLevel){forgeGlow=new com.shatteredpixel.shatteredpixeldungeon.tiles.ForgeGlowTilemap();terrain.add(forgeGlow);}
 

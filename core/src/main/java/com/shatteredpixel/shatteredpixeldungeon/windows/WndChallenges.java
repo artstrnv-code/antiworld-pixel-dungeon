@@ -31,6 +31,8 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
+import com.watabou.noosa.ui.Component;
 
 import java.util.ArrayList;
 
@@ -61,7 +63,10 @@ public class WndChallenges extends Window {
 
 		boxes = new ArrayList<>();
 
-		float pos = TTL_HEIGHT;
+		Component content = new Component();
+        ScrollPane pane = new ScrollPane(content);
+        add(pane);
+        float pos = 0;
 		for (int i=0; i < Challenges.NAME_IDS.length; i++) {
 
 			final String challenge = Challenges.NAME_IDS[i];
@@ -75,7 +80,7 @@ public class WndChallenges extends Window {
 			}
 			cb.setRect( 0, pos, WIDTH-16, BTN_HEIGHT );
 
-			add( cb );
+			content.add(cb);
 			boxes.add( cb );
 			
 			IconButton info = new IconButton(Icons.get(Icons.INFO)){
@@ -88,12 +93,15 @@ public class WndChallenges extends Window {
 				}
 			};
 			info.setRect(cb.right(), pos, 16, BTN_HEIGHT);
-			add(info);
+			content.add(info);
 			
 			pos = cb.bottom();
 		}
 
-		resize( WIDTH, (int)pos );
+		int h = Math.min((int)pos, Math.max(48, PixelScene.uiCamera.height - TTL_HEIGHT - 24));
+        content.setSize(WIDTH, pos);
+        resize(WIDTH, TTL_HEIGHT+h);
+        pane.setRect(0, TTL_HEIGHT, WIDTH, h);
 	}
 
 	@Override

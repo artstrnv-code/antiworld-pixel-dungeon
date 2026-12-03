@@ -78,7 +78,7 @@ public final class RouteGame {
         RouteRegistry.Floor<Level> f = currentFloor();
         List<Consumer<Level>> hooks = f == null ? null : placements.get(f.id);
         if (hooks == null) return; // no RNG or map changes for native content without hooks
-        Random.pushGenerator(Dungeon.seedCurDepth() ^ 0x1f6e6b9718c5aa43L);
+        Random.pushGenerator(Dungeon.seedCurDepth() ^ 0x1f6e6b9718c5aa43L ^ (Dungeon.extendedSeed==null?0:Dungeon.extendedSeed.regionSeed()));
         try { for (Consumer<Level> hook : hooks) hook.accept(level); }
         finally { Random.popGenerator(); }
     }

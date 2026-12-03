@@ -806,6 +806,7 @@ public abstract class Level implements Bundlable {
 		} while ((mob.pos == -1 || PathFinder.distance[mob.pos] < disLimit) && tries > 0);
 
 		if (Dungeon.hero.isAlive() && mob.pos != -1 && PathFinder.distance[mob.pos] >= disLimit) {
+            if(mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Alpha25Mobs.SleepingGuardian&&!com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Alpha25Mobs.SleepingGuardian.safeCell(this,mob.pos))return false;
 			if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.HardMobs.GnollConvict && !com.shatteredpixel.shatteredpixeldungeon.content.LinkedMobAPI.complete(this,(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.HardMobs.GnollConvict)mob,true)) return false;
 			GameScene.add( mob );
 			if (!mob.buffs(ChampionEnemy.class).isEmpty()){
@@ -1197,6 +1198,7 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public void occupyCell( Char ch ){
+        com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.occupy(this,ch);
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.ghost(ch)){if(map[ch.pos]==Terrain.DOOR)Door.enter(ch.pos);return;}
 		if (!ch.isImmune(Web.class) && Blob.volumeAt(ch.pos, Web.class) > 0){
 			blobs.get(Web.class).clear(ch.pos);

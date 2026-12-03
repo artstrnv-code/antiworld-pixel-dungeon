@@ -13,9 +13,8 @@ public class TearsOxygen extends Buff implements com.shatteredpixel.shatteredpix
     public int air(){return air;}
     public void change(int n){air=TearsRules.refill(air,n);if(air>0)suffocation=0;BuffIndicator.refreshHero();}
     @Override public boolean act(){
-        if(!(Dungeon.level instanceof CityOfTearsLevel)||!target.isAlive()){detach();return true;}
-        CityOfTearsLevel l=(CityOfTearsLevel)Dungeon.level;
-        if(l.breathable(target.pos))change(TearsRules.OXYGEN);
+        if(!com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.underwater(Dungeon.level)||!target.isAlive()){detach();return true;}
+        if(com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.breathable(Dungeon.level,target.pos))change(TearsRules.OXYGEN);
         else if(air>0)change(-1);
         else {target.damage(TearsRules.suffocation(++suffocation),this);BuffIndicator.refreshHero();}
         spend(TICK);return true;

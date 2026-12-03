@@ -63,9 +63,10 @@ public class RatCityLevel extends Level {
     @Override protected void createMobs(){
         ArrayList<Integer> cells=freeCells(true,false); Random.shuffle(cells);
         for(int i=0;i<mobLimit()&&!cells.isEmpty();i++){
-            Mob m=createMob();rollForChampion(m);
+            Mob m=com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.replace(this,createMob());rollForChampion(m);
             int index=cells.size()-1;
             if(Char.hasProp(m,Char.Property.LARGE))while(index>=0&&!openSpace[cells.get(index)])index--;
+            if(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Alpha25Mobs.SleepingGuardian){while(index>=0&&!com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Alpha25Mobs.SleepingGuardian.safeCell(this,cells.get(index)))index--;}
             if(index>=0){m.pos=cells.remove(index);mobs.add(m);}
         }
     }

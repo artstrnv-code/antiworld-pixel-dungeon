@@ -204,7 +204,7 @@ public class TitleScene extends PixelScene {
 		btnNews.icon(Icons.get(Icons.NEWS));
 		add(btnNews);
 
-		btnChanges = new StyledButton(GREY_TR,Messages.get(this,"changes")){@Override protected void onClick(){ShatteredPixelDungeon.scene().add(new com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage("ALPHA 18"));}};
+		btnChanges = new StyledButton(GREY_TR,Messages.get(this,"changes")){@Override protected void onClick(){ChangesScene.changesSelected = 0; ShatteredPixelDungeon.switchNoFade(ChangesScene.class);}};
 		btnChanges.icon(Icons.get(Icons.CHANGES));
 		add(btnChanges);
 

@@ -107,6 +107,7 @@ public abstract class ChampionEnemy extends Buff {
 		}
 
 		if (Dungeon.mobsToChampion <= 0 && Dungeon.isChallenged(Challenges.CHAMPION_ENEMIES)) {
+            if(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Alpha25Mobs.SleepingGuardian)return;
 
 			//we block certain standout enemies on floor <10 from becoming champions
 			if (m instanceof Crab  && Dungeon.scalingDepth() <= 3) return;

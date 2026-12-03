@@ -1051,6 +1051,8 @@ public abstract class Mob extends Char {
 		}
 
 		if (alignment == Alignment.ENEMY){
+            com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring spring=com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring.find(Dungeon.hero);
+            if(spring!=null&&Dungeon.hero.isAlive()&&EXP>0)spring.kill();
 			if (buff(Trap.HazardAssistTracker.class) != null){
 				Statistics.hazardAssistedKills++;
 				Badges.validateHazardAssists();

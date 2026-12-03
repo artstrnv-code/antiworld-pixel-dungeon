@@ -37,5 +37,5 @@ public abstract class TearsBranchLevel extends Level {
     @Override public int fallCell(boolean pit){return entrance();}
     @Override public String tilesTex(){return garden()?"environment/tiles_apd_gardeners_tower.png":"environment/tiles_apd_city_of_tears.png";}
     @Override public String waterTex(){return garden()?Assets.Environment.WATER_CITY:"environment/water_apd_city_of_tears.png";}
-    @Override public void playLevelMusic(){com.watabou.noosa.audio.Music.INSTANCE.play(garden()?Assets.Music.CAVES_1:Assets.Music.CITY_1,true);}
+    @Override public void playLevelMusic(){com.watabou.noosa.audio.Music.INSTANCE.play(garden()?"music/apd_gardeners_tower.ogg":"music/apd_city_of_tears.ogg",true);}
 }

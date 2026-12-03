@@ -251,7 +251,7 @@ public class WndRanking extends WndTabbed {
 					} else if (!Dungeon.customSeedText.isEmpty()) {
 						pos = statSlot(this, Messages.get(this, "custom_seed"), "_" + Dungeon.customSeedText + "_", pos);
 					} else {
-						pos = statSlot(this, Messages.get(this, "seed"), DungeonSeed.convertToCode(Dungeon.seed), pos);
+						pos = statSlot(this, Messages.get(this, "seed"), Dungeon.shareSeed(), pos);
 					}
 				} else {
 					pos += GAP + 5;
@@ -283,14 +283,15 @@ public class WndRanking extends WndTabbed {
 							protected void onSelect(int index) {
 								super.onSelect(index);
 								if (index == 0){
-									SPDSettings.customSeed(DungeonSeed.convertToCode(Dungeon.seed));
+									SPDSettings.customSeed(Dungeon.shareSeed());
 									icon.hardlight(1f, 1.5f, 0.67f);
 								}
 							}
 						});
 					}
 				};
-				if (DungeonSeed.convertFromText(SPDSettings.customSeed()) == Dungeon.seed){
+				if (DungeonSeed.convertFromText(SPDSettings.customSeed()) == Dungeon.seed &&
+                        (Dungeon.extendedSeed==null ? com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed.parse(SPDSettings.customSeed())==null : Dungeon.extendedSeedCode().equals(DungeonSeed.formatText(SPDSettings.customSeed())))){
 					icon.hardlight(1f, 1.5f, 0.67f);
 				}
 				btnSeed.icon(icon);
@@ -307,7 +308,7 @@ public class WndRanking extends WndTabbed {
 			do {
 				txt = PixelScene.renderTextBlock( label, size );
 				size--;
-			} while (txt.width() >= WIDTH * 0.55f);
+			} while (size >= 4 && txt.width() >= WIDTH * 0.55f);
 			txt.setPos(0, pos + (6 - txt.height())/2);
 			PixelScene.align(txt);
 			parent.add( txt );
@@ -316,8 +317,9 @@ public class WndRanking extends WndTabbed {
 			do {
 				txt = PixelScene.renderTextBlock( value, size );
 				size--;
-			} while (txt.width() >= WIDTH * 0.45f);
-			txt.setPos(WIDTH * 0.55f, pos + (6 - txt.height())/2);
+			} while (size >= 4 && txt.width() >= WIDTH * 0.45f);
+            txt.maxWidth((int)(WIDTH * 0.45f));
+			txt.setPos(WIDTH * 0.55f, pos + Math.max(0,(6 - txt.height())/2));
 			PixelScene.align(txt);
 			parent.add( txt );
 			

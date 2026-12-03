@@ -9,6 +9,9 @@ import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.Brew;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.Elixir;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.Spell;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotion;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
@@ -26,7 +29,7 @@ public final class ForkJournal {
     private ForkJournal(){}
     private static boolean concrete(Class<?> c){if(!Modifier.isPublic(c.getModifiers())||Modifier.isAbstract(c.getModifiers()))return false;try{c.getConstructor();return true;}catch(NoSuchMethodException e){return false;}}
     private static void item(Class<?> c){if(!Item.class.isAssignableFrom(c)||!concrete(c))return;
-        Catalog cat=MeleeWeapon.class.isAssignableFrom(c)?Catalog.MELEE_WEAPONS:MissileWeapon.class.isAssignableFrom(c)?Catalog.THROWN_WEAPONS:Armor.class.isAssignableFrom(c)?Catalog.ARMOR:Wand.class.isAssignableFrom(c)?Catalog.WANDS:Ring.class.isAssignableFrom(c)?Catalog.RINGS:Artifact.class.isAssignableFrom(c)?Catalog.ARTIFACTS:Trinket.class.isAssignableFrom(c)?Catalog.TRINKETS:ExoticPotion.class.isAssignableFrom(c)?Catalog.EXOTIC_POTIONS:Potion.class.isAssignableFrom(c)?Catalog.POTIONS:ExoticScroll.class.isAssignableFrom(c)?Catalog.EXOTIC_SCROLLS:Scroll.class.isAssignableFrom(c)?Catalog.SCROLLS:Plant.Seed.class.isAssignableFrom(c)?Catalog.SEEDS:Runestone.class.isAssignableFrom(c)?Catalog.STONES:Bomb.class.isAssignableFrom(c)?Catalog.BOMBS:Food.class.isAssignableFrom(c)?Catalog.FOOD:EquipableItem.class.isAssignableFrom(c)?Catalog.MISC_EQUIPMENT:Catalog.MISC_CONSUMABLES;
+        Catalog cat=MeleeWeapon.class.isAssignableFrom(c)?Catalog.MELEE_WEAPONS:MissileWeapon.class.isAssignableFrom(c)?Catalog.THROWN_WEAPONS:Armor.class.isAssignableFrom(c)?Catalog.ARMOR:Wand.class.isAssignableFrom(c)?Catalog.WANDS:Ring.class.isAssignableFrom(c)?Catalog.RINGS:Artifact.class.isAssignableFrom(c)?Catalog.ARTIFACTS:Trinket.class.isAssignableFrom(c)?Catalog.TRINKETS:ExoticPotion.class.isAssignableFrom(c)?Catalog.EXOTIC_POTIONS:(Brew.class.isAssignableFrom(c)||Elixir.class.isAssignableFrom(c))?Catalog.BREWS_ELIXIRS:Potion.class.isAssignableFrom(c)?Catalog.POTIONS:ExoticScroll.class.isAssignableFrom(c)?Catalog.EXOTIC_SCROLLS:Scroll.class.isAssignableFrom(c)?Catalog.SCROLLS:Plant.Seed.class.isAssignableFrom(c)?Catalog.SEEDS:Runestone.class.isAssignableFrom(c)?Catalog.STONES:Bomb.class.isAssignableFrom(c)?Catalog.BOMBS:Food.class.isAssignableFrom(c)?Catalog.FOOD:Spell.class.isAssignableFrom(c)?Catalog.SPELLS:EquipableItem.class.isAssignableFrom(c)?Catalog.MISC_EQUIPMENT:Catalog.MISC_CONSUMABLES;
         Catalog.registerFork(cat,c);
     }
     private static void group(Bestiary cat,Class<?>... types){for(Class<?> c:types)if(concrete(c)&&Mob.class.isAssignableFrom(c))Bestiary.registerFork(cat,c);}
@@ -34,17 +37,50 @@ public final class ForkJournal {
     public static void register(){
         for(Class<?> c:ContentGame.registeredItems().keySet())item(c);
         extraItems();
+        for(Class<?> c:com.shatteredpixel.shatteredpixeldungeon.items.remains.TaintedRemains.class.getDeclaredClasses())item(c);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring.class);
+        group(Bestiary.NEUTRAL,Alpha25Mobs.GnomeMiner.class,Alpha25Mobs.SleepingGuardian.class,Alpha25Mobs.Polisher.class);
+        group(Bestiary.REGIONAL,Alpha25Mobs.RatGuardsman.class,Alpha25Mobs.PaintedRat.class,Alpha25Mobs.FrogRider.class,Alpha25Mobs.GreaterTriton.class);
+        group(Bestiary.RARE,Alpha25Mobs.BubbleMimic.class);
         group(Bestiary.BOSSES,IceGolem.class,Harikoto.class,BreedingMachine.class,IndorBoss.class,BarberBoss.class,YouBoss.class,Vanishing.class,GnomeMobs.Wizard.class,ServerMobs.Server.class,TearsBosses.King.class,TearsBosses.Gardener.class);
         group(Bestiary.REGIONAL,Multirat.class,RatArcher.class,RatMage.class,DM50.class,AngryThief.class,BurntSkeleton.class,StiffGnoll.class,FrozenSlime.class,FungalCore.class,FungalSentry.class,FungalSpinner.class,IceImp.class,Zombie.class,Devilberry.class);
         group(Bestiary.RARE,BlackestBandit.class,CriminalShadow.class,Destroyer.class,TearsMobs.Acromant.class);
         group(Bestiary.QUEST,FrozenRat.class,PetrifiedTrickster.class,SteelCrab.class,HostileNPC.class,GnomeRocker.Keykeeper.class);
         group(Bestiary.NEUTRAL,HardMobs.Snail.class,HardMobs.Snowball.class,BonusMobs.Snail.class,BonusMobs.SlimySnail.class,BonusMobs.Phagocyte.class,FrozenRatKing.class,ChainedSkeleton.class,RatMerchant.class,DwarfScientist.class,GnomeRocker.class,ForgeMobs.Core.class,VoidStatue.class,VoidStatue.Item.class);
         family(Bestiary.NEUTRAL,ParadiseNPC.class);
-        group(Bestiary.ALLY,FungalMob.class,FungalMob.Rat.class,FungalMob.Gnoll.class,FungalMob.Special.class,MiniCanAlly.class);
-        family(Bestiary.REGIONAL,DinosaurMob.class,GnomeMobs.class,ForgeMobs.class,ServerMobs.class,ShadowMobs.class,MirrorMobs.class,HardMobs.class,BonusMobs.class,TearsMobs.class);
+        group(Bestiary.ALLY,com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.ChainSkeleton.class,FungalMob.class,FungalMob.Rat.class,FungalMob.Gnoll.class,FungalMob.Special.class,MiniCanAlly.class);
+        group(Bestiary.REGIONAL,ServerMobs.Junior.class,ServerMobs.Robot.class,ServerMobs.Sysadmin.class,ServerMobs.BlueMonk.class,ServerMobs.BlueSenior.class,ServerMobs.Marvel.class);
+        group(Bestiary.BOSSES,ServerMobs.TeamLead.class);
+        Bestiary.registerFork(Bestiary.PLANT,com.shatteredpixel.shatteredpixeldungeon.plants.Devilberry.class);
+        family(Bestiary.REGIONAL,DinosaurMob.class,GnomeMobs.class,ForgeMobs.class,ShadowMobs.class,MirrorMobs.class,HardMobs.class,BonusMobs.class,TearsMobs.class);
 
     }
     private static void extraItems(){
+        item(com.shatteredpixel.shatteredpixeldungeon.plants.Devilberry.Seed.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.wands.NuclearWand.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.trinkets.CriminalShadowTrinket.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.food.HolyMango.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.food.CheesyCheetos.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.food.Blueberry.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.food.SleepyAle.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.food.AstronomersSnack.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.StoneSkull.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.SvyatozarGlory.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.trinkets.FusedVessel.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.PrismShard.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfDeterministicChaos.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfUndergroundWaters.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfKnowledge.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.PotionOfLight.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfMana.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.RatPotion.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.spells.RatFlute.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.food.RatCheese.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.Superfrost.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.robot.WeldedWeapon.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.Petal.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.quest.IceShards.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.RatDream.class);
         item(com.shatteredpixel.shatteredpixeldungeon.items.AlchemistGun.class);
         item(com.shatteredpixel.shatteredpixeldungeon.items.DemonMask.class);
         item(com.shatteredpixel.shatteredpixeldungeon.items.DwarvenHardReset.class);

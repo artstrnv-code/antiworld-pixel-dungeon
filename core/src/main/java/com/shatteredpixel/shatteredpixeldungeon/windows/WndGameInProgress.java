@@ -101,14 +101,14 @@ public class WndGameInProgress extends Window {
 		statSlot( Messages.get(this, "depth"), info.maxDepth );
 		if (info.daily) {
 			if (info.dailyReplay) {
-				statSlot(Messages.get(this, "replay_for"), "_" + info.customSeed + "_");
+				statSlot(Messages.get(this, "replay_for"), "_" + (info.customSeed == null ? Messages.get(this, "unknown_seed") : info.customSeed) + "_");
 			} else {
-				statSlot(Messages.get(this, "daily_for"), "_" + info.customSeed + "_");
+				statSlot(Messages.get(this, "daily_for"), "_" + (info.customSeed == null ? Messages.get(this, "unknown_seed") : info.customSeed) + "_");
 			}
-		} else if (!info.customSeed.isEmpty()){
+		} else if (info.customSeed != null && !info.customSeed.isEmpty()){
 			statSlot( Messages.get(this, "custom_seed"), "_" + info.customSeed + "_" );
 		} else {
-			statSlot( Messages.get(this, "dungeon_seed"), DungeonSeed.convertToCode(info.seed) );
+			statSlot( Messages.get(this, "dungeon_seed"), com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed.parse(info.extendedSeed)!=null && com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed.parse(info.extendedSeed).base==info.seed ? info.extendedSeed : DungeonSeed.isValid(info.seed) ? DungeonSeed.convertToCode(info.seed) : Messages.get(this, "unknown_seed") );
 		}
 		
 		pos += GAP;
@@ -167,7 +167,7 @@ public class WndGameInProgress extends Window {
 		do {
 			txt = PixelScene.renderTextBlock( label, size );
 			size--;
-		} while (txt.width() >= WIDTH * 0.55f);
+		} while (size >= 4 && txt.width() >= WIDTH * 0.55f);
 		txt.setPos(0, pos + (6 - txt.height())/2);
 		PixelScene.align(txt);
 		add( txt );
@@ -176,8 +176,9 @@ public class WndGameInProgress extends Window {
 		do {
 			txt = PixelScene.renderTextBlock( value, size );
 			size--;
-		} while (txt.width() >= WIDTH * 0.45f);
-		txt.setPos(WIDTH * 0.55f, pos + (6 - txt.height())/2);
+		} while (size >= 4 && txt.width() >= WIDTH * 0.45f);
+            txt.maxWidth((int)(WIDTH * 0.45f));
+		txt.setPos(WIDTH * 0.55f, pos + Math.max(0,(6 - txt.height())/2));
 		PixelScene.align(txt);
 		add( txt );
 		

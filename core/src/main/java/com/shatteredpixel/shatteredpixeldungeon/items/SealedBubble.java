@@ -10,8 +10,8 @@ import java.util.ArrayList;
 public class SealedBubble extends Item {
     private static final String AC_BREATHE="BREATHE";
     {image=ItemSpriteSheet.SEALED_BUBBLE;stackable=true;defaultAction=AC_BREATHE;}
-    @Override public ArrayList<String> actions(Hero h){ArrayList<String> a=super.actions(h);if(Dungeon.level instanceof CityOfTearsLevel)a.add(AC_BREATHE);return a;}
-    @Override public void execute(Hero h,String action){super.execute(h,action);if(!AC_BREATHE.equals(action)||!(Dungeon.level instanceof CityOfTearsLevel))return;if(detach(h.belongings.backpack)==null)return;Buff.affect(h,TearsOxygen.class).change(TearsRules.SEALED);h.spendAndNext(1f);}
+    @Override public ArrayList<String> actions(Hero h){ArrayList<String> a=super.actions(h);if(com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.underwater(Dungeon.level))a.add(AC_BREATHE);return a;}
+    @Override public void execute(Hero h,String action){super.execute(h,action);if(!AC_BREATHE.equals(action)||!(com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.underwater(Dungeon.level)))return;if(detach(h.belongings.backpack)==null)return;Buff.affect(h,TearsOxygen.class).change(TearsRules.SEALED);h.spendAndNext(1f);}
     @Override public boolean isIdentified(){return true;}
     @Override public boolean isUpgradable(){return false;}
 }

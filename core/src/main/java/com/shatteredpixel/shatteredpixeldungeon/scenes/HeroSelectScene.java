@@ -650,7 +650,7 @@ public class HeroSelectScene extends PixelScene {
 					ShatteredPixelDungeon.scene().addToFront( new WndTextInput(Messages.get(HeroSelectScene.class, "custom_seed_title"),
 							Messages.get(HeroSelectScene.class, "custom_seed_desc"),
 							existingSeedtext,
-							20,
+							64,
 							false,
 							Messages.get(HeroSelectScene.class, "custom_seed_set"),
 							Messages.get(HeroSelectScene.class, "custom_seed_clear")){
@@ -662,7 +662,8 @@ public class HeroSelectScene extends PixelScene {
 							if (positive && seed != -1){
 
 								for (GamesInProgress.Info info : GamesInProgress.checkAll()){
-									if (info.customSeed.isEmpty() && info.seed == seed){
+									if (info.customSeed.isEmpty() && info.seed == seed && java.util.Objects.equals(info.extendedSeed,
+                                        com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed.parse(text)==null?"":com.shatteredpixel.shatteredpixeldungeon.utils.ExtendedSeed.parse(text).code())){
 										SPDSettings.customSeed("");
 										icon.resetColor();
 										ShatteredPixelDungeon.scene().addToFront(new WndMessage(Messages.get(HeroSelectScene.class, "custom_seed_duplicate")));

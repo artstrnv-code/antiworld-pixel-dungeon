@@ -303,7 +303,6 @@ public enum Catalog {
 	}
 	
 	public static boolean isSeen(Class<?> cls){
-        if(cls==com.shatteredpixel.shatteredpixeldungeon.items.DwarvenHardReset.class)cls=KingsCrown.class;
 		for (Catalog cat : values()) {
 			if (cat.seen.containsKey(cls)) {
 				return cat.seen.get(cls);
@@ -313,7 +312,6 @@ public enum Catalog {
 	}
 	
 	public static void setSeen(Class<?> cls){
-        if(cls==com.shatteredpixel.shatteredpixeldungeon.items.DwarvenHardReset.class)cls=KingsCrown.class;
         if (com.shatteredpixel.shatteredpixeldungeon.Dungeon.debugRun) return;
 		for (Catalog cat : values()) {
 			if (cat.seen.containsKey(cls) && !cat.seen.get(cls)) {
@@ -325,7 +323,6 @@ public enum Catalog {
 	}
 
 	public static int useCount(Class<?> cls){
-        if(cls==com.shatteredpixel.shatteredpixeldungeon.items.DwarvenHardReset.class)cls=KingsCrown.class;
 		for (Catalog cat : values()) {
 			if (cat.useCount.containsKey(cls)) {
 				return cat.useCount.get(cls);
@@ -339,7 +336,6 @@ public enum Catalog {
 	}
 
 	public static void countUses(Class<?> cls, int uses){
-        if(cls==com.shatteredpixel.shatteredpixeldungeon.items.DwarvenHardReset.class)cls=KingsCrown.class;
         if (com.shatteredpixel.shatteredpixeldungeon.Dungeon.debugRun) return;
 		for (Catalog cat : values()) {
 			if (cat.useCount.containsKey(cls) && cat.useCount.get(cls) != Integer.MAX_VALUE) {

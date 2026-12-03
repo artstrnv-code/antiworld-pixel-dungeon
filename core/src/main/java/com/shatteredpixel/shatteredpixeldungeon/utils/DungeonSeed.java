@@ -73,9 +73,14 @@ public class DungeonSeed {
 		return result;
 	}
 
+	/** Old save metadata may contain a seed outside the current code range. */
+	public static boolean isValid(long seed) {
+		return seed >= 0 && seed < TOTAL_SEEDS;
+	}
+
 	//Takes a long value and converts it to the equivalent seed code
 	public static String convertToCode( long seed ){
-		if (seed < 0 || seed >= TOTAL_SEEDS) {
+		if (!isValid(seed)) {
 			throw new IllegalArgumentException("seeds must be within the range [0, TOTAL_SEEDS)");
 		}
 
@@ -109,6 +114,8 @@ public class DungeonSeed {
 	//Creates a seed from arbitrary user text input
 	public static long convertFromText( String inputText ){
 		if (inputText.isEmpty()) return -1;
+        ExtendedSeed extended=ExtendedSeed.parse(inputText);
+        if(extended!=null)return extended.base;
 
 		//First see if input is a seed code, use that format if it is
 		try {
@@ -138,6 +145,8 @@ public class DungeonSeed {
 
 
 	public static String formatText( String inputText ){
+        ExtendedSeed extended=ExtendedSeed.parse(inputText);
+        if(extended!=null)return extended.code();
 		try {
 			//if the seed matches a code, then just convert it to using the code system
 			return convertToCode(convertFromCode(inputText));

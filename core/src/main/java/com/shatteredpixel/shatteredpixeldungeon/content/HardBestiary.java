@@ -45,11 +45,18 @@ public final class HardBestiary {
         return Region.NONE;
     }
     private static Mob roll(Mob original, Supplier<Mob> common, Supplier<Mob> rare, float rareChance){
-        int choice=replacement(true,Random.Float(),common==null?0:COMMON,rare==null?0:rareChance);
+        float multiplier=(float)ContentGame.modMultiplier();
+        float roll=Dungeon.extendedSeed==null?Random.Float():ContentGame.modReplacementRoll("hard");
+        int choice=replacement(true,roll,common==null?0:COMMON*multiplier,rare==null?0:rareChance*multiplier);
         return choice==2?rare.get():choice==1?common.get():original;
     }
     public static Mob replace(Level l,Mob original){
         if(!DifficultyAPI.hard() || original==null)return original;
+        if(original instanceof Alpha25Mobs.RatGuardsman||original instanceof Alpha25Mobs.PaintedRat||original instanceof Alpha25Mobs.GnomeMiner||original instanceof Alpha25Mobs.FrogRider||original instanceof Alpha25Mobs.SleepingGuardian||original instanceof Alpha25Mobs.Polisher||original instanceof Alpha25Mobs.GreaterTriton||original instanceof Alpha25Mobs.BubbleMimic)return original;
+        if(l instanceof ForgeLevel&&!(l instanceof ForgeBossLevel))return roll(original,Alpha25Mobs.SleepingGuardian::new,Alpha25Mobs.Polisher::new,COMMON);
+        if(l instanceof GnomeRegularLevel||l instanceof GnomeMinesLevel&&!(l instanceof GnomeBossLevel))return roll(original,Alpha25Mobs.GnomeMiner::new,Alpha25Mobs.FrogRider::new,COMMON);
+        if(l instanceof RatCityTownLevel||l instanceof RatCityLevel&&!(l instanceof RatCityBossLevel)&&!(l instanceof GnomeMinesLevel)&&!(l instanceof ForgeLevel))return roll(original,Alpha25Mobs.RatGuardsman::new,Alpha25Mobs.PaintedRat::new,COMMON);
+        if(l instanceof CityOfTearsLevel&&!(l instanceof TearKingLevel))return roll(original,Alpha25Mobs.GreaterTriton::new,Alpha25Mobs.BubbleMimic::new,RARE);
         switch(region(l)){
             case SEWER:return roll(original,HardMobs.Snail::new,null,0);
             case FROZEN:return roll(original,HardMobs.Snowball::new,HardMobs.GauntAlbinoRat::new,RARE);
