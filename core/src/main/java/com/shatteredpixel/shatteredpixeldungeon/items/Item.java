@@ -651,7 +651,8 @@ public class Item implements Bundlable {
 
 		throwSound();
 
-		Char enemy = Actor.findChar( cell );
+		Char primary = Actor.findChar( cell );
+        final Char enemy = primary!=null?primary:com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.targetAt(cell);
 		QuickSlotButton.target(enemy);
 		
 		final float delay = castDelay(user, cell);

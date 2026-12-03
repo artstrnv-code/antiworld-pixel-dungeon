@@ -1,0 +1,14 @@
+{
+  "frame_width": 16,
+  "frame_height": 16,
+  "columns": 1,
+  "frames": 1,
+  "animations": {
+    "flight": [
+      0
+    ]
+  },
+  "source": "Original projectile with vanilla snow/ice palette",
+  "kind": "sprite",
+  "image": "snowball.png"
+}

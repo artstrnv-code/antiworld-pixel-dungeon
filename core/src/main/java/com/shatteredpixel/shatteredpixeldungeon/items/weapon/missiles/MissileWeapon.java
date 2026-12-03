@@ -267,6 +267,7 @@ abstract public class MissileWeapon extends Weapon {
 	@Override
 	protected void onThrow( int cell ) {
 		Char enemy = Actor.findChar( cell );
+        if(enemy==null)enemy=com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.targetAt(cell);
 		if (enemy == null || enemy == curUser) {
 			parent = null;
 

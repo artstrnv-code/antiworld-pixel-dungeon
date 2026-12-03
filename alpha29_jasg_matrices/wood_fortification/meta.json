@@ -1,0 +1,14 @@
+{
+  "frame_width": 16,
+  "frame_height": 16,
+  "columns": 1,
+  "frames": 1,
+  "animations": {
+    "idle": [
+      0
+    ]
+  },
+  "source": "JASG v2: simple wooden plank barrier, snow caps and broad silhouette.",
+  "kind": "sprite",
+  "image": "wood_fortification.png"
+}

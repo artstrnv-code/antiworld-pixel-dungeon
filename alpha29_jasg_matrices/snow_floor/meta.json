@@ -1,0 +1,16 @@
+{
+  "frame_width": 16,
+  "frame_height": 16,
+  "columns": 3,
+  "frames": 3,
+  "animations": {
+    "normal": [
+      0,
+      1,
+      2
+    ]
+  },
+  "source": "Extracted snow floor variants from JASG atlas",
+  "kind": "tile",
+  "image": "snow_floor.png"
+}

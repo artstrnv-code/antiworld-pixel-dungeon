@@ -1,0 +1,14 @@
+{
+  "frame_width": 16,
+  "frame_height": 16,
+  "columns": 1,
+  "frames": 1,
+  "animations": {
+    "icon": [
+      0
+    ]
+  },
+  "source": "Hand-drawn snowball tongs, based on SPD item proportions",
+  "kind": "sprite",
+  "image": "snowball_maker.png"
+}

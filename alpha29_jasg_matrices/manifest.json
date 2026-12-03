@@ -1,0 +1,278 @@
+{
+  "thrower": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 13,
+    "frames": 13,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "attack": [
+        10,
+        11,
+        12,
+        0
+      ],
+      "die": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "source": "JASG v2: hand-authored figurine pixel shapes; old SPD-derived frame dimensions and animation indices retained. Not copied from original JASG model.",
+    "kind": "sprite",
+    "image": "thrower.png"
+  },
+  "advanced_thrower": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 13,
+    "frames": 13,
+    "animations": {
+      "idle": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "run": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "attack": [
+        10,
+        11,
+        12,
+        0
+      ],
+      "die": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "source": "JASG v2: hand-authored figurine pixel shapes; old SPD-derived frame dimensions and animation indices retained. Not copied from original JASG model.",
+    "kind": "sprite",
+    "image": "advanced_thrower.png"
+  },
+  "strongman": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 15,
+    "frames": 15,
+    "animations": {
+      "idle": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "die": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "source": "JASG v2: hand-authored figurine pixel shapes; old SPD-derived frame dimensions and animation indices retained. Not copied from original JASG model.",
+    "kind": "sprite",
+    "image": "strongman.png"
+  },
+  "jasg_player": {
+    "frame_width": 18,
+    "frame_height": 18,
+    "columns": 16,
+    "frames": 21,
+    "animations": {
+      "idle": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "run": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "attack": [
+        13,
+        14,
+        15,
+        0
+      ],
+      "build": [
+        16,
+        17,
+        16,
+        17
+      ],
+      "die": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "source": "JASG v2: hand-authored figurine pixel shapes; old SPD-derived frame dimensions and animation indices retained. Not copied from original JASG model.",
+    "kind": "sprite",
+    "image": "jasg_player.png"
+  },
+  "snow_fortification": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 3,
+    "frames": 3,
+    "animations": {
+      "level_1": [
+        0
+      ],
+      "level_2": [
+        1
+      ],
+      "level_3": [
+        2
+      ]
+    },
+    "source": "JASG v2: manually drawn clean snow block silhouettes, three construction stages.",
+    "kind": "sprite",
+    "image": "snow_fortification.png"
+  },
+  "wood_fortification": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "animations": {
+      "idle": [
+        0
+      ]
+    },
+    "source": "JASG v2: simple wooden plank barrier, snow caps and broad silhouette.",
+    "kind": "sprite",
+    "image": "wood_fortification.png"
+  },
+  "winter_jacket": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "animations": {
+      "icon": [
+        0
+      ]
+    },
+    "source": "Hand-drawn padded armour silhouette based on SPD equipment proportions",
+    "kind": "sprite",
+    "image": "winter_jacket.png"
+  },
+  "snowball_maker": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "animations": {
+      "icon": [
+        0
+      ]
+    },
+    "source": "Hand-drawn snowball tongs, based on SPD item proportions",
+    "kind": "sprite",
+    "image": "snowball_maker.png"
+  },
+  "snowball": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "animations": {
+      "flight": [
+        0
+      ]
+    },
+    "source": "Original projectile with vanilla snow/ice palette",
+    "kind": "sprite",
+    "image": "snowball.png"
+  },
+  "snow_impact": {
+    "frame_width": 8,
+    "frame_height": 8,
+    "columns": 4,
+    "frames": 4,
+    "animations": {
+      "impact": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "source": "Hand-drawn snow particles",
+    "kind": "sprite",
+    "image": "snow_impact.png"
+  },
+  "tiles_jasg": {
+    "frame_width": 256,
+    "frame_height": 512,
+    "columns": 1,
+    "frames": 1,
+    "animations": {
+      "atlas": [
+        0
+      ]
+    },
+    "source": "SPD tiles_frozen_sewers.png, original 256x512 tile positions; lighter snowy stone and 3 snow floor slots",
+    "kind": "atlas",
+    "image": "tiles_jasg.png"
+  },
+  "snow_floor": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 3,
+    "frames": 3,
+    "animations": {
+      "normal": [
+        0,
+        1,
+        2
+      ]
+    },
+    "source": "Extracted snow floor variants from JASG atlas",
+    "kind": "tile",
+    "image": "snow_floor.png"
+  },
+  "jasg_sign": {
+    "frame_width": 16,
+    "frame_height": 16,
+    "columns": 1,
+    "frames": 1,
+    "animations": {
+      "idle": [
+        0
+      ]
+    },
+    "source": "Optional visual for the already requested external game link; no URL embedded",
+    "kind": "sprite",
+    "image": "jasg_sign.png"
+  }
+}

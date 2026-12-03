@@ -27,6 +27,7 @@ public final class RegionIntroAPI {
         register("pulsating_place", PulsatingPlaceLevel.class);
         register("city_of_tears", CityOfTearsLevel.class,TearKingLevel.class);
         register("gardeners_tower", GardenersTowerLevel.class,GardenerBossLevel.class);
+        register("jasg", JasgLevel.class,JasgBossLevel.class);
     }
     private RegionIntroAPI() {}
     @SafeVarargs

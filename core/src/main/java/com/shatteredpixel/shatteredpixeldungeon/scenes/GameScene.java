@@ -1398,6 +1398,7 @@ public class GameScene extends PixelScene {
 	public static void resetMap() {
 		if (scene != null) {
 			scene.tiles.map(Dungeon.level.map, Dungeon.level.width() );
+            if(scene.forgeGlow!=null){scene.forgeGlow.map(Dungeon.level.map,Dungeon.level.width());scene.forgeGlow.updateMap();}
 			scene.occlusion.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.visualGrid.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.terrainFeatures.map(Dungeon.level.map, Dungeon.level.width() );

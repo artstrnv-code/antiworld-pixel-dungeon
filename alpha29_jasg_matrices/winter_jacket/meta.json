@@ -1,0 +1,14 @@
+{
+  "frame_width": 16,
+  "frame_height": 16,
+  "columns": 1,
+  "frames": 1,
+  "animations": {
+    "icon": [
+      0
+    ]
+  },
+  "source": "Hand-drawn padded armour silhouette based on SPD equipment proportions",
+  "kind": "sprite",
+  "image": "winter_jacket.png"
+}

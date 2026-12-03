@@ -234,6 +234,7 @@ public final class RouteGame {
     }
     public static boolean allowed(LevelTransition t) {
         if(t.forkReserved!=null)return false;
+        if(Dungeon.level instanceof JasgBossLevel && com.shatteredpixel.shatteredpixeldungeon.content.JasgContent.EXIT.equals(t.forkRoute) && !((JasgBossLevel)Dungeon.level).defeated())return false;
         if(Dungeon.level instanceof VoidLevel && !((VoidLevel)Dungeon.level).allowRoute(t))return false;
         if(Dungeon.level instanceof TearKingLevel && com.shatteredpixel.shatteredpixeldungeon.content.TearsContent.down(20).equals(t.forkRoute) && !((TearKingLevel)Dungeon.level).defeated())return false;
         if (t.forkRoute == null) return Dungeon.branch < 2 && t.destBranch < 2;
@@ -289,6 +290,7 @@ public final class RouteGame {
         com.shatteredpixel.shatteredpixeldungeon.content.VoidRouteAPI.bossDefeated();
         com.shatteredpixel.shatteredpixeldungeon.content.BonusRegionAPI.bossDefeated();
         com.shatteredpixel.shatteredpixeldungeon.content.TearsContent.offer();
+        com.shatteredpixel.shatteredpixeldungeon.content.JasgContent.offer(bossId);
         // Keep DEV1 event aliases for existing extension rules, but only after validation.
         switch (bossId) {
             case "goo": case "tengu": case "dm300": case "dwarf_king": case "yog":

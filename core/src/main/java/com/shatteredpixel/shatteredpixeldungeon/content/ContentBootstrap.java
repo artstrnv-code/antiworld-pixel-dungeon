@@ -25,6 +25,7 @@ public final class ContentBootstrap {
         VoidRouteAPI.register();
         BonusRegionAPI.register();
         TearsContent.register();
+        JasgContent.register();
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroAPI.register();
         com.shatteredpixel.shatteredpixeldungeon.journal.ForkJournal.register();
         registered = true;

@@ -120,7 +120,7 @@ public class Bomb extends Item {
 	@Override
 	protected void onThrow( int cell ) {
 		if (!Dungeon.level.pit[ cell ] && lightingFuse) {
-			Actor.addDelayed(fuse = createFuse().ignite(this), 2);
+			Actor.addDelayed(fuse = createFuse().ignite(this), com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Talents.slowFuse()?1:2);
 		}
 		super.onThrow( cell );
 	}
@@ -159,7 +159,8 @@ public class Bomb extends Item {
 			BArray.or( Dungeon.level.flamable, explodable, explodable);
             // Only the deliberately weakened catacomb masonry is breakable by blast.
             for(int p=0;p<explodable.length;p++)if(Dungeon.level.map[p]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CATACOMB_CRACKED)explodable[p]=true;
-			PathFinder.buildDistanceMap( cell, explodable, explosionRange() );
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Talents.blastTerrain(cell,explosionRange());
+            PathFinder.buildDistanceMap( cell, explodable, explosionRange() );
 			for (int i = 0; i < PathFinder.distance.length; i++) {
 				if (PathFinder.distance[i] != Integer.MAX_VALUE) {
 					affectedCells.add(i);
@@ -283,6 +284,9 @@ public class Bomb extends Item {
 		}
 
 		protected Bomb bomb;
+        private float apdTicks;
+        @Override public void storeInBundle(Bundle b){super.storeInBundle(b);b.put("apdTicks",apdTicks);}
+        @Override public void restoreFromBundle(Bundle b){super.restoreFromBundle(b);apdTicks=b.getFloat("apdTicks");}
 
 		public Fuse ignite(Bomb bomb){
 			this.bomb = bomb;
@@ -302,7 +306,8 @@ public class Bomb extends Item {
 			for (Heap heap : Dungeon.level.heaps.valueList()) {
 				if (heap.items.contains(bomb)) {
 
-					trigger(heap);
+					if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Talents.slowFuse()){apdTicks+=com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Talents.fuseRate(heap.pos);if(apdTicks<2){spend(1);return true;}}
+                    trigger(heap);
 					return true;
 				}
 			}

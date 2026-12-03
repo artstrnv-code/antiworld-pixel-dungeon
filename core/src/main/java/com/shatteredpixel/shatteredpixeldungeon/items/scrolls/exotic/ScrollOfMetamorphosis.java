@@ -213,7 +213,7 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 			Set<Talent> curTalentsAtTier = Dungeon.hero.talents.get(tier-1).keySet();
 
 			for (HeroClass cls : HeroClass.values()){
-                if(cls==HeroClass.TAINTED_WARRIOR||cls==HeroClass.TAINTED_MAGE||cls==HeroClass.TAINTED_ROGUE||cls==HeroClass.TAINTED_HUNTRESS)continue;
+                if(cls==HeroClass.TAINTED_WARRIOR||cls==HeroClass.TAINTED_MAGE||cls==HeroClass.TAINTED_ROGUE||cls==HeroClass.TAINTED_HUNTRESS||cls==HeroClass.TAINTED_DUELIST)continue;
 
 				ArrayList<LinkedHashMap<Talent, Integer>> clsTalents = new ArrayList<>();
 				Talent.initClassTalents(cls, clsTalents);

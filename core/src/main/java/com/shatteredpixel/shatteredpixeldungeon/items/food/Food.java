@@ -63,11 +63,13 @@ public class Food extends Item {
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = hero.ghostForm?new ArrayList<>():super.actions( hero );
 		if(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.robot(hero))actions.add( AC_EAT );
+        else if(hero.hasTalent(Talent.BURN))actions.add("BURN_FOOD");
 		return actions;
 	}
 	
 	@Override
 	public void execute( Hero hero, String action ) {
+        if("BURN_FOOD".equals(action)){com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Talents.burn(hero,this);return;}
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.robot(hero)&&AC_EAT.equals(action))return;
         if(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.canEat(hero)||(hero.ghostForm&&!AC_EAT.equals(action)))return;
 

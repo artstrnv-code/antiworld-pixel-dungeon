@@ -203,7 +203,8 @@ public enum Talent {
 	RATSISTANCE(215, 4), RATLOMACY(216, 4), RATFORCEMENTS(217, 4),
     HEAL_MEAL(224, 2), COOL_HEALTH(225, 2), WARRIOR_INTUITION(226, 2), TAINTED_IRON_STOMACH(227, 2), HEAVY_CRUSH(228, 2), POWER_THROW(229, 2), LIQUID_ARMOR(230, 2), REAL_WEIGHT(231, 3), COOL_WEIGHTS(232, 3), ETERNAL_STRENGTH(233, 3), MASS(234, 3), OVERWHELMING_FORCE(235, 3), STEEL_VEINS(236, 3),
     MAGIC_BLOOD(237,1), MAGIC_LUNCH(238,1), CONSTANT_SUPPLY(239,2), IMPROVED_SNACK(240,2), MIRACLE_SPELLS(241,1), MAGIC_SMOLDER(242,2), RESIN_BREWING(243,1), LIQUID_CHARGES(244,1), MANA_FROM_ARTIFACTS(245,3), ARTIFACT_POWER(246,3), POWER_FROM_ARTIFACT(247,3),
-    CURSED_DAGGER(248,2), THIEF_KNOWLEDGE(249,2), HIDING_SHADOWS(250,2), FRIGHTENING_CLOAK(251,2), SURPRISE_EFFECT(252,2), DIVE_SHADOWS(253,2), AEROSOLS(254,2), LORD_RINGS(255,2), QUIET_STEPS(256,2), BLOOD_MAGIC(257,3), DEMONIC_ENTITY(258,3), SELF_DESTRUCTION(259,3), DEVOURER(224,4), MEAT_LOVER(225,3), GHOST_RIDER(249,1), ALCHEMICAL_TRIAD(237,3), DEADLY_POTIONS(244,3), GAS_WORKER(243,3), CURSED_CHARMS(237,3), BLIGHT(238,3), BLOOD_FOR_BLOOD(239,3), BLOODY_LIGHT(240,1), CURSED_PAIN(241,1), EXSANGUINATION(242,1);
+    CURSED_DAGGER(248,2), THIEF_KNOWLEDGE(249,2), HIDING_SHADOWS(250,2), FRIGHTENING_CLOAK(251,2), SURPRISE_EFFECT(252,2), DIVE_SHADOWS(253,2), AEROSOLS(254,2), LORD_RINGS(255,2), QUIET_STEPS(256,2), BLOOD_MAGIC(257,3), DEMONIC_ENTITY(258,3), SELF_DESTRUCTION(259,3), DEVOURER(224,4), MEAT_LOVER(225,3), GHOST_RIDER(249,1), ALCHEMICAL_TRIAD(237,3), DEADLY_POTIONS(244,3), GAS_WORKER(243,3), CURSED_CHARMS(237,3), BLIGHT(238,3), BLOOD_FOR_BLOOD(239,3), BLOODY_LIGHT(240,1), CURSED_PAIN(241,1), EXSANGUINATION(242,1),
+    ROBOTO_JUMP(224,2), STEEL_HOOVES(224,2), COMBAT_CLEAVER(224,2), CHOP_CABBAGE(224,2), BURN(224,2), BYTECODE(224,2), AMMUNITION(224,3), DESTRUCTION(224,2), SLOW_TICKING(224,1), BLACK_PANTHER(224,2), POGO(224,1), SELF_HEALING(224,2), MUSHROOM_STRENGTH(224,3), SPORE_POP(224,2), SPORE_SHIELD(224,1), DESTROY_MUSHROOMS(224,1), HIVE_POWER(224,3), SWARM_BOOST(224,2), BAG_BOMB(224,3), MUSHROOM_BOOST(224,1), RAKING(224,1), THEY_GROW(224,3), THEY_GROW_INSIDE(224,1), THEY_SPRAY(224,1);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -499,6 +500,7 @@ public enum Talent {
 
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
         TaintedMageAPI.talentUpgraded(hero,talent);
+        Alpha30Talents.upgraded(hero,talent);
         com.shatteredpixel.shatteredpixeldungeon.items.AlchemistGunAPI.talentUpgraded(hero,talent);
         if(talent==COOL_HEALTH)hero.updateHT(true);
         if(talent==WARRIOR_INTUITION && hero.pointsInTalent(talent)==2)for(Item i:hero.belongings)if(i instanceof Armor)i.identify();
@@ -989,7 +991,7 @@ public enum Talent {
 		ArrayList<Talent> tierTalents = new ArrayList<>();
 
         if(cls==HeroClass.TAINTED_CLERIC){HereticAPI.talents(talents);return;}
-        if(cls==HeroClass.TAINTED_HUNTRESS||cls==HeroClass.TAINTED_DUELIST)return;
+        if(cls==HeroClass.TAINTED_HUNTRESS||cls==HeroClass.TAINTED_DUELIST){Alpha30Talents.classTalents(cls,talents);return;}
         if(cls==HeroClass.TAINTED_ROGUE){TaintedRogueAPI.classTalents(talents);return;}
         if(cls==HeroClass.TAINTED_MAGE){TaintedMageAPI.classTalents(talents);return;}
         if(cls==HeroClass.TAINTED_WARRIOR){
@@ -1091,7 +1093,8 @@ public enum Talent {
 	}
 
 	public static void initSubclassTalents( HeroSubClass cls, ArrayList<LinkedHashMap<Talent, Integer>> talents ){
-		if (cls == HeroSubClass.NONE || cls==HeroSubClass.MYCELIUM_MOTHER || cls==HeroSubClass.BLIGHTED_QUEEN || cls==HeroSubClass.TANK || cls==HeroSubClass.VIAL_MASTER || cls==HeroSubClass.BEGGAR || cls==HeroSubClass.DOOMED) return;
+		if (Alpha30Talents.subclassTalents(cls,talents)) return;
+        if (cls == HeroSubClass.NONE || cls==HeroSubClass.BEGGAR || cls==HeroSubClass.DOOMED) return;
 
 		while (talents.size() < MAX_TALENT_TIERS){
 			talents.add(new LinkedHashMap<>());

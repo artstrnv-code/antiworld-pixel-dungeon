@@ -1,0 +1,14 @@
+{
+  "frame_width": 256,
+  "frame_height": 512,
+  "columns": 1,
+  "frames": 1,
+  "animations": {
+    "atlas": [
+      0
+    ]
+  },
+  "source": "SPD tiles_frozen_sewers.png, original 256x512 tile positions; lighter snowy stone and 3 snow floor slots",
+  "kind": "atlas",
+  "image": "tiles_jasg.png"
+}

@@ -901,6 +901,10 @@ public class ItemSpriteSheet {
     static {assignItemRect(ROCKER_GUITAR,16,16);for(int i=0;i<47;i++)assignItemRect(MUSIC_RECORD_FIRST+i,16,16);}
     public static final int BARBER_SCISSORS=xy(1,48), BARBER_COMB=xy(2,48), OGRIBATOR=xy(3,48), BARBER_BOLT=xy(4,48), MEAT_CUBE=xy(5,48), INFINITY_BOX=xy(6,48);
     public static final int SEALED_BUBBLE=xy(7,48);
+    public static final int WELDING_BADGE=xy(11,49);
+    static {assignItemRect(WELDING_BADGE,16,16);}
+    public static final int WINTER_JACKET=xy(8,49),SNOWBALL_MAKER=xy(9,49),JASG_SNOWBALL=xy(10,49);
+    static {assignItemRect(WINTER_JACKET,16,16);assignItemRect(SNOWBALL_MAKER,16,16);assignItemRect(JASG_SNOWBALL,16,16);}
     public static final int BROKEN_KETTLEBELL=xy(1,49),CRACKED_FLASK=xy(2,49),FLESH_SCRAP=xy(3,49),SPROUTED_BAG=xy(4,49),WELDING_SHARD=xy(5,49),BLOODY_PAGE=xy(6,49),MECHASPRING=xy(7,49);
     static {for(int i=BROKEN_KETTLEBELL;i<=MECHASPRING;i++)assignItemRect(i,16,16);}
     static {for(int i=BARBER_SCISSORS;i<=SEALED_BUBBLE;i++)assignItemRect(i,16,16);}

@@ -245,6 +245,8 @@ public class Hero extends Char {
 	public int exp = 0;
 	
 	public int HTBoost = 0;
+    public int steelRepeats, grownDamage, cleaverAction=-1;
+    public float bytecodeClock;
     public MechanicalHunterAPI.State robotState=new MechanicalHunterAPI.State();
 	
 	private ArrayList<Mob> visibleEnemies;
@@ -316,6 +318,7 @@ public class Hero extends Char {
 		super.storeInBundle( bundle );
 
 		bundle.put("apdActions",apdActions);
+        bundle.put("steelRepeats",steelRepeats);bundle.put("grownDamage",grownDamage);bundle.put("cleaverAction",cleaverAction);bundle.put("bytecodeClock",bytecodeClock);
         if(MechanicalHunterAPI.robot(this))bundle.put("robotState",robotState);
         bundle.put("mageEnergyTime",mageEnergyTime);
         bundle.put("ghostForm",ghostForm);bundle.put("ghostOldFlying",ghostOldFlying);bundle.put("ghostTime",ghostTime);bundle.put("ghostHP",ghostHP);bundle.put("roguePhysicalTurns",roguePhysicalTurns);bundle.put("rogueFirstAttack",rogueFirstAttack);bundle.put("rogueDodge",rogueDodge);
@@ -343,6 +346,7 @@ public class Hero extends Char {
 	public void restoreFromBundle( Bundle bundle ) {
 
 		apdActions=bundle.getInt("apdActions");
+        steelRepeats=bundle.getInt("steelRepeats");grownDamage=bundle.getInt("grownDamage");cleaverAction=bundle.contains("cleaverAction")?bundle.getInt("cleaverAction"):-1;bytecodeClock=bundle.getFloat("bytecodeClock");
         mageEnergyTime=bundle.getFloat("mageEnergyTime");
         lvl = bundle.getInt( LEVEL );
 		exp = bundle.getInt( EXPERIENCE );
@@ -392,34 +396,42 @@ public class Hero extends Char {
 		return 0;
 	}
 
-	public void upgradeTalent( Talent talent ){
-		for (LinkedHashMap<Talent, Integer> tier : talents){
-			for (Talent f : tier.keySet()){
-				if (f == talent) tier.put(talent, tier.get(talent)+1);
-			}
-		}
-		Talent.onTalentUpgraded(this, talent);
-	}
+	public void upgradeTalent(Talent talent){
+        for(int i=0;i<talents.size();i++){
+            LinkedHashMap<Talent,Integer> tier=talents.get(i);
+            if(!tier.containsKey(talent))continue;
+            int rank=tier.get(talent);
+            if(rank<talent.maxPoints())tier.put(talent,rank+1);
+            else if(talent==Talent.STEEL_HOOVES && i==0 && talentPointsAvailable(1)>0)steelRepeats++;
+            else return;
+            Talent.onTalentUpgraded(this,talent);
+            return;
+        }
+    }
 
 	public int talentPointsSpent(int tier){
 		int total = 0;
 		for (int i : talents.get(tier-1).values()){
 			total += i;
 		}
-		return total;
+		return total+(tier==1?steelRepeats:0);
 	}
 
 	public int talentPointsAvailable(int tier){
-        if(TaintedHuntressAPI.huntress(this)||MechanicalHunterAPI.robot(this))return 0;
+        if ((TaintedHuntressAPI.huntress(this)||MechanicalHunterAPI.robot(this))&&tier==4)return 0;
+        if(talents.size()<tier||talents.get(tier-1).isEmpty())return 0;
 		if (lvl < (Talent.tierLevelThresholds[tier] - 1)
 			|| (tier == 3 && subClass == HeroSubClass.NONE)
 			|| (tier == 4 && armorAbility == null)) {
 			return 0;
-		} else if (lvl >= Talent.tierLevelThresholds[tier+1]){
-			return Talent.tierLevelThresholds[tier+1] - Talent.tierLevelThresholds[tier] - talentPointsSpent(tier) + bonusTalentPoints(tier);
-		} else {
-			return 1 + lvl - Talent.tierLevelThresholds[tier] - talentPointsSpent(tier) + bonusTalentPoints(tier);
 		}
+        int earned=Math.min(lvl+1,Talent.tierLevelThresholds[tier+1])-Talent.tierLevelThresholds[tier];
+        int available=Math.max(0,earned-talentPointsSpent(tier)+bonusTalentPoints(tier));
+        if((TaintedHuntressAPI.huntress(this)||MechanicalHunterAPI.robot(this))&&!talents.get(tier-1).containsKey(Talent.STEEL_HOOVES)){
+            int capacity=0;for(java.util.Map.Entry<Talent,Integer> t:talents.get(tier-1).entrySet())capacity+=Math.max(0,t.getKey().maxPoints()-t.getValue());
+            available=Math.min(available,capacity);
+        }
+        return available;
 	}
 
 	public int bonusTalentPoints(int tier){
@@ -526,7 +538,9 @@ public class Hero extends Char {
         if(current instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon && ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon)current).enchantment instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Genius && current.isEquipped(this)){
             current.cursed=false;boolean removed=current.doUnequip(this,true,false);current.cursed=true;if(removed)spend(-1f);return false;
         }
+        if(robotMelee && cleaverAction==apdActions){dmgMulti*=Alpha30Rules.cleaver(pointsInTalent(Talent.COMBAT_CLEAVER));cleaverAction=-1;}
         boolean result = super.attack(enemy, dmgMulti, dmgBonus, accMulti);
+        if(result && hasTalent(Talent.RAKING)&&belongings.thrownWeapon==null&&Dungeon.level.adjacent(pos,enemy.pos))com.shatteredpixel.shatteredpixeldungeon.items.SporeBag.rake(this,enemy.pos);
         if(current instanceof BarberScissors && enemy.isAlive())result=super.attack(enemy,dmgMulti,dmgBonus,accMulti)||result;
         if(current instanceof BarberComb){int w=Dungeon.level.width();int dx=Integer.signum(enemy.pos%w-pos%w),dy=Integer.signum(enemy.pos/w-pos/w);int[] xs={-dy,dy},ys={dx,-dx};for(int i=0;i<2;i++){int x=pos%w+(dx!=0&&dy!=0?(i==0?dx:0):dx+xs[i]),y=pos/w+(dx!=0&&dy!=0?(i==0?0:dy):dy+ys[i]);if(x<0||x>=w||y<0||y>=Dungeon.level.height())continue;int cell=x+y*w;Char c=Actor.findChar(cell);if(c!=null&&c!=enemy&&c.alignment==Char.Alignment.ENEMY&&Dungeon.level.adjacent(pos,cell))super.attack(c,dmgMulti,dmgBonus,accMulti);}}
 
@@ -684,6 +698,7 @@ public class Hero extends Char {
 	public int drRoll() {
 		int dr = super.drRoll();
         if(MechanicalHunterAPI.robot(this))dr+=MechanicalHunterAPI.defense(this);
+        if(hasTalent(Talent.SPORE_SHIELD)&&com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob.volumeAt(pos,com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SporeCloud.class)>0)dr+=2;
 
 		if (belongings.armor() != null) {
 			int armDr = Random.NormalIntRange( belongings.armor().DRMin(), belongings.armor().DRMax());
@@ -807,7 +822,8 @@ public class Hero extends Char {
 			return false;
 		}
 
-		//can always attack adjacent enemies
+		if(enemy instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.Player)for(int c:((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.Player)enemy).occupied())if(Dungeon.level.adjacent(pos,c))return true;
+        //can always attack adjacent enemies
 		if (Dungeon.level.adjacent(pos, enemy.pos)) {
 			return true;
 		}
@@ -876,7 +892,7 @@ public class Hero extends Char {
 
 	@Override
 	public void spendConstant(float time) {
-        if(time>0){com.shatteredpixel.shatteredpixeldungeon.items.dinosaur.CookerFryer.tick(this,time);apdActions++;TaintedMageAPI.spend(this,time);HereticAPI.spend(this,time);TaintedRogueAPI.turn(this,time);TaintedHuntressAPI.turn(this,time);if(MechanicalHunterAPI.robot(this)&&isAlive())MechanicalHunterAPI.wet(this);}
+        if(time>0){com.shatteredpixel.shatteredpixeldungeon.items.dinosaur.CookerFryer.tick(this,time);apdActions++;Alpha30Talents.turn(this,time);TaintedMageAPI.spend(this,time);HereticAPI.spend(this,time);TaintedRogueAPI.turn(this,time);TaintedHuntressAPI.turn(this,time);if(MechanicalHunterAPI.robot(this)&&isAlive())MechanicalHunterAPI.wet(this);}
 		super.spendConstant(time);
 	}
 
@@ -1610,6 +1626,7 @@ public class Hero extends Char {
 	public int attackProc( final Char enemy, int damage ) {
         if(belongings.attackingWeapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Excalibur && com.shatteredpixel.shatteredpixeldungeon.content.Alpha71.isDwarf(enemy))return 0;
 		damage = super.attackProc( enemy, damage );
+        if(hasTalent(Talent.RAKING)&&belongings.thrownWeapon==null&&Dungeon.level.adjacent(pos,enemy.pos)&&enemy.alignment==Char.Alignment.ENEMY&&enemy.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Spores.class)==null)Buff.affect(enemy,com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Spores.class);
 
 		KindOfWeapon wep;
 		if (RingOfForce.fightingUnarmed(this) && !RingOfForce.unarmedGetsWeaponEnchantment(this)){
@@ -1972,7 +1989,7 @@ public class Hero extends Char {
 
 		}
 
-		if (step != -1 && com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.canMove(this,step)) {
+		if (step != -1 && com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.targetAt(step)==null && com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.canMove(this,step)) {
 
 			float delay = 1;
 
@@ -2041,6 +2058,7 @@ public class Hero extends Char {
 		}
 		
 		Char ch = Actor.findChar( cell );
+        if(ch==null)ch=com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.targetAt(cell);
 		Heap heap = Dungeon.level.heaps.get( cell );
 
 		if (Dungeon.level.map[cell] == Terrain.ALCHEMY && cell != pos) {
@@ -2200,7 +2218,7 @@ public class Hero extends Char {
 				GLog.p( Messages.get(this, "new_level") );
 				sprite.showStatus( CharSprite.POSITIVE, Messages.get(Hero.class, "level_up") );
 				Sample.INSTANCE.play( Assets.Sounds.LEVELUP );
-				if (!TaintedHuntressAPI.huntress(this) && !MechanicalHunterAPI.robot(this) && lvl < Talent.tierLevelThresholds[Talent.MAX_TALENT_TIERS+1]){
+				if (lvl < Talent.tierLevelThresholds[Talent.MAX_TALENT_TIERS+1] && (talentPointsAvailable(1)>0||talentPointsAvailable(2)>0||talentPointsAvailable(3)>0||talentPointsAvailable(4)>0)){
 					GLog.newLine();
 					GLog.p( Messages.get(this, "new_talent") );
 					StatusPane.talentBlink = 10f;
@@ -2228,7 +2246,7 @@ public class Hero extends Char {
 	
     /** FlavourBuff durations are already scaled through resist(); do not scale damage classes. */
     @Override public float resist(Class effect){float f=super.resist(effect);if(FlavourBuff.class.isAssignableFrom(effect)&&TaintedHeroAPI.negativeTimed(effect))f*=TaintedRules.negativeDuration(pointsInTalent(Talent.STEEL_VEINS));return f;}
-    @Override public boolean isImmune(Class effect){return (MechanicalHunterAPI.robot(this)&&MechanicalHunterAPI.immune(effect))||TaintedHuntressAPI.immune(this,effect)||super.isImmune(effect);}
+    @Override public boolean isImmune(Class effect){return (belongings!=null&&belongings.armor() instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.WinterJacket&&com.shatteredpixel.shatteredpixeldungeon.items.armor.WinterJacket.protects(effect))||(MechanicalHunterAPI.robot(this)&&MechanicalHunterAPI.immune(effect))||TaintedHuntressAPI.immune(this,effect)||super.isImmune(effect);}
     @Override public boolean isInvulnerable(Class effect){return (TaintedRogueAPI.invulnerable(this)&&!Hunger.class.isAssignableFrom(effect))||com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.god()||super.isInvulnerable(effect);}
 	@Override
 	public boolean add( Buff buff ) {

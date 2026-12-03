@@ -1,0 +1,23 @@
+{
+  "frame_width": 16,
+  "frame_height": 16,
+  "columns": 15,
+  "frames": 15,
+  "animations": {
+    "idle": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "die": [
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "source": "JASG v2: hand-authored figurine pixel shapes; old SPD-derived frame dimensions and animation indices retained. Not copied from original JASG model.",
+  "kind": "sprite",
+  "image": "strongman.png"
+}

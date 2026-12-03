@@ -390,6 +390,7 @@ public abstract class RegularLevel extends Level {
 	
 	@Override
 	protected void createItems() {
+        if(Dungeon.hero!=null && Dungeon.hero.hasTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.AMMUNITION) && Random.Float()<com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Rules.ammunition(Dungeon.hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.AMMUNITION)))addItemToSpawn(new com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb());
         for(Room r:rooms) if(r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.HatefulHellRoom){
             int door=pointToCell(((com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.HatefulHellRoom)r).entrance());
             Level.set(door,Terrain.RED_DOOR,this);

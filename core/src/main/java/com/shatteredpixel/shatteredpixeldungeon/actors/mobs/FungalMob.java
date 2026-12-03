@@ -14,7 +14,7 @@ public class FungalMob extends Mob {
     {alignment=Alignment.ALLY;state=PASSIVE;EXP=0;lootChance=0;HP=HT=22;spriteClass=FungalSprite.class;properties.add(Property.IMMOVABLE);}
     @Override public boolean isImmune(Class effect){return com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas.class.isAssignableFrom(effect)||super.isImmune(effect);}
     public int kind(){return 0;}
-    public void scale(){int lvl=TaintedHuntressAPI.huntress(Dungeon.hero)?Dungeon.hero.lvl:1;int ht=MyceliumRules.hp(kind(),lvl,TaintedHuntressAPI.mother(Dungeon.hero));if(com.shatteredpixel.shatteredpixeldungeon.levels.DinosaurTerrain.resin(Dungeon.level,pos))ht=Math.max(1,ht/2);if(ht!=HT){HP=Math.max(1,Math.min(ht,HP+ht-HT));HT=ht;}}
+    public void scale(){int lvl=TaintedHuntressAPI.huntress(Dungeon.hero)?Dungeon.hero.lvl:1;int ht=MyceliumRules.hp(kind(),lvl,TaintedHuntressAPI.mother(Dungeon.hero));ht+=Alpha30Talents.mushroomArmor(this);if(com.shatteredpixel.shatteredpixeldungeon.levels.DinosaurTerrain.resin(Dungeon.level,pos))ht=Math.max(1,ht/2);if(ht!=HT){HP=Math.max(1,Math.min(ht,HP+ht-HT));HT=ht;}}
     @Override protected boolean act(){if(danceTurns>0)danceTurns--;scale();return super.act();}
     @Override public int damageRoll(){return 0;}
     @Override public boolean reset(){return true;}

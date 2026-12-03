@@ -1,0 +1,14 @@
+{
+  "frame_width": 16,
+  "frame_height": 16,
+  "columns": 1,
+  "frames": 1,
+  "animations": {
+    "idle": [
+      0
+    ]
+  },
+  "source": "Optional visual for the already requested external game link; no URL embedded",
+  "kind": "sprite",
+  "image": "jasg_sign.png"
+}

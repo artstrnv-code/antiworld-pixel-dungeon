@@ -39,6 +39,7 @@ public final class ForkJournal {
         extraItems();
         for(Class<?> c:com.shatteredpixel.shatteredpixeldungeon.items.remains.TaintedRemains.class.getDeclaredClasses())item(c);
         item(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring.class);
+        item(com.shatteredpixel.shatteredpixeldungeon.items.robot.WeldingBadge.class);
         group(Bestiary.NEUTRAL,Alpha25Mobs.GnomeMiner.class,Alpha25Mobs.SleepingGuardian.class,Alpha25Mobs.Polisher.class);
         group(Bestiary.REGIONAL,Alpha25Mobs.RatGuardsman.class,Alpha25Mobs.PaintedRat.class,Alpha25Mobs.FrogRider.class,Alpha25Mobs.GreaterTriton.class);
         group(Bestiary.RARE,Alpha25Mobs.BubbleMimic.class);
@@ -48,10 +49,12 @@ public final class ForkJournal {
         group(Bestiary.QUEST,FrozenRat.class,PetrifiedTrickster.class,SteelCrab.class,HostileNPC.class,GnomeRocker.Keykeeper.class);
         group(Bestiary.NEUTRAL,HardMobs.Snail.class,HardMobs.Snowball.class,BonusMobs.Snail.class,BonusMobs.SlimySnail.class,BonusMobs.Phagocyte.class,FrozenRatKing.class,ChainedSkeleton.class,RatMerchant.class,DwarfScientist.class,GnomeRocker.class,ForgeMobs.Core.class,VoidStatue.class,VoidStatue.Item.class);
         family(Bestiary.NEUTRAL,ParadiseNPC.class);
-        group(Bestiary.ALLY,com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.ChainSkeleton.class,FungalMob.class,FungalMob.Rat.class,FungalMob.Gnoll.class,FungalMob.Special.class,MiniCanAlly.class);
+        group(Bestiary.ALLY,com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.ChainSkeleton.class,FungalMob.class,FungalMob.Rat.class,FungalMob.Gnoll.class,FungalMob.Special.class,MiniCanAlly.class,SporeBee.class);
         group(Bestiary.REGIONAL,ServerMobs.Junior.class,ServerMobs.Robot.class,ServerMobs.Sysadmin.class,ServerMobs.BlueMonk.class,ServerMobs.BlueSenior.class,ServerMobs.Marvel.class);
         group(Bestiary.BOSSES,ServerMobs.TeamLead.class);
         Bestiary.registerFork(Bestiary.PLANT,com.shatteredpixel.shatteredpixeldungeon.plants.Devilberry.class);
+        group(Bestiary.REGIONAL,JasgMobs.Strongman.class,JasgMobs.Thrower.class,JasgMobs.AdvancedThrower.class,JasgMobs.Fort.class,JasgMobs.WoodFort.class);
+        group(Bestiary.BOSSES,JasgMobs.Player.class);
         family(Bestiary.REGIONAL,DinosaurMob.class,GnomeMobs.class,ForgeMobs.class,ShadowMobs.class,MirrorMobs.class,HardMobs.class,BonusMobs.class,TearsMobs.class);
 
     }

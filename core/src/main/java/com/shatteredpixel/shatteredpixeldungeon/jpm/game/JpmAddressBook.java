@@ -18,6 +18,9 @@ final class JpmAddressBook {
         load10();
         load11();
         load12();
+        load29();
+        HASHES.put("class:com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SporeBee","61d59326d57c9be369b446bd7fb75a896300fc144f5af98133e23492959d15508f57989ca4eec5a6727c369c4511506ccfa1a32954cbb7f7db9b19b33cea56f2");
+        HASHES.put("class:com.shatteredpixel.shatteredpixeldungeon.items.robot.WeldingBadge","65a558b06a21711a6fa09fed6fd73ed91f55278f02de5b0f54525ac50c44115a66a6f3d6363edf0825a22a8b5f4bb8eb72d10f7e4ba1f030a35470add20decf5");
     }
     static String hash(String key){return HASHES.get(key);}
     static Set<String> keys(){return Collections.unmodifiableSet(HASHES.keySet());}
@@ -1290,5 +1293,19 @@ final class JpmAddressBook {
         HASHES.put("variant:7:region.gehenna","61a0c3ba3034b3a17a9ed62da43e2c09704f427d926feb5b4860f01325d00a7aa1e2e34452de0d7f4405635c51b4ad4479b5491fe4cffbdbd33adf8bd9cc997c");
         HASHES.put("variant:8:region.gehenna","c6d42d788946652fa48b5745261141576651c41bf64b03059d62666568744226936cae4f829603bbe6ab379f5ec1ab217b60ec577f13e9247d8c313a1a605e0b");
         HASHES.put("variant:9:region.gehenna","f0086722488e31367799957f94789b80018ae15e6fa3db3d7ac59affa81c2121f1a408f35c179ce1353309103c93120071d0b62410d68a454c12e83f78cfb236");
+    }
+    private static void load29(){
+        HASHES.put("floor:6:62","7ce749df9d6dc28b75822e08c0c935b8bd0111c296ed052b33a873a408a26805c7ed5b4325c80003cff4611b9dd2c7730907845d643b3813b27ef559704f4e19");
+        HASHES.put("floor:7:62","78f1228cf1b24bc8a415c630d3b4cea7f25f8d7b628deba380af2751f56315012f2525ac5fb7f2bb55aa18932d70a7820a8452133027e7840966ee939bab6a3e");
+        HASHES.put("floor:8:62","fea7258305fc671758bc060ac5dcad5ce0380e090ca5c48f2c17aefc20d58cf5378cde9602e6dcc732761450a196ffc9d3a1f72562f75753ef8432bccf72b070");
+        HASHES.put("floor:9:62","9ed1290e06551da60816d6a67b2aa7d88011554edd043d4d772029c07dd27e955bdb8074d083d7d0666fc6e44ca3c42d91311f2086470a2d2334679b65eb782d");
+        HASHES.put("floor:10:62","192bb856524b2430597edfd9f5db4d784904c73ff9e7d0d20309e033db13c12e46eb0ed2dc0b91290d498052e9c1f687f068f0a2fe6bbc6690f6fe747c707e2e");
+        HASHES.put("class:com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs$Strongman","955e7a08e0fb73983b843f613d07e53be91b1fc5634cdc20c3078cc06f9f4c355d5c17a5f28abe8f352043ba1cc9393a9308632c780247a5942254606a7d114b");
+        HASHES.put("class:com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs$Thrower","fe3bf0d7144f379056c2463516e46cd84c1b423cee06e7c94de6fa4bcf146aad770de7e82b5092de371b04f76025e25a5078923881f00372620eb36010b65ccb");
+        HASHES.put("class:com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs$AdvancedThrower","377ecdaac8b1de6f21e27d8608f100231d49c957ee48f2f431b9edf80bc71644dfc431e0e773744379479510c5336a1782cc8dd074c2d80d5a8fc8fb599d8be8");
+        HASHES.put("class:com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs$Fort","8332e8aa5f69cc18ef15d034fa293be9aa40450dc14f571920e1396d72a52bda15a51378b75fd52fa8563d7d370d75eb0e2b97a4e23b51fabce6a9c029eb0d01");
+        HASHES.put("class:com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs$WoodFort","8b7bf943f9750ca95b08498ed7e6efcc7a302232a9d89780bcfb0ab4524d1affd330b4966504751293d691a812eab71b81f4348b7f2ea99d55db8076664df7a3");
+        HASHES.put("class:com.shatteredpixel.shatteredpixeldungeon.items.armor.WinterJacket","719140c5073f2abe96d0a197f1734c429d9d4cff450b0f5ae76a9437363555be08e0b53366e7dde93152eb8711cb796659fd402cfd3143b249b441dcf81462fe");
+        HASHES.put("class:com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SnowballMaker","4ed0c8812ee1a4eed0ab4e6a261926140e051cc25c51f3db52007caeb02fed691fa5543cee3c936d63321082fdd63dfb2ded85db4687ffb0b9f3fa141ae08bf8");
     }
 }

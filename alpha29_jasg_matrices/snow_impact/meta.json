@@ -1,0 +1,17 @@
+{
+  "frame_width": 8,
+  "frame_height": 8,
+  "columns": 4,
+  "frames": 4,
+  "animations": {
+    "impact": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "source": "Hand-drawn snow particles",
+  "kind": "sprite",
+  "image": "snow_impact.png"
+}

@@ -202,8 +202,11 @@ public class TalentsPane extends ScrollPane {
 									}
 									if (index == 0 || index == 1){
 										while (Dungeon.hero.talentPointsAvailable(tier) > 0){
-											TalentButton button = Random.element(buttons);
-											if (Dungeon.hero.pointsInTalent(button.talent) < button.talent.maxPoints()){
+                                            java.util.ArrayList<TalentButton> choices=new java.util.ArrayList<>();
+                                            for(TalentButton b:buttons)if(Dungeon.hero.pointsInTalent(b.talent)<b.talent.maxPoints()||b.talent==Talent.STEEL_HOOVES)choices.add(b);
+                                            if(choices.isEmpty())break;
+                                            TalentButton button=Random.element(choices);
+                                            if (button!=null){
 												button.upgradeTalent();
 												if (index == 1){
 													break;

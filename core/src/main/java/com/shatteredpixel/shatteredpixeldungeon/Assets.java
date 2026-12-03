@@ -228,7 +228,20 @@ public class Assets {
 		public static final String SHEEP    = "sounds/sheep.mp3";
 		public static final String MINE    = "sounds/mine.mp3";
 
+				public static final String FORGE_WINDUP = "sounds/apd_forge_windup.mp3";
+		public static final String FORGE_HAMMER = "sounds/apd_forge_hammer.mp3";
+		public static final String FORGE_FIRE = "sounds/apd_forge_fire.mp3";
+		public static final String FORGE_SHOCK = "sounds/apd_forge_shock.mp3";
+		public static final String FORGE_FROST = "sounds/apd_forge_frost.mp3";
+		public static final String FORGE_GAS = "sounds/apd_forge_gas.mp3";
+		public static final String FORGE_RAIN = "sounds/apd_forge_rain.mp3";
+		public static final String FORGE_HEAT = "sounds/apd_forge_heat.mp3";
+		public static final String FORGE_MELT = "sounds/apd_forge_melt.mp3";
+		public static final String FORGE_EMERGE = "sounds/apd_forge_emerge.mp3";
+		public static final String FORGE_COLLAPSE = "sounds/apd_forge_collapse.mp3";
+
 		public static final String[] all = new String[]{
+				FORGE_WINDUP, FORGE_HAMMER, FORGE_FIRE, FORGE_SHOCK, FORGE_FROST, FORGE_GAS, FORGE_RAIN, FORGE_HEAT, FORGE_MELT, FORGE_EMERGE, FORGE_COLLAPSE,
 				CLICK, BADGE, GOLD,
 
 				OPEN, UNLOCK, ITEM, DEWDROP, STEP, WATER, GRASS, TRAMPLE, STURDY,
