@@ -169,7 +169,9 @@ public abstract class Recipe {
 	//*******
 
 	private static Recipe[] variableRecipes = new Recipe[]{
-			//none for now
+			new com.shatteredpixel.shatteredpixeldungeon.content.CommanderRecipes.Craft(false),
+        new com.shatteredpixel.shatteredpixeldungeon.content.CommanderRecipes.Craft(true),
+        new com.shatteredpixel.shatteredpixeldungeon.content.CommanderRecipes.Divination()
 	};
 	
 	private static Recipe[] oneIngredientRecipes = new Recipe[]{
@@ -260,7 +262,8 @@ public abstract class Recipe {
 	
 	public static boolean usableInRecipe(Item item){
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.forbiddenEquipment(Dungeon.hero,item))return !item.cursed&&!item.isEquipped(Dungeon.hero);
-		//only upgradeable thrown weapons and wands allowed among equipment items
+		if(com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.KNIFE)&&item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon&&(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.quest.Pickaxe||item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip||((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon)item).tier==1)&&!item.cursed&&!item.isEquipped(Dungeon.hero))return true;
+        //only upgradeable thrown weapons and wands allowed among equipment items
 		if (item instanceof EquipableItem){
 			return item.cursedKnown && !item.cursed &&
 					item instanceof MissileWeapon && item.isUpgradable();

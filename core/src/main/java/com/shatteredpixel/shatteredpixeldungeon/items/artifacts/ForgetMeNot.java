@@ -24,7 +24,7 @@ public class ForgetMeNot extends DriedRose {
         if(!AC_SUMMON.equals(action)&&!AC_DIRECT.equals(action)){super.execute(hero,action);return;}
         if(ghost==null&&ghostID!=0)findGhost();
         if(ghost!=null&&ghost.isAlive()){if(ghost instanceof ChainSkeleton)((ChainSkeleton)ghost).recall();else ghost.die(null);ghost=null;ghostID=0;updateQuickslot();hero.spendAndNext(1f);return;}
-        if(!Ghost.Quest.completed()||!isEquipped(hero)||charge!=chargeCap||cursed||hero.buff(MagicImmune.class)!=null){GLog.i(Messages.get(this,"unavailable"));return;}
+        if(!Ghost.Quest.completed()||!isEquipped(hero)||charge!=chargeCap||curseDisablesEffect()||hero.buff(MagicImmune.class)!=null){GLog.i(Messages.get(this,"unavailable"));return;}
         GameScene.selectCell(new CellSelector.Listener(){
             @Override public String prompt(){return Messages.get(ForgetMeNot.class,"select");}
             @Override public void onSelect(Integer cell){

@@ -210,7 +210,7 @@ public class Bones {
 						Artifact artifact = Reflection.newInstance(((Artifact)item).getClass());
 						
 						if (artifact != null){
-							artifact.cursed = true;
+							artifact.setCursed(true);
 							artifact.cursedKnown = true;
 						}
 
@@ -223,7 +223,7 @@ public class Bones {
 
 				if (item != null) {
 					if (item.isUpgradable() && !(item instanceof MissileWeapon)) {
-						item.cursed = true;
+						item.setCursed(true);
 						item.cursedKnown = true;
 					}
 

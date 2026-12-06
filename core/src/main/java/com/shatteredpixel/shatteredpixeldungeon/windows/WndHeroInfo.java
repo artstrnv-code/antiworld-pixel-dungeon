@@ -127,7 +127,7 @@ public class WndHeroInfo extends WndTabbed {
 			});
 		}
 
-		if (cl!=HeroClass.TAINTED_WARRIOR && cl!=HeroClass.TAINTED_MAGE && cl!=HeroClass.TAINTED_ROGUE && cl!=HeroClass.TAINTED_HUNTRESS && cl!=HeroClass.TAINTED_DUELIST && cl!=HeroClass.TAINTED_CLERIC && (Badges.isUnlocked(Badges.Badge.BOSS_SLAIN_4) || DeviceCompat.isDebug())) {
+		if (cl.armorAbilities().length>0 && (Badges.isUnlocked(Badges.Badge.BOSS_SLAIN_4) || DeviceCompat.isDebug())) {
 			abilityInfo = new ArmorAbilityInfoTab(cl);
 			add(abilityInfo);
 			abilityInfo.setSize(WIDTH, MIN_HEIGHT);

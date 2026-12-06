@@ -114,7 +114,7 @@ public class CursingTrap extends Trap {
 	}
 
 	private static void curse(Item item){
-		item.cursed = item.cursedKnown = true;
+		item.setCursed(item.cursedKnown = true);
 
 		if (item instanceof Weapon){
 			Weapon w = (Weapon) item;

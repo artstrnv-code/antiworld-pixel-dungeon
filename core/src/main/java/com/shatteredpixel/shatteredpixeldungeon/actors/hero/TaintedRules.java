@@ -21,7 +21,7 @@ public final class TaintedRules {
     public static final float WARRIOR_ACCURACY_MULTIPLIER = 1.25f;
     public static final double TRAINING_START_CHANCE = 0.40;
     public static final double TRAINING_DECAY = 0.80;
-    public static final double TRAINING_MIN_CHANCE = 0.04;
+    public static final double TRAINING_MIN_CHANCE = 0.05;
     private static final int TRAINING_BASE_STRENGTH = 10;
 
     // Use permanent STR, not hero level or temporary strength bonuses.

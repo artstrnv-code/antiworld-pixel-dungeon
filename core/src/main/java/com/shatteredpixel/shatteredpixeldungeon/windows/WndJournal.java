@@ -747,7 +747,7 @@ public class WndJournal extends WndTabbed {
 							totalSeen++;
 						}
 					}
-					if (!doc.anyPagesFound()){
+					if (!doc.anyPagesFound() && doc != Document.JDOLLAR_STANDARD){
 						grid.addHeader("_???_ (" + totalSeen + "/" + totalItems + "):");
 					} else {
 						grid.addHeader("_" + Messages.titleCase(doc.title()) + "_ (" + totalSeen + "/" + totalItems + "):");
@@ -1058,20 +1058,22 @@ public class WndJournal extends WndTabbed {
 						Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.7f, 0.7f, 1.2f );
 						Image sprite = new Image(icon);
 						if (seen) {
-							if (ShatteredPixelDungeon.scene() instanceof GameScene){
-								GameScene.show(new WndStory(sprite, doc.pageTitle(page), doc.pageBody(page)));
-							} else {
-								ShatteredPixelDungeon.scene().addToFront(new WndStory(sprite, doc.pageTitle(page), doc.pageBody(page)));
-							}
+							Window reader = (doc == Document.JPM_ENGINEER || doc == Document.JDOLLAR_STANDARD) ? new WndJpmNote(doc,page)
+                                : new WndStory(sprite, doc.pageTitle(page), doc.pageBody(page));
+                            if (ShatteredPixelDungeon.scene() instanceof GameScene){
+                                GameScene.show(reader);
+                            } else {
+                                ShatteredPixelDungeon.scene().addToFront(reader);
+                            }
 
 							doc.readPage(page);
 							hardLightBG(1, 1, 1);
 						} else {
 							if (ShatteredPixelDungeon.scene() instanceof GameScene){
-								GameScene.show(new WndJournalItem(sprite, "???",
+								GameScene.show(new WndJournalItem(sprite, doc == Document.JDOLLAR_STANDARD ? doc.pageTitle(page) : "???",
 										Messages.get(CatalogTab.class, "not_seen_lore") + "\n\n" + doc.discoverHint()));
 							} else {
-								ShatteredPixelDungeon.scene().addToFront(new WndJournalItem(sprite, "???",
+								ShatteredPixelDungeon.scene().addToFront(new WndJournalItem(sprite, doc == Document.JDOLLAR_STANDARD ? doc.pageTitle(page) : "???",
 										Messages.get(CatalogTab.class, "not_seen_lore") + "\n\n" + doc.discoverHint()));
 							}
 
@@ -1083,11 +1085,13 @@ public class WndJournal extends WndTabbed {
 				}
 			};
 
-			if (seen){
+			if (seen || doc == Document.JDOLLAR_STANDARD){
 				BitmapText text = new BitmapText(Integer.toString(doc.pageIdx(page)+1), PixelScene.pixelFont);
 				text.measure();
 				gridItem.addSecondIcon( text );
-				if (!read) {
+				if (!seen) {
+                    gridItem.hardLightBG(2.2f, 1f, 2.2f);
+                } else if (!read) {
 					gridItem.hardLightBG(0.6f, 1f, 2f);
 				}
 			} else {

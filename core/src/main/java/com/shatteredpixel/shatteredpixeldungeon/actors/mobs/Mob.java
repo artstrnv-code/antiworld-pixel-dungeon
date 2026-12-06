@@ -299,6 +299,7 @@ public abstract class Mob extends Char {
 		}
 		
 		enemy = chooseEnemy();
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked(this,enemy))clearEnemy();
 		
 		boolean enemyInFOV = enemy != null && enemy.isAlive() && fieldOfView[enemy.pos] && (enemy.invisible <= 0 || this instanceof Destroyer);
 
@@ -317,7 +318,23 @@ public abstract class Mob extends Char {
 			return true;
 		}
 
-		AiState curState = state;
+		// Madness replaces one normal action with a random visible target or a wall strike.
+        if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.mad(this) && alignment==Alignment.ENEMY) {
+            java.util.ArrayList<Char> victims=new java.util.ArrayList<>();
+            for(Char ch:Actor.chars()) if(ch!=this&&ch.isAlive()&&Dungeon.level.adjacent(pos,ch.pos))victims.add(ch);
+            if(!victims.isEmpty() && Random.Int(3)!=0) return doAttack(Random.element(victims));
+            for(int d:com.watabou.utils.PathFinder.NEIGHBOURS8){int wall=pos+d;if(Dungeon.level.insideMap(wall)&&Dungeon.level.solid[wall]){sprite.attack(wall);spend(TICK);return true;}}
+        }
+        if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.twisted(this) && enemyInFOV && (state==HUNTING||state==FLEEING)) {
+            int from=pos; boolean moved;
+            if(this instanceof Scorpio && state==HUNTING) {
+                int nearest=-1; int best=Dungeon.level.distance(pos,enemy.pos);
+                if(!rooted&&!hasProp(this,Property.IMMOVABLE)) for(int d:com.watabou.utils.PathFinder.NEIGHBOURS8){int c=pos+d;if(Dungeon.level.insideMap(c)&&cellIsPathable(c)&&Dungeon.level.distance(c,enemy.pos)<best){nearest=c;best=Dungeon.level.distance(c,enemy.pos);}}
+                if(nearest>=0)move(nearest); moved=pos!=from;
+            } else if(state==FLEEING) moved=getCloser(enemy.pos); else moved=getFurther(enemy.pos);
+            spend(moved?1f/speed():TICK);return moved?moveSprite(from,pos):true;
+        }
+        AiState curState = state;
 		boolean result = state.act( enemyInFOV, justAlerted );
 
 		//if we just swapped into hunting, this gets processed again
@@ -375,6 +392,7 @@ public abstract class Mob extends Char {
 	protected boolean intelligentAlly = false;
 	
 	protected Char chooseEnemy() {
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked(this,enemy))clearEnemy();
         Char fungalTarget=com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.preferredTarget(this);
         if(fungalTarget!=null){state=HUNTING;return fungalTarget;}
 
@@ -456,7 +474,7 @@ public abstract class Mob extends Char {
 					
 					if (enemies.isEmpty()) {
 						//try to find the hero third
-						if (fieldOfView[Dungeon.hero.pos] && (Dungeon.hero.invisible <= 0 || this instanceof Destroyer)) {
+						if (!com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked(this,Dungeon.hero) && fieldOfView[Dungeon.hero.pos] && (Dungeon.hero.invisible <= 0 || this instanceof Destroyer)) {
 							enemies.add(Dungeon.hero);
 						}
 					}
@@ -483,7 +501,7 @@ public abstract class Mob extends Char {
 						enemies.add(mob);
 
 				//and look for the hero
-				if (fieldOfView[Dungeon.hero.pos] && (Dungeon.hero.invisible <= 0 || this instanceof Destroyer)) {
+				if (!com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked(this,Dungeon.hero) && fieldOfView[Dungeon.hero.pos] && (Dungeon.hero.invisible <= 0 || this instanceof Destroyer)) {
 					enemies.add(Dungeon.hero);
 				}
 				
@@ -942,6 +960,7 @@ public abstract class Mob extends Char {
 	}
 
 	public void aggro( Char ch ) {
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked(this,ch))return;
 		enemy = ch;
 		if (state != PASSIVE){
 			state = HUNTING;
@@ -960,6 +979,7 @@ public abstract class Mob extends Char {
 
 	@Override
 	public void damage( int dmg, Object src ) {
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blockedDamage(this,src))return;
 
 		if (!isInvulnerable(src.getClass())) {
 			if (state == SLEEPING) {
@@ -1051,6 +1071,7 @@ public abstract class Mob extends Char {
 		}
 
 		if (alignment == Alignment.ENEMY){
+            com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.enemyKilled(cause);
             com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring spring=com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring.find(Dungeon.hero);
             if(spring!=null&&Dungeon.hero.isAlive()&&EXP>0)spring.kill();
 			if (buff(Trap.HazardAssistTracker.class) != null){
@@ -1058,7 +1079,10 @@ public abstract class Mob extends Char {
 				Badges.validateHazardAssists();
 			}
 
-			if(!(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel))rollToDropLoot();
+			if(!(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel)){
+                crownBladeKill = cause == Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.bladeActive(Dungeon.hero);
+                try { rollToDropLoot(); } finally { crownBladeKill = false; }
+            }
             if(!(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel)&&com.shatteredpixel.shatteredpixeldungeon.content.BarberUnlocks.open(HeroClass.TAINTED_ROGUE)&&Random.Int(20)==0)Dungeon.level.drop(com.shatteredpixel.shatteredpixeldungeon.content.BarberUnlocks.key(),pos);
             if(!(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.GardenersTowerLevel)&&!(this instanceof BarberBoss))com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.loot(Dungeon.level,pos,.65f);
 
@@ -1104,6 +1128,7 @@ public abstract class Mob extends Char {
 	private boolean summonedAlly;
     public void makeSummonedAlly(){summonedAlly=true;alignment=Alignment.ALLY;EXP=0;lootChance=0;}
 
+    private transient boolean crownBladeKill;
     public float lootChance(){
 		float lootChance = this.lootChance;
 
@@ -1122,7 +1147,7 @@ public abstract class Mob extends Char {
 
 		dropBonus += ShardOfOblivion.lootChanceMultiplier()-1f;
 
-		return lootChance * dropBonus * com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.loot(this);
+		return lootChance * dropBonus * com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.loot(this) * (crownBladeKill ? com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownRules.BLADE_LOOT_FACTOR : 1f);
 	}
 	
 	public void rollToDropLoot(){
@@ -1772,7 +1797,7 @@ public abstract class Mob extends Char {
 		for (Mob mob : level.mobs.toArray( new Mob[0] )) {
 			if(mob instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.ChainSkeleton){mob.die(null);continue;}
             //preserve directable allies or empowered intelligent allies no matter where they are
-			if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.MiniCanAlly || mob instanceof FungalMob.Gnoll || mob instanceof DirectableAlly
+			if (mob instanceof LoyalDisciple || mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.MiniCanAlly || mob instanceof FungalMob.Gnoll || mob instanceof DirectableAlly
 				|| (mob.intelligentAlly && PowerOfMany.getPoweredAlly() == mob)) {
 				if (mob instanceof DirectableAlly) {
 					((DirectableAlly) mob).clearDefensingPos();

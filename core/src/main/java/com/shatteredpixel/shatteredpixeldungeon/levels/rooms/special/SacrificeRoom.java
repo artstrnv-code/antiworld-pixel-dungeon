@@ -101,7 +101,7 @@ public class SacrificeRoom extends SpecialRoom {
 				prize.enchant(curse);
 			}
 		}
-		prize.cursed = prize.cursedKnown = true;
+		prize.setCursed(prize.cursedKnown = true);
 
 		return prize;
 	}

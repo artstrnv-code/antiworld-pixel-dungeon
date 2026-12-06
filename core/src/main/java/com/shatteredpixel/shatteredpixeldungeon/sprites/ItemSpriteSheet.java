@@ -911,6 +911,17 @@ public class ItemSpriteSheet {
     //for smaller 8x8 icons that often accompany an item sprite
 	public static final int PRISM_SHARD=xy(10,17), SCROLL_UKGUR=xy(13,20), STONE_CHAOS=xy(13,22), POTION_TOURMALINE=xy(13,23);
     static {assignItemRect(PRISM_SHARD,16,16);assignItemRect(SCROLL_UKGUR,16,16);assignItemRect(SCROLL_UKGUR+16,16,16);assignItemRect(STONE_CHAOS,16,16);assignItemRect(POTION_TOURMALINE,16,16);assignItemRect(POTION_TOURMALINE+16,16,16);}
+    public static final int POTION_ACID=xy(15,23);
+    public static final int POTION_SERBURMALINE=xy(15,39), POTION_BLACK=xy(16,23);
+    public static final int SCROLL_ARDUINO=xy(15,20), SCROLL_SLIVSHA=xy(16,20);
+    static {for(int i:new int[]{SCROLL_ARDUINO,SCROLL_SLIVSHA}){assignItemRect(i,16,16);assignItemRect(i+16,16,16);}}
+    static { for(int i : new int[]{POTION_SERBURMALINE, POTION_BLACK}) { assignItemRect(i,16,16); assignItemRect(i+16,16,16); } }
+    static {assignItemRect(POTION_ACID,16,16);assignItemRect(POTION_ACID+16,16,16);}
+    public static final int TAROT_BASE=992;
+    static {for(int i=0;i<8;i++)assignItemRect(TAROT_BASE+i,16,16);for(int i=0;i<12;i++)assignItemRect(lastSurvivorTarot(i),16,16);}
+    public static int lastSurvivorTarot(int i){return 1000+i+(i>=8?2:0);}
+    public static final int SAUCER_COSMO_SEED=1008, SAUCER_LIGHT_SEED=1009;
+    static {assignItemRect(SAUCER_COSMO_SEED,16,16);assignItemRect(SAUCER_LIGHT_SEED,16,16);}
     public static class Icons {
 
 		private static final int WIDTH = 16;

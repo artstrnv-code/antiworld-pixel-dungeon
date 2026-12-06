@@ -44,7 +44,9 @@ public enum Document {
 	PRISON_WARDEN(ItemSpriteSheet.PRISON_PAGE, true),
 	CAVES_EXPLORER(ItemSpriteSheet.CAVES_PAGE, true),
 	CITY_WARLOCK(ItemSpriteSheet.CITY_PAGE, true),
-	HALLS_KING(ItemSpriteSheet.HALLS_PAGE, true);
+	HALLS_KING(ItemSpriteSheet.HALLS_PAGE, true),
+	JPM_ENGINEER(ItemSpriteSheet.CAVES_PAGE, true),
+    JDOLLAR_STANDARD(ItemSpriteSheet.CITY_PAGE, true);
 	
 	Document( int sprite, boolean lore ){
 		pageIcon = null;
@@ -332,6 +334,13 @@ public enum Document {
 		HALLS_KING.pagesStates.put("new_king",                  debug ? READ : NOT_FOUND);
 		HALLS_KING.pagesStates.put("thing",                     debug ? READ : NOT_FOUND);
 		HALLS_KING.pagesStates.put(KING_ATTRITION,              debug ? NOT_FOUND : NOT_FOUND);
+
+		for (String page : new String[]{"io", "basics", "jumps", "pipelines", "events"}) {
+			JPM_ENGINEER.pagesStates.put(page, NOT_FOUND);
+		}
+        for (String page : new String[]{"intro","io","objects","expressions","control","components","compiler","security"}) {
+            JDOLLAR_STANDARD.pagesStates.put(page, NOT_FOUND);
+        }
 
 	}
 	

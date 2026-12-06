@@ -263,13 +263,13 @@ public class ShopRoom extends SpecialRoom {
 			break;
 		}
 		w.enchant(null);
-		w.cursed = false;
+		w.setCursed(false);
 		w.level(0);
 		w.identify(false);
 		itemsToSpawn.add(w);
 
 		m.enchant(null);
-		m.cursed = false;
+		m.setCursed(false);
 		m.level(0);
 		m.identify(false);
 		itemsToSpawn.add(m);
@@ -354,7 +354,7 @@ public class ShopRoom extends SpecialRoom {
 			default:
 				rare = new Stylus();
 		}
-		rare.cursed = false;
+		rare.setCursed(false);
 		rare.cursedKnown = true;
 		itemsToSpawn.add( rare );
 

@@ -261,7 +261,10 @@ public abstract class Actor implements Bundlable {
 		return actor != null && (active == null || active == actor);
 	}
 
-	public static int curActorPriority() {
+	/** Read-only identity of the actor executing the current turn, for combat attribution. */
+    public static Actor currentActor(){return current;}
+
+    public static int curActorPriority() {
 		return current != null ? current.actPriority() : HERO_PRIO;
 	}
 	
@@ -408,6 +411,7 @@ public abstract class Actor implements Bundlable {
 			if (ch.pos == pos)
 				return ch;
 		}
+        if(com.shatteredpixel.shatteredpixeldungeon.Dungeon.level!=null)for(Char ch:chars)if(ch instanceof MultiCellBody&&ch.isAlive()&&((MultiCellBody)ch).occupies(com.shatteredpixel.shatteredpixeldungeon.Dungeon.level,pos))return ch;
 		return null;
 	}
 

@@ -29,7 +29,7 @@ public final class ForkJournal {
     private ForkJournal(){}
     private static boolean concrete(Class<?> c){if(!Modifier.isPublic(c.getModifiers())||Modifier.isAbstract(c.getModifiers()))return false;try{c.getConstructor();return true;}catch(NoSuchMethodException e){return false;}}
     private static void item(Class<?> c){if(!Item.class.isAssignableFrom(c)||!concrete(c))return;
-        Catalog cat=MeleeWeapon.class.isAssignableFrom(c)?Catalog.MELEE_WEAPONS:MissileWeapon.class.isAssignableFrom(c)?Catalog.THROWN_WEAPONS:Armor.class.isAssignableFrom(c)?Catalog.ARMOR:Wand.class.isAssignableFrom(c)?Catalog.WANDS:Ring.class.isAssignableFrom(c)?Catalog.RINGS:Artifact.class.isAssignableFrom(c)?Catalog.ARTIFACTS:Trinket.class.isAssignableFrom(c)?Catalog.TRINKETS:ExoticPotion.class.isAssignableFrom(c)?Catalog.EXOTIC_POTIONS:(Brew.class.isAssignableFrom(c)||Elixir.class.isAssignableFrom(c))?Catalog.BREWS_ELIXIRS:Potion.class.isAssignableFrom(c)?Catalog.POTIONS:ExoticScroll.class.isAssignableFrom(c)?Catalog.EXOTIC_SCROLLS:Scroll.class.isAssignableFrom(c)?Catalog.SCROLLS:Plant.Seed.class.isAssignableFrom(c)?Catalog.SEEDS:Runestone.class.isAssignableFrom(c)?Catalog.STONES:Bomb.class.isAssignableFrom(c)?Catalog.BOMBS:Food.class.isAssignableFrom(c)?Catalog.FOOD:Spell.class.isAssignableFrom(c)?Catalog.SPELLS:EquipableItem.class.isAssignableFrom(c)?Catalog.MISC_EQUIPMENT:Catalog.MISC_CONSUMABLES;
+        Catalog cat=com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.class.isAssignableFrom(c)?Catalog.TAROT:MeleeWeapon.class.isAssignableFrom(c)?Catalog.MELEE_WEAPONS:MissileWeapon.class.isAssignableFrom(c)?Catalog.THROWN_WEAPONS:Armor.class.isAssignableFrom(c)?Catalog.ARMOR:Wand.class.isAssignableFrom(c)?Catalog.WANDS:Ring.class.isAssignableFrom(c)?Catalog.RINGS:Artifact.class.isAssignableFrom(c)?Catalog.ARTIFACTS:Trinket.class.isAssignableFrom(c)?Catalog.TRINKETS:ExoticPotion.class.isAssignableFrom(c)?Catalog.EXOTIC_POTIONS:(Brew.class.isAssignableFrom(c)||Elixir.class.isAssignableFrom(c))?Catalog.BREWS_ELIXIRS:Potion.class.isAssignableFrom(c)?Catalog.POTIONS:ExoticScroll.class.isAssignableFrom(c)?Catalog.EXOTIC_SCROLLS:Scroll.class.isAssignableFrom(c)?Catalog.SCROLLS:Plant.Seed.class.isAssignableFrom(c)?Catalog.SEEDS:Runestone.class.isAssignableFrom(c)?Catalog.STONES:Bomb.class.isAssignableFrom(c)?Catalog.BOMBS:Food.class.isAssignableFrom(c)?Catalog.FOOD:Spell.class.isAssignableFrom(c)?Catalog.SPELLS:EquipableItem.class.isAssignableFrom(c)?Catalog.MISC_EQUIPMENT:Catalog.MISC_CONSUMABLES;
         Catalog.registerFork(cat,c);
     }
     private static void group(Bestiary cat,Class<?>... types){for(Class<?> c:types)if(concrete(c)&&Mob.class.isAssignableFrom(c))Bestiary.registerFork(cat,c);}
@@ -49,12 +49,17 @@ public final class ForkJournal {
         group(Bestiary.QUEST,FrozenRat.class,PetrifiedTrickster.class,SteelCrab.class,HostileNPC.class,GnomeRocker.Keykeeper.class);
         group(Bestiary.NEUTRAL,HardMobs.Snail.class,HardMobs.Snowball.class,BonusMobs.Snail.class,BonusMobs.SlimySnail.class,BonusMobs.Phagocyte.class,FrozenRatKing.class,ChainedSkeleton.class,RatMerchant.class,DwarfScientist.class,GnomeRocker.class,ForgeMobs.Core.class,VoidStatue.class,VoidStatue.Item.class);
         family(Bestiary.NEUTRAL,ParadiseNPC.class);
-        group(Bestiary.ALLY,com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.ChainSkeleton.class,FungalMob.class,FungalMob.Rat.class,FungalMob.Gnoll.class,FungalMob.Special.class,MiniCanAlly.class,SporeBee.class);
+        group(Bestiary.ALLY,com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.ChainSkeleton.class,FungalMob.class,FungalMob.Rat.class,FungalMob.Gnoll.class,FungalMob.Special.class,MiniCanAlly.class,SporeBee.class,LoyalDisciple.class);
         group(Bestiary.REGIONAL,ServerMobs.Junior.class,ServerMobs.Robot.class,ServerMobs.Sysadmin.class,ServerMobs.BlueMonk.class,ServerMobs.BlueSenior.class,ServerMobs.Marvel.class);
         group(Bestiary.BOSSES,ServerMobs.TeamLead.class);
         Bestiary.registerFork(Bestiary.PLANT,com.shatteredpixel.shatteredpixeldungeon.plants.Devilberry.class);
         group(Bestiary.REGIONAL,JasgMobs.Strongman.class,JasgMobs.Thrower.class,JasgMobs.AdvancedThrower.class,JasgMobs.Fort.class,JasgMobs.WoodFort.class);
         group(Bestiary.BOSSES,JasgMobs.Player.class);
+        group(Bestiary.REGIONAL,AlienMobs.Rolling.class,AlienMobs.Linear.class,AlienMobs.Aimed.class,AlienMobs.Scatter.class);
+        group(Bestiary.BOSSES,AlienMobs.Guardian.class);
+        group(Bestiary.NEUTRAL,AlienMobs.Terminal.class);
+        Bestiary.registerFork(Bestiary.TRAP,AlienMobs.Spikes.class);
+        Bestiary.registerFork(Bestiary.TRAP,AlienMobs.GasTrap.class);
         family(Bestiary.REGIONAL,DinosaurMob.class,GnomeMobs.class,ForgeMobs.class,ShadowMobs.class,MirrorMobs.class,HardMobs.class,BonusMobs.class,TearsMobs.class);
 
     }

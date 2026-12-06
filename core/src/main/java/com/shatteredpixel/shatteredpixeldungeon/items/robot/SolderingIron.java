@@ -8,12 +8,13 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import java.util.*;
 public class SolderingIron extends Item {
-    private static final String SERVICE="SERVICE";
+    private static final String SERVICE="SERVICE", CROWN="CROWN_ABILITY";
     {image=ItemSpriteSheet.SOLDERING_IRON;unique=true;defaultAction=SERVICE;}
     @Override public boolean isIdentified(){return true;}
     @Override public boolean isUpgradable(){return false;}
-    @Override public ArrayList<String> actions(Hero h){ArrayList<String> a=super.actions(h);if(MechanicalHunterAPI.robot(h))a.add(SERVICE);return a;}
-    @Override public void execute(Hero h,String action){super.execute(h,action);if(SERVICE.equals(action)&&MechanicalHunterAPI.robot(h)&&h.belongings.contains(this))menu(h);}
+    @Override public ArrayList<String> actions(Hero h){ArrayList<String> a=super.actions(h);if(MechanicalHunterAPI.robot(h))a.add(SERVICE);if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.robotHasCrown(h))a.add(CROWN);return a;}
+    @Override public String actionName(String action,Hero h){return CROWN.equals(action)&&h.armorAbility!=null?h.armorAbility.name()+" ("+(int)h.crownCharge+"%)":super.actionName(action,h);}
+    @Override public void execute(Hero h,String action){if(CROWN.equals(action)){if(h.belongings.contains(this))com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.useMage(h);return;}super.execute(h,action);if(SERVICE.equals(action)&&MechanicalHunterAPI.robot(h)&&h.belongings.contains(this))menu(h);}
     private String status(Hero h){int[] n=MechanicalHunterAPI.materials(h);return Messages.get(this,"status",h.HP,h.HT,h.STR(),n[0],n[1],n[2],n[3]);}
     private String label(Hero h,int op){int[] c=op==1&&h.belongings.getItem(WeldingBadge.class)!=null?new int[4]:MechanicalHunterAPI.cost(h,op);return Messages.get(this,"op"+op)+"  "+c[0]+"/"+c[1]+"/"+c[2]+"/"+c[3];}
     private void menu(Hero h){GameScene.show(new WndOptions(name(),status(h),label(h,0),Messages.get(this,"weld"),Messages.get(this,"upgrade"),Messages.get(this,"ledger")){

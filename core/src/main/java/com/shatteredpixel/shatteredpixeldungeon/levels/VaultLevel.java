@@ -414,7 +414,7 @@ public class VaultLevel extends CityLevel {
 		Item loot = equipmentLoot[lootTier][idx];
 		equipmentLoot[lootTier][idx] = null;
 
-		loot.cursed = false;
+		loot.setCursed(false);
 		if (loot instanceof Ring){
 			//rings in the vault get 20% of ID for each defeated enemy. See Mob.destroy()
 			loot.levelKnown = loot.cursedKnown = true;

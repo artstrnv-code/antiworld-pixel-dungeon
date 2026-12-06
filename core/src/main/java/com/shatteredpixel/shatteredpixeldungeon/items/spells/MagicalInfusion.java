@@ -101,7 +101,7 @@ public class MagicalInfusion extends InventorySpell {
 			boolean wasCursed = item.cursed;
 			boolean wasCurseInfused = item instanceof Wand && ((Wand) item).curseInfusionBonus;
 			item = item.upgrade();
-			if (wasCursed) item.cursed = true;
+			if (wasCursed) item.setCursed(true);
 			if (wasCurseInfused) ((Wand) item).curseInfusionBonus = true;
 		}
 

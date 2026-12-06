@@ -109,7 +109,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 			if (result != item) {
 				int slot = Dungeon.quickslot.getSlot(item);
 				if (item.isEquipped(Dungeon.hero)) {
-					item.cursed = false; //to allow it to be unequipped
+					item.setCursed(false); //to allow it to be unequipped
 					if (item instanceof Artifact && result instanceof Ring){
 						//if we turned an equipped artifact into a ring, ring goes into inventory
 						((EquipableItem) item).doUnequip(Dungeon.hero, false);
@@ -155,6 +155,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	}
 
 	public static Item changeItem( Item item ){
+        if(item.sanctified()||item.corrupted())return null;
 		if (item instanceof MagesStaff) {
 			return changeStaff((MagesStaff) item);
 		}else if (item instanceof TippedDart){
@@ -180,7 +181,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 				//artifact and ring levels are not exactly equivalent, give the ring up to +2
 				Item result = Generator.randomUsingDefaults(Generator.Category.RING);
 				result.levelKnown = item.levelKnown;
-				result.cursed = item.cursed;
+				result.setCursed(item.cursed);
 				result.cursedKnown = item.cursedKnown;
 				if (item.visiblyUpgraded() == 10){
 					result.level(2);
@@ -210,7 +211,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 			do {
 				n = (Wand) Generator.randomUsingDefaults(Generator.Category.WAND);
 			} while (Challenges.isItemBlocked(n) || n.getClass() == wandClass);
-			n.cursed = false;
+			n.setCursed(false);
 			n.level(0);
 			n.identify();
 			staff.imbueWand(n, null);
@@ -255,7 +256,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		n.masteryPotionBonus = w.masteryPotionBonus;
 		n.levelKnown = w.levelKnown;
 		n.cursedKnown = w.cursedKnown;
-		n.cursed = w.cursed;
+		n.setCursed(w.cursed);
 		n.augment = w.augment;
 		n.enchantHardened = w.enchantHardened;
 
@@ -287,7 +288,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		
 		n.levelKnown = r.levelKnown;
 		n.cursedKnown = r.cursedKnown;
-		n.cursed = r.cursed;
+		n.setCursed(r.cursed);
 		
 		return n;
 	}
@@ -310,7 +311,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 			}
 
 			n.cursedKnown = a.cursedKnown;
-			n.cursed = a.cursed;
+			n.setCursed(a.cursed);
 			n.levelKnown = a.levelKnown;
 			n.transferUpgrade(a.visiblyUpgraded());
 			return n;
@@ -328,7 +329,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		n.level(t.trueLevel());
 		n.levelKnown = t.levelKnown;
 		n.cursedKnown = t.cursedKnown;
-		n.cursed = t.cursed;
+		n.setCursed(t.cursed);
 
 		return n;
 	}
@@ -346,7 +347,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		n.levelKnown = w.levelKnown;
 		n.curChargeKnown = w.curChargeKnown;
 		n.cursedKnown = w.cursedKnown;
-		n.cursed = w.cursed;
+		n.setCursed(w.cursed);
 		n.curseInfusionBonus = w.curseInfusionBonus;
 		n.resinBonus = w.resinBonus;
 
@@ -378,18 +379,18 @@ public class ScrollOfTransmutation extends InventoryScroll {
 
 	private static Scroll changeScroll( Scroll s ) {
 		if (s instanceof ExoticScroll) {
-			return Reflection.newInstance(ExoticScroll.exoToReg.get(s.getClass()));
+			return com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.permitted(ExoticScroll.exoToReg.get(s.getClass())) ? Reflection.newInstance(ExoticScroll.exoToReg.get(s.getClass())) : null;
 		} else {
-			return Reflection.newInstance(ExoticScroll.regToExo.get(s.getClass()));
+			return com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.permitted(ExoticScroll.regToExo.get(s.getClass())) ? Reflection.newInstance(ExoticScroll.regToExo.get(s.getClass())) : null;
 		}
 	}
 
 	private static Potion changePotion( Potion p ) {
 		if(p instanceof com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.PotionOfMetamorphosis)return null;
         if (p instanceof ExoticPotion) {
-			return Reflection.newInstance(ExoticPotion.exoToReg.get(p.getClass()));
+			return com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.permitted(ExoticPotion.exoToReg.get(p.getClass())) ? Reflection.newInstance(ExoticPotion.exoToReg.get(p.getClass())) : null;
 		} else {
-			return Reflection.newInstance(ExoticPotion.regToExo.get(p.getClass()));
+			return com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.permitted(ExoticPotion.regToExo.get(p.getClass())) ? Reflection.newInstance(ExoticPotion.regToExo.get(p.getClass())) : null;
 		}
 	}
 	

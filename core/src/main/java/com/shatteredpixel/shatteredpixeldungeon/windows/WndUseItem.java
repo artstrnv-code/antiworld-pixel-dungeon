@@ -38,6 +38,44 @@ public class WndUseItem extends WndInfoItem {
 
 	public Window owner;
 	public Item item;
+    private ArrayList<String> initialActions;
+    private String initialDescription;
+    private String initialTitle;
+    private boolean initialAllowed;
+    private float nextValidation;
+
+    @Override protected void onPinnedChanged(boolean pinned){
+        super.onPinnedChanged(pinned);
+        if (pinned && owner != null){
+            // The bag itself is modal; leave only the item overlay open.
+            if (owner.parent != null) owner.hide();
+            owner = null;
+        }
+    }
+
+    private boolean validItem(){
+        return Dungeon.hero != null && Dungeon.hero.isAlive() && item != null
+            && Dungeon.hero.belongings.contains(item) && item.quantity() > 0;
+    }
+
+    @Override public synchronized void update(){
+        super.update();
+        if (!isPinned()) return;
+        nextValidation -= com.watabou.noosa.Game.elapsed;
+        if (nextValidation > 0) return;
+        nextValidation = .25f;
+        if (!validItem()){ hide(); return; }
+        // Do not add newly created input listeners above an open modal dialog.
+        if (com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.showingWindow()) return;
+        if (!initialActions.equals(item.actions(Dungeon.hero))
+                || !initialDescription.equals(itemDescription(item))
+                || !initialTitle.equals(item.toString())
+                || initialAllowed != com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.allowed(Dungeon.hero,item)){
+            refreshItemContent(item);
+            buildActionButtons();
+            finishFloatingRefresh();
+        }
+    }
 
 	public WndUseItem( final Window owner, final Item item ) {
 		
@@ -45,6 +83,15 @@ public class WndUseItem extends WndInfoItem {
 
 		this.owner = owner;
 		this.item = item;
+        buildActionButtons();
+    }
+
+    private void buildActionButtons(){
+        final Item item = this.item;
+        initialActions = new ArrayList<>(item.actions(Dungeon.hero));
+        initialDescription = itemDescription(item);
+        initialTitle = item.toString();
+        initialAllowed = com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.allowed(Dungeon.hero,item);
 
 		float y = height;
 		
@@ -57,13 +104,15 @@ public class WndUseItem extends WndInfoItem {
 				RedButton btn = new RedButton(item.actionName(action, Dungeon.hero), 8) {
 					@Override
 					protected void onClick() {
-						hide();
-						if (owner != null && owner.parent != null) owner.hide();
-						if (Dungeon.hero.isAlive() && Dungeon.hero.belongings.contains(item)) {
-							item.execute(Dungeon.hero, action);
-						}
+                        boolean pinned = isPinned();
+                        if (pinned && (!validItem() || !Dungeon.hero.ready
+                            || !item.actions(Dungeon.hero).contains(action)
+                            || !com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.allowed(Dungeon.hero,item))) return;
+                        if (!pinned) hide();
+                        if (owner != null && owner.parent != null) owner.hide();
+                        if (validItem()) item.execute(Dungeon.hero, action);
 						Item.updateQuickslot();
-						if (action.equals(item.defaultAction()) && item.usesTargeting && owner == null) {
+						if (!pinned && action.equals(item.defaultAction()) && item.usesTargeting && owner == null) {
 							InventoryPane.useTargeting();
 						}
 					}

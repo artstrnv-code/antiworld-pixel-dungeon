@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.potions;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -117,6 +118,9 @@ public class Potion extends Item {
 		mustThrowPots.add(PotionOfSnapFreeze.class);
 		mustThrowPots.add(PotionOfShroudingFog.class);
 		mustThrowPots.add(PotionOfStormClouds.class);
+        mustThrowPots.add(PotionOfImmobilization.class);
+        mustThrowPots.add(com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.PotionOfDusting.class);
+        mustThrowPots.add(PotionOfSneezing.class);
 		
 		//also all brews except unstable, hardcoded
 	}
@@ -124,6 +128,7 @@ public class Potion extends Item {
 	protected static final HashSet<Class<?extends Potion>> canThrowPots = new HashSet<>();
 	static{
 		canThrowPots.add(PotionOfPurity.class);
+        canThrowPots.add(PotionOfRainbow.class);
 		canThrowPots.add(PotionOfLevitation.class);
 		
 		//exotic
@@ -136,12 +141,20 @@ public class Potion extends Item {
     @SuppressWarnings("unchecked")
     public static Class<? extends Potion>[] labelClasses() {
         Class<? extends Potion>[] base=(Class<? extends Potion>[])Generator.Category.POTION.classes;
-        if(!com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.opened(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.MANA))return base;
-        Class<? extends Potion>[] expanded=java.util.Arrays.copyOf(base,base.length+1);expanded[base.length]=PotionOfMana.class;return expanded;
+        ArrayList<Class<? extends Potion>> list = new ArrayList<>(java.util.Arrays.asList(base));
+        if(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.opened(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.MANA))list.add(PotionOfMana.class);
+        // Exotic-only unlock still needs the regular identification slot.
+        if(GuardianRewards.rainbowLabel())list.add(PotionOfRainbow.class);
+        if(GuardianRewards.opened(GuardianRewards.IMMOBILIZATION)||GuardianRewards.opened(GuardianRewards.DUSTING)) list.add(PotionOfImmobilization.class);
+        if(GuardianRewards.opened(GuardianRewards.SNEEZING)||GuardianRewards.opened(GuardianRewards.INHALATION)) list.add(PotionOfSneezing.class);
+        return list.toArray(java.util.Arrays.copyOf(base,list.size()));
     }
     private static LinkedHashMap<String,Integer> labelImages() {
         LinkedHashMap<String,Integer> out=new LinkedHashMap<>(colors);
         if(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.opened(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.MANA))out.put("tourmaline",ItemSpriteSheet.POTION_TOURMALINE);
+        if(GuardianRewards.rainbowLabel())out.put("acid",ItemSpriteSheet.POTION_ACID);
+        if(GuardianRewards.opened(GuardianRewards.IMMOBILIZATION)||GuardianRewards.opened(GuardianRewards.DUSTING))out.put("serburmaline",ItemSpriteSheet.POTION_SERBURMALINE);
+        if(GuardianRewards.opened(GuardianRewards.SNEEZING)||GuardianRewards.opened(GuardianRewards.INHALATION))out.put("black",ItemSpriteSheet.POTION_BLACK);
         return out;
     }
 
@@ -507,7 +520,11 @@ public class Potion extends Item {
             types.put(com.shatteredpixel.shatteredpixeldungeon.plants.Devilberry.Seed.class,PotionOfStrength.class);
 			types.put(Sorrowmoss.Seed.class,    PotionOfToxicGas.class);
 			types.put(Starflower.Seed.class,    PotionOfExperience.class);
-			types.put(Stormvine.Seed.class,     PotionOfLevitation.class);
+            types.put(com.shatteredpixel.shatteredpixeldungeon.plants.SaucerPlants.Light.Seed.class,PotionOfMana.class);
+            types.put(com.shatteredpixel.shatteredpixeldungeon.plants.SaucerPlants.Cosmo.Seed.class,PotionOfRainbow.class);
+			types.put(com.shatteredpixel.shatteredpixeldungeon.plants.Thistle.Seed.class,PotionOfImmobilization.class);
+            types.put(com.shatteredpixel.shatteredpixeldungeon.plants.LargeSpores.Seed.class,PotionOfSneezing.class);
+            types.put(Stormvine.Seed.class,     PotionOfLevitation.class);
 			types.put(Sungrass.Seed.class,      PotionOfHealing.class);
 			types.put(Swiftthistle.Seed.class,  PotionOfHaste.class);
 		}
@@ -521,7 +538,8 @@ public class Potion extends Item {
 			for (Item ingredient : ingredients){
 				if (!(ingredient instanceof Plant.Seed
 						&& ingredient.quantity() >= 1
-						&& types.containsKey(ingredient.getClass()))){
+						&& types.containsKey(ingredient.getClass())
+                        && GuardianRewards.permitted(types.get(ingredient.getClass())))){
 					return false;
 				}
 			}

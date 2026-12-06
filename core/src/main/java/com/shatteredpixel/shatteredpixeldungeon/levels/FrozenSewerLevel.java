@@ -84,7 +84,7 @@ public class FrozenSewerLevel extends SewerLevel {
             }
         }
         Random.shuffle(distant); Random.shuffle(near); distant.addAll(near);
-        int count = Dungeon.depth == 1 ? com.shatteredpixel.shatteredpixeldungeon.difficulty.DifficultyAPI.count(8) : mobLimit();
+        int count = Dungeon.depth == 1 ? com.shatteredpixel.shatteredpixeldungeon.difficulty.DifficultyAPI.count(5) : mobLimit();
         // Keep room for native food, keys, quest rewards, random loot and traps on tiny floors.
         count = Math.min(count, Math.max(1,distant.size()-12));
         for (int n=0; n<count && !distant.isEmpty(); n++) {

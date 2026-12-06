@@ -36,6 +36,7 @@ public class TargetedCell extends Image implements Bundlable {
 	public float time;
 
 	private float alpha;
+    public int markerColor=0xFF0000;
 
 	public static SparseArray<TargetedCell> cells = new SparseArray<>();
 
@@ -47,7 +48,7 @@ public class TargetedCell extends Image implements Bundlable {
 		this.pos = pos;
 		point( DungeonTilemap.tileToWorld( pos ) );
 
-		hardlight(0xFF0000);
+		hardlight(markerColor);
 
 		alpha = 1f;
 		this.time = time;
@@ -92,13 +93,13 @@ public class TargetedCell extends Image implements Bundlable {
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
-		bundle.put(POS, pos);
+		bundle.put(POS, pos);bundle.put(COLOR,markerColor);
 		bundle.put(TIME, time);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
-		pos = bundle.getInt(POS);
+		pos = bundle.getInt(POS);markerColor=bundle.contains(COLOR)?bundle.getInt(COLOR):0xFF0000;
 		time = bundle.getFloat(TIME);
 	}
 

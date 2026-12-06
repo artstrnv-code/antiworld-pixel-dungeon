@@ -50,6 +50,12 @@ public class ExoticPotion extends Potion {
 	public static final LinkedHashMap<Class<?extends Potion>, Class<?extends ExoticPotion>> regToExo = new LinkedHashMap<>();
 	public static final LinkedHashMap<Class<?extends ExoticPotion>, Class<?extends Potion>> exoToReg = new LinkedHashMap<>();
 	static{
+        regToExo.put(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfImmobilization.class,PotionOfDusting.class);
+        exoToReg.put(PotionOfDusting.class,com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfImmobilization.class);
+        regToExo.put(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfSneezing.class,PotionOfInhalation.class);
+        exoToReg.put(PotionOfInhalation.class,com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfSneezing.class);
+        regToExo.put(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfRainbow.class,PotionOfSideEffects.class);
+        exoToReg.put(PotionOfSideEffects.class,com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfRainbow.class);
 		regToExo.put(com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfMana.class,PotionOfLight.class);
         exoToReg.put(PotionOfLight.class,com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfMana.class);
         regToExo.put(PotionOfStrength.class, PotionOfMastery.class);
@@ -128,7 +134,8 @@ public class ExoticPotion extends Potion {
 
 		@Override
 		public boolean testIngredients(ArrayList<Item> ingredients) {
-			if (ingredients.size() == 1 && regToExo.containsKey(ingredients.get(0).getClass())){
+			if (ingredients.size() == 1 && regToExo.containsKey(ingredients.get(0).getClass())
+                    && com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.permitted(regToExo.get(ingredients.get(0).getClass()))){
 				return true;
 			}
 
@@ -142,6 +149,7 @@ public class ExoticPotion extends Potion {
 
 		@Override
 		public Item brew(ArrayList<Item> ingredients) {
+            if (!testIngredients(ingredients)) return null;
 			for (Item i : ingredients){
 				i.quantity(i.quantity()-1);
 			}
@@ -151,6 +159,7 @@ public class ExoticPotion extends Potion {
 
 		@Override
 		public Item sampleOutput(ArrayList<Item> ingredients) {
+            if (!testIngredients(ingredients)) return null;
 			return Reflection.newInstance(regToExo.get(ingredients.get(0).getClass()));
 		}
 	}

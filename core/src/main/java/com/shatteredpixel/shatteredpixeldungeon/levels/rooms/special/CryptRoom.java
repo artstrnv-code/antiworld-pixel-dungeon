@@ -91,7 +91,7 @@ public class CryptRoom extends SpecialRoom {
 				prize.inscribe(curse);
 			}
 		}
-		prize.cursed = prize.cursedKnown = true;
+		prize.setCursed(prize.cursedKnown = true);
 		
 		return prize;
 	}

@@ -142,7 +142,7 @@ public class ScrollOfUpgrade extends InventoryScroll {
 			item = item.upgrade();
 		}
 
-		if(preserve){item.cursed=oldCurse;if(oldEnchant!=null&&oldEnchant.curse())((Weapon)item).enchant(oldEnchant);if(oldGlyph!=null&&oldGlyph.curse())((Armor)item).inscribe(oldGlyph);}
+		if(preserve){item.setCursed(oldCurse);if(oldEnchant!=null&&oldEnchant.curse())((Weapon)item).enchant(oldEnchant);if(oldGlyph!=null&&oldGlyph.curse())((Armor)item).inscribe(oldGlyph);}
         Badges.validateItemLevelAquired( item );
 		Statistics.upgradesUsed++;
 		Badges.validateMageUnlock();

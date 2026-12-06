@@ -35,14 +35,14 @@ public class WndInfoItem extends Window {
 	private static final int WIDTH_MIN = 120;
 	private static final int WIDTH_MAX = 220;
 
-	//only one WndInfoItem can appear at a time
+	// Only one unpinned item inspection window; pinned overlays are independent.
 	private static WndInfoItem INSTANCE;
 
 	public WndInfoItem( Heap heap ) {
 
 		super();
 
-		if (INSTANCE != null){
+		if (INSTANCE != null && !INSTANCE.isPinned()){
 			INSTANCE.hide();
 		}
 		INSTANCE = this;
@@ -59,7 +59,7 @@ public class WndInfoItem extends Window {
 	public WndInfoItem( Item item ) {
 		super();
 
-		if (INSTANCE != null){
+		if (INSTANCE != null && !INSTANCE.isPinned()){
 			INSTANCE.hide();
 		}
 		INSTANCE = this;
@@ -67,9 +67,19 @@ public class WndInfoItem extends Window {
 		fillFields( item );
 	}
 
+    @Override protected void onPinnedChanged(boolean pinned){
+        if (pinned && INSTANCE == this) INSTANCE = null;
+        else if (!pinned) INSTANCE = this;
+    }
+
+    protected final void refreshItemContent(Item item){
+        clearFloatingContent();
+        fillFields(item);
+    }
+
 	@Override
-	public void hide() {
-		super.hide();
+	public void destroy() {
+		super.destroy();
 		if (INSTANCE == this){
 			INSTANCE = null;
 		}
@@ -97,10 +107,16 @@ public class WndInfoItem extends Window {
 		IconTitle titlebar = new IconTitle( item );
 		titlebar.color( color );
 		
-		RenderedTextBlock txtInfo = PixelScene.renderTextBlock( item.info()+com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.effectInfo(item)+(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact?com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ArtifactAPI.description((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact)item):""), 6 );
+		RenderedTextBlock txtInfo = PixelScene.renderTextBlock(itemDescription(item), 6);
 		
 		layoutFields(titlebar, txtInfo);
 	}
+
+    protected static String itemDescription(Item item){
+        return item.info()+com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.effectInfo(item)
+            +(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact
+                ? com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ArtifactAPI.description((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact)item) : "");
+    }
 
 	private void layoutFields(IconTitle title, RenderedTextBlock info){
 		int width = WIDTH_MIN;
@@ -127,5 +143,6 @@ public class WndInfoItem extends Window {
 		add( info );
 
 		resize( width, (int)(info.bottom() + 2) );
+        enableFloating(title.width(), Math.min(16, title.height()));
 	}
 }

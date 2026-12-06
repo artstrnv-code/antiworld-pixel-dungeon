@@ -150,7 +150,7 @@ public enum Catalog {
 	TIPPED_DARTS,
 	BREWS_ELIXIRS,
 	SPELLS,
-	MISC_CONSUMABLES;
+	MISC_CONSUMABLES, TAROT;
 
 	//tracks whether an item has been collected while identified
 	private final LinkedHashMap<Class<?>, Boolean> seen = new LinkedHashMap<>();
@@ -289,6 +289,7 @@ public enum Catalog {
 	public static ArrayList<Catalog> consumableCatalogs = new ArrayList<>();
 	static {
 		consumableCatalogs.add(POTIONS);
+        consumableCatalogs.add(TAROT);
 		consumableCatalogs.add(SCROLLS);
 		consumableCatalogs.add(SEEDS);
 		consumableCatalogs.add(STONES);

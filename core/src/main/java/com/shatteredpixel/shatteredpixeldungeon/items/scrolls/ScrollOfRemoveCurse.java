@@ -118,13 +118,13 @@ public class ScrollOfRemoveCurse extends InventoryScroll {
 		
 		boolean procced = false;
 		for (Item item : items) {
-			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.PermanentlyCursedWand) continue;
+			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.PermanentlyCursedWand || (item!=null&&item.corrupted())) continue;
             if (item != null) {
 				if(!item.hereticEffects.isEmpty()){item.hereticEffects.clear();procced=true;}
                 item.cursedKnown = true;
 				if (item.cursed) {
 					procced = true;
-					item.cursed = false;
+					item.setCursed(false);
 				}
 			}
 			if (item instanceof Weapon){

@@ -230,7 +230,7 @@ public class Ring extends KindofMisc {
 		super.upgrade();
 		
 		if (!com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.preserve(this) && Random.Int(3) == 0) {
-			cursed = false;
+			setCursed(false);
 		}
 		
 		return this;
@@ -272,7 +272,7 @@ public class Ring extends KindofMisc {
 		
 		//30% chance to be cursed
 		if (Random.Float() < 0.3f) {
-			cursed = true;
+			setCursed(true);
 		}
 		
 		return this;
@@ -391,7 +391,7 @@ public class Ring extends KindofMisc {
 	//just used for ring descriptions
 	public Class<? extends RingBuff> robotBuffType(){return buffClass;}
     public int soloBonus(){
-		if (cursed){
+		if (cursed && !com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.isHeretic(Dungeon.hero)){
 			return Math.min( 0, Ring.this.level()-2 );
 		} else {
 			return Ring.this.level()+1;
@@ -400,7 +400,7 @@ public class Ring extends KindofMisc {
 
 	//just used for ring descriptions
 	public int soloBuffedBonus(){
-		if (cursed){
+		if (cursed && !com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.isHeretic(Dungeon.hero)){
 			return Math.min( 0, Ring.this.buffedLvl()-2 );
 		} else {
 			return Ring.this.buffedLvl()+1;

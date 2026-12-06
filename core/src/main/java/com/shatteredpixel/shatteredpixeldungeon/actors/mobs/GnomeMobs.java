@@ -66,19 +66,19 @@ public final class GnomeMobs {
  }
  public static class Wizard extends Gnome {
   private boolean started,pending,disintegrate;private float shotAngle;private int cooldown;
-  {spriteClass=GnomeSprites.Wizard.class;HP=HT=700;low=18;high=28;EXP=25;maxLvl=30;defenseSkill=32;accuracy=32;properties.add(Property.BOSS);}
-  public void upgradeForAlpha14(){if(HT!=700){HP=Math.max(1,Math.round(HP*700f/Math.max(1,HT)));HT=700;}defenseSkill=32;accuracy=32;}
-  @Override public int drRoll(){return Random.NormalIntRange(8,16);}
+  {spriteClass=GnomeSprites.Wizard.class;HP=HT=525;low=14;high=22;EXP=25;maxLvl=30;defenseSkill=26;accuracy=26;properties.add(Property.BOSS);}
+  public void upgradeForAlpha14(){if(HT!=525){HP=Math.max(1,Math.round(HP*525f/Math.max(1,HT)));HT=525;}defenseSkill=26;accuracy=26;}
+  @Override public int drRoll(){return Random.NormalIntRange(6,13);}
   private void start(){if(!started){started=true;BossHealthBar.assignBoss(this);Dungeon.level.seal();}}
   @Override public void notice(){super.notice();start();}
   @Override public void damage(int n,Object src){if(n>0)start();super.damage(n,src);}
   @Override protected boolean act(){
    upgradeForAlpha14();if(!started)start();
    if(paralysed>0){if(pending)warn();return super.act();}
-   if(pending){pending=false;GnomeOptics.fire(pos,shotAngle,disintegrate,disintegrate?42:25,this);spend(TICK);cooldown=0;return true;}
+   if(pending){pending=false;GnomeOptics.fire(pos,shotAngle,disintegrate,disintegrate?34:20,this);spend(TICK);cooldown=1;return true;}
    boolean phase=GnomeOpticsRules.phaseTwo(HP,HT);turns++;
-   if(turns%14==0&&teleportAway()){spend(TICK);return true;}
-   if(phase&&turns%5==0){ArrayList<Integer> cells=new ArrayList<>();Level l=Dungeon.level;for(int p=0;p<l.length();p++)if(l.insideMap(p)&&l.distance(p,Dungeon.hero.pos)>1&&l.distance(p,pos)<=8&&l.passable[p])cells.add(p);Random.shuffle(cells);for(int p:cells)if(GnomeOptics.place(l,p,Random.Int(2)==0,GnomeOpticsRules.aimNormal(GnomeOpticsRules.angle(pos,p,l.width()),GnomeOpticsRules.angle(p,Dungeon.hero.pos,l.width())),0,true,Dungeon.hero.pos,pos)){spend(TICK);return true;}}
+   if(turns%28==0&&teleportAway()){spend(TICK);return true;}
+   if(phase&&turns%7==0){ArrayList<Integer> cells=new ArrayList<>();Level l=Dungeon.level;for(int p=0;p<l.length();p++)if(l.insideMap(p)&&l.distance(p,Dungeon.hero.pos)>1&&l.distance(p,pos)<=8&&l.passable[p])cells.add(p);Random.shuffle(cells);for(int p:cells)if(GnomeOptics.place(l,p,Random.Int(2)==0,GnomeOpticsRules.aimNormal(GnomeOpticsRules.angle(pos,p,l.width()),GnomeOpticsRules.angle(p,Dungeon.hero.pos,l.width())),0,true,Dungeon.hero.pos,pos)){spend(TICK);return true;}}
    if(cooldown>0)cooldown--;
    if(cooldown==0&&Dungeon.hero.isAlive()){
     boolean dis=phase&&Random.Int(2)==0;double a=choose(dis);

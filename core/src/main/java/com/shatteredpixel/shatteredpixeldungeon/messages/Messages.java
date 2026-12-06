@@ -132,7 +132,14 @@ public class Messages {
 		} else
 			key = k;
 
-		String value = getFromBundle(key.toLowerCase(Locale.ENGLISH));
+        String normalized = key.toLowerCase(Locale.ENGLISH);
+        String value = null;
+        // A detailed variant is optional. Resolve it at the same class level as
+        // the normal description, so existing inheritance and fallbacks remain intact.
+        if (SPDSettings.slivochniyMode() && DescriptionAPI.isDescription(normalized)) {
+            value = getFromBundle(DescriptionAPI.detailedKey(normalized));
+        }
+        if (value == null) value = getFromBundle(normalized);
 		if (value != null){
 			if (args.length > 0) return format(value, args);
 			else return value;

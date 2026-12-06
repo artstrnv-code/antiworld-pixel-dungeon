@@ -52,7 +52,7 @@ public final class TaintedMageAPI {
         // Use the standard ring pool; normalize the random item to a safe +0 starter.
         Ring starter = (Ring) Generator.randomUsingDefaults(Generator.Category.RING);
         starter.level(0);
-        starter.cursed = false;
+        starter.setCursed(false);
         starter.identify();
         h.belongings.ring = starter;
         starter.activate(h);
@@ -136,13 +136,14 @@ public final class TaintedMageAPI {
     public static float rechargeFactor(Char c){if(!(c instanceof Hero)||!isJeweler((Hero)c))return 1;Hero h=(Hero)c;return TaintedMageRules.recharge(h.belongings.getAllItems(Artifact.class).size(),h.pointsInTalent(Talent.POWER_FROM_ARTIFACT));}
     public static void talentUpgraded(Hero h,Talent t){
         if(!isMage(h))return;int n=h.pointsInTalent(t);
-        if(t==Talent.MAGIC_SMOLDER){if(n==1)give(h,new TrinketCatalyst());else if(n==2)Dungeon.energy+=2;}
+        if(t==Talent.MAGIC_SMOLDER){if(n==1)give(h,new TrinketCatalyst());}
         if(t==Talent.ARTIFACT_POWER&&n>=2){Artifact a=Generator.randomArtifact();if(a==null){ // pool exhausted: use a fresh native artifact
                 java.util.ArrayList<Class<?>> pool=new java.util.ArrayList<>();for(Class<?> c:Generator.Category.ARTIFACT.classes)if(Artifact.class.isAssignableFrom(c)&&h.belongings.getItem(c.asSubclass(Artifact.class))==null)pool.add(c);
                 if(pool.isEmpty())return;a=(Artifact)com.watabou.utils.Reflection.newInstance(Random.element(pool));if(a==null)return;}
-            a.cursed=false;give(h,a.identify());}
+            a.setCursed(false);give(h,a.identify());}
     }
     public static void artifactUsed(Hero h){if(isJeweler(h)&&h.pointsInTalent(Talent.ARTIFACT_POWER)>=1)Buff.prolong(h,Adrenaline.class,5f);}
+    public static int potionCost(Hero h,int cost,Item output){return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33Rules.potionCost(cost,isMage(h)&&h.pointsInTalent(Talent.MAGIC_SMOLDER)>=2&&output instanceof com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion);}
     public static void crafted(Hero h,int cost){if(isMage(h)&&h.hasTalent(Talent.RESIN_BREWING)&&Random.Float()<TaintedMageRules.resinChance(cost))give(h,new ArcaneResin());}
     public static void clearDamageDebuffs(Char h){for(Buff b:h.buffs())if(b instanceof Burning||b instanceof Bleeding||b instanceof Poison||b instanceof Corrosion)b.detach();}
     public static void cleanseOne(Hero h){ArrayList<Buff> list=new ArrayList<>();for(Buff b:h.buffs())if(b.type==Buff.buffType.NEGATIVE&&!(b instanceof LostInventory))list.add(b);if(!list.isEmpty())Random.element(list).detach();}

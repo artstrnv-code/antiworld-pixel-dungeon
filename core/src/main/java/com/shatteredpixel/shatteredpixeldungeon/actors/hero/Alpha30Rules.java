@@ -13,5 +13,6 @@ public final class Alpha30Rules {
     public static int hiveKind(int rank,float roll){if(rank<=0)return 0;if(roll<.05f*(rank-1))return 2;if(roll<.05f*(2*rank-1))return 1;return 0;}
     public static float swarmFactor(int rank){return 1f-.25f*rank;}
     public static int steamDamage(int rank){return 2+2*rank;}
-    public static int bytecodeInterval(int rank){return rank>=2?50:100;}
+    /** ALPHA30 legacy fixed interval; live scheduling now uses BytecodeLogs.interval. */
+    @Deprecated public static int bytecodeInterval(int rank){return rank>=2?50:100;}
 }

@@ -48,7 +48,7 @@ public class CorpseDust extends Item {
 	{
 		image = ItemSpriteSheet.DUST;
 		
-		cursed = true;
+		setCursed(true);
 		cursedKnown = true;
 		
 		unique = true;

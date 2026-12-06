@@ -72,7 +72,10 @@ public class Terrain {
     public static final int ICE_BLOCK = 41;
     public static final int FREEZER = 42;
     public static final int RED_DOOR=43, MAGMA=44, INDOR_METAL=45, INDOR_DREAM=46, CATACOMB_CRACKED=47;
+	public static final int ALIEN_SHELF=48, SAUCER_GLASS=49, SAUCER_METAL=50, SAUCER_PANEL=51, SAUCER_GARDEN=52, SAUCER_REMAINS=53;
+    public static final int ELECTROMEN=54, REACTOR_WASTE=55, GRAVITY_FLUID=56, ENERGY_REMAINS=57;
 	public static final int WATER		    = 29;
+    public static final int DUSTY_FLOOR = 58;
 	
 	public static final int PASSABLE		= 0x01;
 	public static final int LOS_BLOCKING	= 0x02;
@@ -87,6 +90,7 @@ public class Terrain {
 	static {
 		flags[CHASM]		= AVOID	| PIT;
 		flags[EMPTY]		= PASSABLE;
+        flags[DUSTY_FLOOR] = PASSABLE;
 		flags[GRASS]		= PASSABLE | FLAMABLE;
 		flags[EMPTY_WELL]	= PASSABLE;
 		flags[WATER]		= PASSABLE | LIQUID;
@@ -133,6 +137,9 @@ public class Terrain {
         flags[FREEZER] = SOLID;
         flags[RED_DOOR]=flags[LOCKED_DOOR]; flags[MAGMA]=PASSABLE|AVOID; flags[INDOR_METAL]=AVOID|PIT; flags[INDOR_DREAM]=PASSABLE; flags[CATACOMB_CRACKED]=SOLID|LOS_BLOCKING;
 		flags[MINE_BOULDER] = SOLID;
+        flags[ALIEN_SHELF] = SOLID | LOS_BLOCKING;
+        flags[SAUCER_GLASS]=SOLID; flags[SAUCER_METAL]=SOLID|LOS_BLOCKING; flags[SAUCER_PANEL]=SOLID|LOS_BLOCKING; flags[SAUCER_GARDEN]=SOLID; flags[SAUCER_REMAINS]=PASSABLE;
+        flags[ELECTROMEN]=flags[REACTOR_WASTE]=flags[GRAVITY_FLUID]=PASSABLE; flags[ENERGY_REMAINS]=PASSABLE;
 
 	}
 

@@ -12,6 +12,7 @@ public final class InterestingAccess {
     public static boolean allows(String id) {
         return enabled() && !Dungeon.daily && !Dungeon.dailyReplay &&
             (id.equals("feature.hard") || id.equals("feature.mirror_room") ||
+             id.equals(TearsContent.UNLOCK) ||
              id.startsWith("hero.") || id.matches("tainted\\.(warrior|mage|rogue|huntress|duelist|cleric)"));
     }
 }

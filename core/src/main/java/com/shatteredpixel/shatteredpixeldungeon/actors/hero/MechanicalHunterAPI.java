@@ -50,7 +50,7 @@ public final class MechanicalHunterAPI {
     /** Flatten only passive bonuses; keep fused weapons intact in the active pool. */
     public static ArrayList<MeleeWeapon> allWeapons(Hero h){ArrayList<MeleeWeapon> result=new ArrayList<>();for(MeleeWeapon w:h.robotState.weapons){if(w instanceof WeldedWeapon)result.addAll(Arrays.asList(((WeldedWeapon)w).components()));else result.add(w);}return result;}
     public static void advance(Hero h){MeleeWeapon w=selected(h);if(w instanceof WeldedWeapon)((WeldedWeapon)w).advance();rotate(h);}
-    public static void rotate(Hero h){State s=h.robotState;if(!s.weapons.isEmpty()){s.weapon=Random.Int(s.weapons.size());ArrayList<Integer> enchanted=new ArrayList<>();ArrayList<MeleeWeapon> all=allWeapons(h);for(int j=0;j<all.size();j++)if(all.get(j).enchantment!=null)enchanted.add(j);s.enchant=enchanted.isEmpty()?-1:Random.element(enchanted);}}
+    public static void rotate(Hero h){State s=h.robotState;if(s.weapons.isEmpty()){s.weapon=s.enchant=-1;return;}if(!s.weapons.isEmpty()){s.weapon=Random.Int(s.weapons.size());ArrayList<Integer> enchanted=new ArrayList<>();ArrayList<MeleeWeapon> all=allWeapons(h);for(int j=0;j<all.size();j++)if(all.get(j).enchantment!=null)enchanted.add(j);s.enchant=enchanted.isEmpty()?-1:Random.element(enchanted);}}
     public static int health(Hero h){return robot(h)?-5*(h.lvl-1)+h.robotState.hp:0;}
     public static int damage(Hero h){int sum=h.robotState.damage;for(MeleeWeapon w:allWeapons(h))sum+=MechanicalRules.weaponBonus(w.tier,w.level());return (h.robotState.weapons.isEmpty()&&hasRing(h,com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfForce.Force.class)?com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfForce.damageRoll(h):Hero.heroDamageIntRange(1,8))+sum;}
     public static int defense(Hero h){int n=Random.NormalIntRange(0,2)+Random.IntRange(0,1)+h.robotState.defense;for(Armor a:h.robotState.armor)n+=Math.max(0,Random.NormalIntRange(a.DRMin(),a.DRMax()));return n;}
@@ -100,6 +100,9 @@ public final class MechanicalHunterAPI {
         if(op==0)h.HP=Math.min(h.HT,h.HP+4);else if(op==4)h.STR++;else if(op==5)h.robotState.hp+=4;else if(op==6)h.robotState.damage++;else if(op==7)h.robotState.defense++;
         h.updateHT(op==5);h.sprite.operate(h.pos);h.spendAndNext(1f);return true;
     }
+    /** Crown operations share the saved welding ledger, without consuming materials or badges. */
+    public static boolean fastWeld(Hero h,MeleeWeapon w){if(!robot(h)||!h.belongings.contains(w)||w.isEquipped(h)||w.tier>2||w instanceof WeldedWeapon)return false;Item removed=w.detach(h.belongings.backpack);if(removed==null)return false;w=(MeleeWeapon)removed;w.identify();h.robotState.weapons.add(w);rotate(h);return true;}
+    public static boolean smelt(Hero h,Item i){if(!robot(h))return false;boolean removed=h.robotState.weapons.remove(i)||h.robotState.armor.remove(i)||h.robotState.rings.remove(i);if(!removed)return false;rotate(h);h.updateHT(false);for(int k=0;k<4;k++){Item part=RobotPart.make(k,com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33Rules.smeltYield(i.level()));if(!part.collect())Dungeon.level.drop(part,h.pos);}return true;}
     public static Item part(){return RobotPart.make(Random.Int(4),Random.IntRange(1,3));}
     public static boolean unusable(Item i){return i instanceof Potion||i instanceof Scroll||i instanceof Food||(i instanceof Wand&&!(i instanceof com.shatteredpixel.shatteredpixeldungeon.items.dinosaur.FocusedFireWand))||i instanceof Artifact;}
     public static Item replace(Item i){return master(Dungeon.hero)&&unusable(i)&&!(i instanceof PureOil)&&!(i instanceof MiniCan)&&!(i instanceof SteamShard)?part():i;}

@@ -33,6 +33,7 @@ public class WndInfoTrap extends WndTitledMessage {
 		super(TerrainFeaturesTilemap.tile( trap.pos, Dungeon.level.map[trap.pos]),
 				Messages.titleCase(trap.name()),
 				trap.desc());
+        enableFloating(width, 16);
 
 	}
 

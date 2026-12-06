@@ -67,7 +67,8 @@ public class Artifact extends KindofMisc {
     public int effectiveLevel(){return level()+com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.virtualLevel(this)+com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.levelBonus(this);}
     protected void gainNativeCharge(){charge++;ArtifactAPI.crossCharge(this);}
     public boolean apdFullyCharged(){return chargeCap>0&&charge>=chargeCap;}
-    public boolean canReceiveJewelerCharge(){return !cursed&&(this instanceof AlchemistsToolkit || chargeCap>0&&charge<chargeCap);}
+    public boolean curseDisablesEffect(){return cursed && !com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.isHeretic(Dungeon.hero);}
+    public boolean canReceiveJewelerCharge(){return !curseDisablesEffect()&&(this instanceof AlchemistsToolkit || chargeCap>0&&charge<chargeCap);}
     public void receiveJewelerCharge(float amount){
         if(!canReceiveJewelerCharge())return;
         partialCharge+=amount;
@@ -216,7 +217,7 @@ public class Artifact extends KindofMisc {
 	public String status() {
 		
 		//if the artifact isn't IDed, or is cursed, don't display anything
-		if (!isIdentified() || cursed){
+		if (!isIdentified() || curseDisablesEffect()){
 			return null;
 		}
 
@@ -247,7 +248,7 @@ public class Artifact extends KindofMisc {
 		
 		//30% chance to be cursed
 		if (Random.Float() < 0.3f) {
-			cursed = true;
+			setCursed(true);
 		}
 		return this;
 	}
@@ -311,7 +312,7 @@ public class Artifact extends KindofMisc {
 		}
 
 		public boolean isCursed() {
-			return target.buff(MagicImmune.class) == null && cursed;
+			return target.buff(MagicImmune.class) == null && curseDisablesEffect();
 		}
 
 		public void charge(Hero target, float amount){

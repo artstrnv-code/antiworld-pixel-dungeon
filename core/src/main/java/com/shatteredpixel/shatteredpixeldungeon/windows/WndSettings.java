@@ -229,6 +229,7 @@ public class WndSettings extends WndTabbed {
 		OptionSlider optVisGrid;
 		OptionSlider optFollowIntensity;
 		OptionSlider optScreenShake;
+        CheckBox chkReactorFlashes;
 
 		@Override
 		protected void createChildren() {
@@ -317,6 +318,9 @@ public class WndSettings extends WndTabbed {
 			};
 			optScreenShake.setSelectedValue(SPDSettings.screenShake());
 			add(optScreenShake);
+            chkReactorFlashes=new CheckBox(Messages.get(this,"reactor_flashes")){
+                @Override protected void onClick(){super.onClick();SPDSettings.reactorFlashes(checked());}
+            };chkReactorFlashes.checked(SPDSettings.reactorFlashes());add(chkReactorFlashes);
 
 		}
 
@@ -357,7 +361,8 @@ public class WndSettings extends WndTabbed {
 				optScreenShake.setRect(0, optFollowIntensity.bottom() + GAP, width, SLIDER_HEIGHT);
 			}
 
-			height = optScreenShake.bottom();
+			chkReactorFlashes.setRect(0,optScreenShake.bottom()+GAP,width,BTN_HEIGHT);
+            height = chkReactorFlashes.bottom();
 		}
 
 	}
@@ -374,6 +379,7 @@ public class WndSettings extends WndTabbed {
 		ColorBlock sep2;
 		CheckBox chkFont;
 		CheckBox chkVibrate;
+		CheckBox chkSlivochniy;
 
 		@Override
 		protected void createChildren() {
@@ -607,6 +613,15 @@ public class WndSettings extends WndTabbed {
 				chkVibrate.checked(SPDSettings.vibration());
 			}
 			add(chkVibrate);
+
+            chkSlivochniy = new CheckBox(Messages.get(this, "slivochniy")) {
+                @Override protected void onClick() {
+                    super.onClick();
+                    SPDSettings.slivochniyMode(checked());
+                }
+            };
+            chkSlivochniy.checked(SPDSettings.slivochniyMode());
+            add(chkSlivochniy);
 		}
 
 		@Override
@@ -654,6 +669,8 @@ public class WndSettings extends WndTabbed {
 				chkVibrate.setRect(0, chkFont.bottom() + GAP, width, BTN_HEIGHT);
 				height = chkVibrate.bottom();
 			}
+            chkSlivochniy.setRect(0, height + GAP, width, BTN_HEIGHT);
+            height = chkSlivochniy.bottom();
 		}
 
 	}

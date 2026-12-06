@@ -86,7 +86,7 @@ public class AlchemyScene extends PixelScene {
 	//max of 3 inputs, and 3 potential recipe outputs
 	private static InputButton[] inputs = new InputButton[3];
     private static boolean greatCauldron;
-    private static boolean great(){return com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.isMage(Dungeon.hero)||com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.isUnlocked(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.ATOMIC)||greatCauldron || toolkit instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SuperBrewer;}
+    private static boolean great(){return com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.BLOOD)||com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.isMage(Dungeon.hero)||com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.isUnlocked(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.ATOMIC)||greatCauldron || toolkit instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SuperBrewer;}
     private static boolean usable(Item i){return Recipe.usableInRecipe(i) || ((greatCauldron||toolkit instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SuperBrewer) && com.shatteredpixel.shatteredpixeldungeon.content.GreatAlchemy.accepts(i));}
     private static ArrayList<Recipe> recipes(ArrayList<Item> ingredients){ArrayList<Recipe> mage=com.shatteredpixel.shatteredpixeldungeon.content.TaintedMageRecipes.find(ingredients,toolkit);if(!mage.isEmpty())return mage;ArrayList<Recipe> r=ingredients.size()<=3?Recipe.findRecipes(ingredients):new ArrayList<>();if(greatCauldron||toolkit instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SuperBrewer){ArrayList<Recipe> special=com.shatteredpixel.shatteredpixeldungeon.content.GreatAlchemy.find(ingredients);if(!special.isEmpty())return special;}while(r.size()>3)r.remove(r.size()-1);return r;}
 	private static final CombineButton[] combines = new CombineButton[3];
@@ -634,11 +634,12 @@ public class AlchemyScene extends PixelScene {
 
 			Recipe recipe = recipes.get(i);
 
-			int cost = recipe.cost(ingredients);
+			Item preview = recipe.sampleOutput(ingredients);
+            int cost = com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.potionCost(Dungeon.hero,recipe.cost(ingredients),preview);
 
 			outputs[i].visible = true;
 			outputs[i].setRect(outputs[0].left(), top, BTN_SIZE, BTN_SIZE);
-			outputs[i].item(recipe.sampleOutput(ingredients));
+			outputs[i].item(preview);
 			top += BTN_SIZE+gap;
 
 			int availableEnergy = Dungeon.energy;
@@ -682,7 +683,7 @@ public class AlchemyScene extends PixelScene {
 		Item result = null;
 		
 		if (recipe != null){
-			int cost = recipe.cost(ingredients);
+			int cost = com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.potionCost(Dungeon.hero,recipe.cost(ingredients),recipe.sampleOutput(ingredients));
             int totalCost=cost;
             if(cost>Dungeon.energy+(toolkit==null?0:toolkit.availableEnergy()))return;
 			if (toolkit != null){

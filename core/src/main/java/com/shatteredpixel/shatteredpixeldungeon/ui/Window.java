@@ -50,6 +50,101 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 	protected ShadowBox shadow;
 	protected NinePatch chrome;
 
+    private boolean pinned;
+    private PointerArea dragHeader;
+    private float dragStartX, dragStartY, holdTime;
+    private int dragOffsetX, dragOffsetY;
+    private boolean dragged;
+
+    /** Opt-in only for informational windows; modal dialogs stay modal. */
+    public final boolean isPinned(){ return pinned; }
+    protected void onPinnedChanged(boolean pinned) { }
+
+    public final void setPinned(boolean value){
+        if (dragHeader == null || pinned == value) return;
+        pinned = value;
+        // A pinned window consumes clicks only inside its own frame.
+        blocker.target = pinned ? chrome : blocker;
+        if (!pinned && parent != null){
+            parent.bringToFront(this);
+            prioritizePointerTree();
+            KeyEvent.removeKeyListener(this);
+            KeyEvent.addKeyListener(this);
+        }
+        onPinnedChanged(pinned);
+    }
+
+    protected final void enableFloating(float headerWidth, float headerHeight){
+        if (dragHeader != null) return;
+        dragHeader = new PointerArea(0, 0, headerWidth, headerHeight){
+            @Override protected void onPointerDown(PointerEvent e){
+                dragStartX = e.current.x; dragStartY = e.current.y;
+                dragOffsetX = xOffset; dragOffsetY = yOffset;
+                dragged = false; holdTime = 0;
+            }
+            @Override protected void onDrag(PointerEvent e){
+                if (e.button == PointerEvent.RIGHT || e.button == PointerEvent.MIDDLE) return;
+                float dx = e.current.x-dragStartX, dy = e.current.y-dragStartY;
+                if (!dragged && Math.abs(dx)+Math.abs(dy) < 2*Window.this.camera.zoom) return;
+                dragged = true;
+                offset(dragOffsetX + Math.round(dx/Window.this.camera.zoom),
+                       dragOffsetY + Math.round(dy/Window.this.camera.zoom));
+                clampFloatingOffset();
+            }
+            @Override protected void onClick(PointerEvent e){
+                if (!dragged && (e.button == PointerEvent.RIGHT ||
+                    (!com.watabou.utils.DeviceCompat.isDesktop() && holdTime >= 0.5f))) {
+                    setPinned(!pinned);
+                }
+            }
+            @Override public void update(){
+                if (curEvent != null) holdTime += Game.elapsed;
+            }
+            @Override public boolean onSignal(PointerEvent e){
+                // Retain the pointer until release even outside the moving header.
+                boolean captured = curEvent != null && (e == null || e == curEvent);
+                if (e == null && captured){ onDrag(curEvent); return true; }
+                return super.onSignal(e) || captured;
+            }
+        };
+        dragHeader.camera = camera;
+        add(dragHeader);
+        // Put the header catcher below actual controls (journal button, buff icons, etc.).
+        members.remove(dragHeader);
+        members.add(members.indexOf(chrome)+1, dragHeader);
+        prioritizePointerTree();
+    }
+
+    /** Rebuild content without recreating the window camera or changing the pin state. */
+    protected final void clearFloatingContent(){
+        for (com.watabou.noosa.Gizmo g : new java.util.ArrayList<>(members)){
+            if (g != null && g != blocker && g != shadow && g != chrome){
+                remove(g);
+                g.destroy();
+            }
+        }
+        dragHeader = null;
+    }
+
+    protected final void finishFloatingRefresh(){
+        clampFloatingOffset();
+        if (parent instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene)
+            com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.refreshWindowPointerOrder();
+    }
+
+    private void clampFloatingOffset(){
+        RectF insets = Game.platform.getSafeInsets(PlatformSupport.INSET_BLK);
+        float zoom = camera.zoom;
+        // Keep the header reachable even if a long description exceeds screen height.
+        int left = (int)insets.left, top = (int)insets.top;
+        int right = Math.max(left, (int)(Game.width-insets.right-camera.screenWidth()));
+        int bottom = Math.max(top, (int)(Game.height-insets.bottom-Math.min(camera.screenHeight(),24*zoom)));
+        int nx = Math.max(left, Math.min(right,camera.x));
+        int ny = Math.max(top, Math.min(bottom,camera.y));
+        offset(xOffset+Math.round((nx-camera.x)/zoom), yOffset+Math.round((ny-camera.y)/zoom));
+    }
+
+
 	public static final int WHITE = 0xFFFFFF;
 	public static final int TITLE_COLOR = 0xFFFF44;
 	public static final int SHPX_COLOR = 0x33BB33;
@@ -68,7 +163,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		blocker = new PointerArea( 0, 0, PixelScene.uiCamera.width, PixelScene.uiCamera.height ) {
 			@Override
 			protected void onClick( PointerEvent event ) {
-				if (Window.this.parent != null && !Window.this.chrome.overlapsScreenPoint(
+				if (!pinned && Window.this.parent != null && !Window.this.chrome.overlapsScreenPoint(
 					(int) event.current.x,
 					(int) event.current.y )) {
 					
@@ -210,6 +305,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 
 	@Override
 	public boolean onSignal( KeyEvent event ) {
+        if (pinned) return false;
 		if (event.pressed) {
 			if (KeyBindings.getActionForKey( event ) == SPDAction.BACK
 				|| KeyBindings.getActionForKey( event ) == SPDAction.WAIT){

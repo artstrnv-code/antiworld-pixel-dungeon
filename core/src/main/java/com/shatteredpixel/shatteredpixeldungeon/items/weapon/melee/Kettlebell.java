@@ -12,13 +12,13 @@ public class Kettlebell extends MeleeWeapon {
         tier = 5;
         image = ItemSpriteSheet.KETTLEBELL;
         // Native Weapon applies the usual strength penalties to these base values.
-        ACC = TaintedRules.KETTLEBELL_ACCURACY;
+        ACC = 1f; // Temporary starting accuracy is now supplied by the hero buff.
         DLY = TaintedRules.KETTLEBELL_DELAY;
     }
 
     @Override
     public int STRReq(int lvl) {
-        return TaintedRules.KETTLEBELL_STRENGTH;
+        return TaintedRules.KETTLEBELL_STRENGTH + STRReq(tier, lvl) - STRReq(tier, 0);
     }
 
     @Override

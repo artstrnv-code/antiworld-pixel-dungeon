@@ -25,7 +25,7 @@ public class PoundOfFlesh extends Artifact {
     @Override public int buffedVisiblyUpgraded(){return levelKnown?level():0;}
     @Override public Item upgrade(){super.upgrade();chargeCap=TaintedRogueRules.cap(level(),unbounded);return this;}
     @Override public void execute(Hero h,String action){
-        if(!isEquipped(h)||!TaintedRogueAPI.rogue(h))return;
+        if(!isEquipped(h)||!TaintedRogueAPI.rogue(h)||h.buff(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.MeatForm.class)!=null)return;
         if(AC_DASH.equals(action)){dash(h);return;}
         if(!AC_FORM.equals(action))return;
         if(h.ghostForm){
@@ -64,7 +64,9 @@ public class PoundOfFlesh extends Artifact {
     public class FleshCycle extends ArtifactBuff {
         @Override public boolean act(){
             if(!(target instanceof Hero)){spend(TICK);return true;}
-            Hero h=(Hero)target;boolean next=TaintedRogueAPI.bloodied(h);
+            Hero h=(Hero)target;
+            if(h.buff(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.MeatForm.class)!=null){spend(TICK);return true;}
+            boolean next=TaintedRogueAPI.bloodied(h);
             if(next!=unbounded){unbounded=next;chargeCap=TaintedRogueRules.cap(level(),unbounded);charge=Math.min(charge,chargeCap);}
             if(h.ghostForm){
                 remaining=0;dashReady=false;

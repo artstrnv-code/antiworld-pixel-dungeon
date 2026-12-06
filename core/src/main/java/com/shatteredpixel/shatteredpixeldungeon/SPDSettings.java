@@ -47,6 +47,11 @@ public class SPDSettings extends GameSettings {
 		return getInt( KEY_VERSION, 0 );
 	}
 	
+	// Description detail is a global preference, independent of the current run.
+	public static final String KEY_SLIVOCHNIY = "slivochniy_mode";
+	public static boolean slivochniyMode() { return getBoolean(KEY_SLIVOCHNIY, false); }
+	public static void slivochniyMode(boolean value) { put(KEY_SLIVOCHNIY, value); }
+
 	//Display
 	
 	public static final String KEY_FULLSCREEN	= "fullscreen"; //used to hide navbars on mobile
@@ -110,7 +115,9 @@ public class SPDSettings extends GameSettings {
 		return getInt( KEY_CAMERA_FOLLOW, 4, 1, 4 );
 	}
 
-	public static void screenShake( int value ){
+	public static boolean reactorFlashes(){return getBoolean("reactor_flashes",true);}
+    public static void reactorFlashes(boolean enabled){put("reactor_flashes",enabled);}
+    public static void screenShake( int value ){
 		put( KEY_SCREEN_SHAKE, value );
 	}
 

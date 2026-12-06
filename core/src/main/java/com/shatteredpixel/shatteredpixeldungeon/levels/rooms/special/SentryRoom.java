@@ -195,7 +195,7 @@ public class SentryRoom extends SpecialRoom {
 				}
 				break;
 		}
-		prize.cursed = false;
+		prize.setCursed(false);
 		prize.cursedKnown = true;
 
 		//33% chance for an extra update.

@@ -25,6 +25,7 @@ public final class TaintedMageRecipes {
     public static ArrayList<Recipe> find(ArrayList<Item> items,AlchemistsToolkit kit){
         ArrayList<Recipe> out=new ArrayList<>();Hero h=Dungeon.hero;
         if(h==null)return out;
+        if(CommanderRewards.opened(CommanderRewards.BLOOD)&&!(TaintedMageAPI.isMage(h)&&h.hasTalent(Talent.MAGIC_BLOOD)))add(out,new Match(0,new MagicBlood().quantity(20),Plant.Seed.class,Plant.Seed.class,Runestone.class,Runestone.class),items);
         if(TaintedMageAPI.isMage(h)){
             if(items.size()==1&&TaintedMageAPI.forbiddenEquipment(h,items.get(0)))add(out,new Match(0,new LiquidMetal().quantity(4),items.get(0).getClass()),items);
             if(h.hasTalent(Talent.MAGIC_BLOOD))add(out,new Match(0,new MagicBlood().quantity(20),Plant.Seed.class,Plant.Seed.class,Runestone.class,Runestone.class),items);

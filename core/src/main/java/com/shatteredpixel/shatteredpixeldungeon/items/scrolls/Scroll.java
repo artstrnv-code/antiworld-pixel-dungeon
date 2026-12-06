@@ -90,12 +90,17 @@ public abstract class Scroll extends Item {
     @SuppressWarnings("unchecked")
     public static Class<? extends Scroll>[] labelClasses() {
         Class<? extends Scroll>[] base=(Class<? extends Scroll>[])Generator.Category.SCROLL.classes;
-        if(!com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.opened(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.KNOWLEDGE))return base;
-        Class<? extends Scroll>[] expanded=java.util.Arrays.copyOf(base,base.length+1);expanded[base.length]=ScrollOfKnowledge.class;return expanded;
+        java.util.ArrayList<Class<? extends Scroll>> list=new java.util.ArrayList<>(java.util.Arrays.asList(base));
+        if(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.opened(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.KNOWLEDGE))list.add(ScrollOfKnowledge.class);
+        if(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.TWISTING)||com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.MADNESS))list.add(ScrollOfTwisting.class);
+        if(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.SANCTIFICATION)||com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.CORRUPTION))list.add(ScrollOfSanctification.class);
+        return list.toArray(java.util.Arrays.copyOf(base,list.size()));
     }
     private static LinkedHashMap<String,Integer> labelImages() {
         LinkedHashMap<String,Integer> out=new LinkedHashMap<>(runes);
         if(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.opened(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.KNOWLEDGE))out.put("UKGUR",ItemSpriteSheet.SCROLL_UKGUR);
+        if(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.TWISTING)||com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.MADNESS))out.put("ARDUINO",ItemSpriteSheet.SCROLL_ARDUINO);
+        if(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.SANCTIFICATION)||com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.opened(com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.CORRUPTION))out.put("SLIVSHA",ItemSpriteSheet.SCROLL_SLIVSHA);
         return out;
     }
 

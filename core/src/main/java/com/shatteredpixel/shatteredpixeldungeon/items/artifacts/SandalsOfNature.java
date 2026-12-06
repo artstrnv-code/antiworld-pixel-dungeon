@@ -123,12 +123,12 @@ public class SandalsOfNature extends Artifact {
 		if (hero.buff(MagicImmune.class) != null){
 			return actions;
 		}
-		if (isEquipped( hero ) && !cursed) {
+		if (isEquipped( hero ) && !curseDisablesEffect()) {
 			actions.add(AC_FEED);
             if(ArtifactAPI.enhanced(this))actions.add("SWITCH_MODE");
 		}
 		if (isEquipped( hero )
-				&& !cursed
+				&& !curseDisablesEffect()
 				&& curSeedEffect != null
 				&& charge >= seedChargeReqs.get(curSeedEffect)) {
 			actions.add(AC_ROOT);
@@ -142,7 +142,7 @@ public class SandalsOfNature extends Artifact {
 
 		if (hero.buff(MagicImmune.class) != null) return;
 
-		if(action.equals("SWITCH_MODE")&&ArtifactAPI.enhanced(this)&&!cursed){
+		if(action.equals("SWITCH_MODE")&&ArtifactAPI.enhanced(this)&&!curseDisablesEffect()){
             java.util.ArrayList<Class<? extends Plant.Seed>> seeds=new java.util.ArrayList<>();
             for(Class<?> c:seedChargeReqs.keySet())if(c!=com.shatteredpixel.shatteredpixeldungeon.plants.Rotberry.Seed.class)seeds.add(c.asSubclass(Plant.Seed.class));
             seeds.sort(java.util.Comparator.comparing(Class::getName));
@@ -154,7 +154,7 @@ public class SandalsOfNature extends Artifact {
 
 			GameScene.selectItem(itemSelector);
 
-		} else if (action.equals(AC_ROOT) && !cursed){
+		} else if (action.equals(AC_ROOT) && !curseDisablesEffect()){
 
 			if (!isEquipped( hero ))                                GLog.i( Messages.get(Artifact.class, "need_to_equip") );
 			else if (curSeedEffect == null)                         GLog.i( Messages.get(this, "no_effect") );
@@ -172,7 +172,7 @@ public class SandalsOfNature extends Artifact {
 	
 	@Override
 	public void charge(Hero target, float amount) {
-		if (cursed || target.buff(MagicImmune.class) != null) return;
+		if (curseDisablesEffect() || target.buff(MagicImmune.class) != null) return;
 		if (charge < chargeCap) {
 			partialCharge += 2*amount;
 			while (partialCharge >= 1f){
@@ -208,7 +208,7 @@ public class SandalsOfNature extends Artifact {
 		if ( isEquipped ( Dungeon.hero ) ) {
 			desc += "\n\n";
 
-			if (!cursed) {
+			if (!curseDisablesEffect()) {
 				desc += Messages.get(this, "desc_hint");
 			} else {
 				desc += Messages.get(this, "desc_cursed");
@@ -278,7 +278,7 @@ public class SandalsOfNature extends Artifact {
 
 	public class Naturalism extends ArtifactBuff{
 		public void charge() {
-			if (cursed || target.buff(MagicImmune.class) != null) return;
+			if (curseDisablesEffect() || target.buff(MagicImmune.class) != null) return;
 			if (charge < chargeCap){
 				//0.5 charge per grass at +0, up to 1.5 at +10
 				float chargeGain = (3f + 2*effectiveLevel())/6f;

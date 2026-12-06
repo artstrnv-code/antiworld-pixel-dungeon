@@ -369,7 +369,7 @@ public abstract class Wand extends Item {
 		super.upgrade();
 
 		if (!com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.preserve(this) && Random.Int(3) == 0) {
-			cursed = false;
+			setCursed(false);
 		}
 
 		if (resinBonus > 0){
@@ -568,7 +568,7 @@ public abstract class Wand extends Item {
 		
 		//30% chance to be cursed
 		if (Random.Float() < 0.3f) {
-			cursed = true;
+			setCursed(true);
 		}
 
 		return this;

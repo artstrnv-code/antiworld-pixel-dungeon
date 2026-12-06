@@ -291,7 +291,12 @@ public enum HeroClass {
 	}
 
 	public ArmorAbility[] armorAbilities(){
-        if(this==TAINTED_WARRIOR||this==TAINTED_MAGE||this==TAINTED_ROGUE||this==TAINTED_HUNTRESS||this==TAINTED_DUELIST||this==TAINTED_CLERIC)return new ArmorAbility[0];
+        if(this==TAINTED_WARRIOR)return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.warrior();
+        if(this==TAINTED_MAGE)return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.mage();
+        if(this==TAINTED_ROGUE)return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.rogue();
+        if(this==TAINTED_HUNTRESS)return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.huntress();
+        if(this==TAINTED_DUELIST)return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.duelist();
+        if(this==TAINTED_CLERIC)return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.heretic();
 		switch (this) {
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};

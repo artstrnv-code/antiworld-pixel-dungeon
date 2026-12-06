@@ -58,11 +58,19 @@ public final class MetaGame {
         run = bundle.contains(DIFFICULTY) ? MetaProgress.readDifficulty(bundle.getString(DIFFICULTY)) : MetaProgress.Difficulty.NORMAL;
     }
     public static synchronized void registerMark(String id, String eventId) { profile.registerMark(id, eventId); }
+    public static synchronized void registerDeferredMark(String id,String eventId){profile.registerDeferredMark(id,eventId);}
+    /** Older active saves already have route facts even before the mark was registered. */
+    public static synchronized void migrateAlienVictories(){
+        if(Dungeon.hero==null||Dungeon.hero.heroClass==null||Dungeon.debugRun||Dungeon.daily||Dungeon.dailyReplay||Dungeon.customSeedText==null||!Dungeon.customSeedText.isEmpty()||!load())return;
+        if(run==MetaProgress.Difficulty.HARD&&!hardAvailable())return;
+        for(String id:new String[]{"alien_guardian","old_commander","last_survivor"})if(RouteGame.context().event("boss."+id))dirty|=profile.record(new MetaProgress.Event("boss."+id,Dungeon.hero.heroClass.name(),run,true));
+        flush();
+    }
     public static synchronized void registerUnlock(MetaProgress.Unlock unlock) { profile.registerUnlock(unlock); }
     /** A newly registered unlock can honor a mark already earned in an older release.
      * Goo is a retired completion mark; retain it solely for the vessel migration. */
     public static synchronized void registerMarkUnlock(String unlock, String mark) {
-        if (!profile.unlockIds().contains(unlock) || (!profile.markIds().contains(mark) && !retiredMarks.contains(mark)))
+        if (!profile.unlockIds().contains(unlock) || (!profile.hasMark(mark) && !retiredMarks.contains(mark)))
             throw new IllegalArgumentException("Unknown mark or unlock");
         markUnlocks.put(unlock, mark);
         if (loaded) { reconcileMarkUnlocks(); flush(); }

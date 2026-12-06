@@ -13,9 +13,9 @@ import java.util.ArrayList;
 public class PrismShard extends Artifact {
  public static final String AC_REFLECT="REFLECT",AC_BEAM="BEAM";
  {image=ItemSpriteSheet.PRISM_SHARD;levelCap=10;chargeCap=4;charge=4;unique=true;levelKnown=cursedKnown=true;defaultAction=AC_REFLECT;}
- @Override public ArrayList<String> actions(Hero h){ArrayList<String> list=super.actions(h);if(isEquipped(h)&&!cursed&&h.buff(MagicImmune.class)==null){list.add(AC_REFLECT);if(ArtifactAPI.primary(this))list.add(AC_BEAM);}return list;}
+ @Override public ArrayList<String> actions(Hero h){ArrayList<String> list=super.actions(h);if(isEquipped(h)&&!curseDisablesEffect()&&h.buff(MagicImmune.class)==null){list.add(AC_REFLECT);if(ArtifactAPI.primary(this))list.add(AC_BEAM);}return list;}
  @Override public void execute(Hero h,String action){super.execute(h,action);boolean beam=AC_BEAM.equals(action);if(!beam&&!AC_REFLECT.equals(action))return;
-  if(!isEquipped(h)||cursed||h.buff(MagicImmune.class)!=null||beam&&!ArtifactAPI.primary(this))return;
+  if(!isEquipped(h)||curseDisablesEffect()||h.buff(MagicImmune.class)!=null||beam&&!ArtifactAPI.primary(this))return;
   if(charge<=0){GLog.w(Messages.get(this,"empty"));return;}
   GameScene.selectCell(new CellSelector.Listener(){
    public void onSelect(Integer p){if(p==null||p==h.pos||!h.isAlive()||!Dungeon.level.insideMap(p)||!Dungeon.level.heroFOV[p]||!isEquipped(h)||charge<=0)return;
@@ -31,6 +31,6 @@ public class PrismShard extends Artifact {
  @Override public PrismShard upgrade(){if(level()<levelCap){super.upgrade();chargeCap=4+level();}return this;}
  @Override public void restoreFromBundle(Bundle b){super.restoreFromBundle(b);chargeCap=4+level();}
  @Override protected ArtifactBuff passiveBuff(){return new Recharge();}
- @Override public void charge(Hero h,float amount){if(cursed||h.buff(MagicImmune.class)!=null)return;partialCharge+=Math.max(0,amount);while(partialCharge>=1&&charge<chargeCap){partialCharge--;gainNativeCharge();}if(charge>=chargeCap)partialCharge=0;updateQuickslot();}
+ @Override public void charge(Hero h,float amount){if(curseDisablesEffect()||h.buff(MagicImmune.class)!=null)return;partialCharge+=Math.max(0,amount);while(partialCharge>=1&&charge<chargeCap){partialCharge--;gainNativeCharge();}if(charge>=chargeCap)partialCharge=0;updateQuickslot();}
  public class Recharge extends ArtifactBuff { @Override public boolean act(){if(target instanceof Hero)PrismShard.this.charge((Hero)target,Artifact.rechargeSpeedMultiplier(target)/25f);spend(TICK);return true;} }
 }

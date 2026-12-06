@@ -338,7 +338,9 @@ public class MenuPane extends Component {
 						WndJournal.last_index = 3;
 						WndJournal.CatalogTab.currentItemIdx = 3;
 					}
-					GameScene.show( new WndStory( flashingDoc.pageSprite(flashingPage),
+					if (flashingDoc == Document.JPM_ENGINEER || flashingDoc == Document.JDOLLAR_STANDARD) {
+                        GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndJpmNote(flashingDoc, flashingPage));
+                    } else GameScene.show( new WndStory( flashingDoc.pageSprite(flashingPage),
 							flashingDoc.pageTitle(flashingPage),
 							flashingDoc.pageBody(flashingPage) ){
 						@Override

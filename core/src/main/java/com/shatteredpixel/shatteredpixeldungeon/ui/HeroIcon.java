@@ -122,7 +122,11 @@ public class HeroIcon extends Image {
 	}
 
 	public HeroIcon(ArmorAbility abil){
-		super( Assets.Interfaces.HERO_ICONS );
+        super(abil instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility ? "interfaces/apd_crown_abilities.png" : Assets.Interfaces.HERO_ICONS);
+        if(abil instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility){
+            frame(new TextureFilm(texture, SIZE, SIZE).get(abil.icon()));
+            return;
+        }
 		if (film == null){
 			film = new TextureFilm(texture, SIZE, SIZE);
 		}

@@ -94,6 +94,11 @@ public class Bomb extends Item {
 		return 1;
 	}
 
+	/** Nominal blast radius for the safe auto-walk overlay; honors subclass overrides. */
+	public final int navigationBlastRange(){
+		return explosionRange();
+	}
+
 	@Override
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions( hero );
@@ -159,7 +164,8 @@ public class Bomb extends Item {
 			BArray.or( Dungeon.level.flamable, explodable, explodable);
             // Only the deliberately weakened catacomb masonry is breakable by blast.
             for(int p=0;p<explodable.length;p++)if(Dungeon.level.map[p]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CATACOMB_CRACKED)explodable[p]=true;
-			com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Talents.blastTerrain(cell,explosionRange());
+			for(int p=0;p<explodable.length;p++) if(com.shatteredpixel.shatteredpixeldungeon.content.SaucerTerrain.breakable(Dungeon.level.map[p])) explodable[p]=true;
+            com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Talents.blastTerrain(cell,explosionRange());
             PathFinder.buildDistanceMap( cell, explodable, explosionRange() );
 			for (int i = 0; i < PathFinder.distance.length; i++) {
 				if (PathFinder.distance[i] != Integer.MAX_VALUE) {
@@ -176,7 +182,9 @@ public class Bomb extends Item {
 					CellEmitter.get(i).burst(SmokeParticle.FACTORY, 4);
 				}
 
-				if (Dungeon.level.flamable[i] || Dungeon.level.map[i]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CATACOMB_CRACKED) {
+				if (com.shatteredpixel.shatteredpixeldungeon.content.SaucerTerrain.breakAt(Dungeon.level,i,false)) {
+                    terrainAffected=true;
+                } else if (Dungeon.level.flamable[i] || Dungeon.level.map[i]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CATACOMB_CRACKED) {
 					Dungeon.level.destroy(i);
 					GameScene.updateMap(i);
 					terrainAffected = true;

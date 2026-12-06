@@ -51,9 +51,25 @@ public final class Alpha30Talents {
             default:break;
         }
     }
-    // Deliberately disclose only a small curated set of valid public J+- examples.
-    private static final String[] BYTECODE_HINTS={"gnoll is AC 06 30 96 4D C7 E7 88", "core.world.entity.spawn(AC 06 30 96 4D C7 E7 88)", "core.math.base.summa(2,3)|core.io.format.out.print($)", "core.io.format.out.print(\"J+-\")", "core.memory.var.init.name(x);core.memory.var.set.int.x(10);core.memory.var.get.x()|core.io.format.out.print($)"};
-    public static void turn(Hero h,float time){int n=h.pointsInTalent(BYTECODE);if(n>0){h.bytecodeClock+=time;if(h.bytecodeClock>=Alpha30Rules.bytecodeInterval(n)){h.bytecodeClock=0;GLog.i("J+-: %s",Random.element(BYTECODE_HINTS));}}}
+    // Separate diagnostic RNG: cosmetic log messages do not perturb the dungeon RNG.
+    private static final java.util.Random BYTECODE_RANDOM = new java.util.Random();
+    public static void turn(Hero h, float time) {
+        int rank = h.pointsInTalent(BYTECODE);
+        if (rank <= 0 || time <= 0) return;
+        if (h.bytecodeNext <= 0 || h.bytecodeRank != rank) {
+            h.bytecodeNext = com.shatteredpixel.shatteredpixeldungeon.jpm.game.BytecodeLogs.interval(rank, BYTECODE_RANDOM);
+            h.bytecodeRank = rank;
+        }
+        h.bytecodeClock += time;
+        if (h.bytecodeClock >= h.bytecodeNext) {
+            // At most one message per action, even on a large time jump.
+            h.bytecodeClock = 0;
+            h.bytecodeNext = com.shatteredpixel.shatteredpixeldungeon.jpm.game.BytecodeLogs.interval(rank, BYTECODE_RANDOM);
+            GLog.newLine();
+            GLog.i(com.shatteredpixel.shatteredpixeldungeon.jpm.game.BytecodeLogs.next(BYTECODE_RANDOM));
+            GLog.newLine();
+        }
+    }
     public static void jumpDamage(Hero h,int cell,int level,boolean start){int rank=h.pointsInTalent(ROBOTO_JUMP);if(rank<(start?2:1))return;for(Char c:Actor.chars())if(c.isAlive()&&c.alignment==Char.Alignment.ENEMY&&Dungeon.level.distance(cell,c.pos)<=1)c.damage(Alpha30Rules.jumpDamage(level),h);}
     public static void burn(Hero h,Food food){if(!MechanicalHunterAPI.robot(h)||!h.hasTalent(BURN)||!h.ready||!h.belongings.contains(food))return;if(food.detach(h.belongings.backpack)==null)return;for(int i=0;i<Dungeon.level.length();i++)if(Dungeon.level.distance(h.pos,i)<=1&&!Dungeon.level.solid[i])GameScene.add(Blob.seed(i,4,RobotSteam.class));h.sprite.operate(h.pos);h.spendAndNext(1f);}
     public static boolean slowFuse(){return Dungeon.hero!=null&&Dungeon.hero.hasTalent(SLOW_TICKING);}

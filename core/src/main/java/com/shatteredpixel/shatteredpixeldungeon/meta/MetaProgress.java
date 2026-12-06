@@ -30,18 +30,23 @@ public final class MetaProgress {
             return new Unlock(id, e -> e.id.equals(event) && e.hero.equals(hero));
         }
     }
+    private final Set<String> deferredMarks = new HashSet<>();
     private final Map<String,String> marks = new LinkedHashMap<>(); // mark ID -> event ID
     private final Map<String,Unlock> unlocks = new LinkedHashMap<>();
     private final Map<String,Mark> earned = new TreeMap<>();
     private final Set<String> opened = new TreeSet<>();
 
     public void registerMark(String id, String eventId) {
-        if (marks.putIfAbsent(key(id), key(eventId)) != null) throw new IllegalArgumentException("Duplicate mark: " + id);
+        String old=marks.putIfAbsent(key(id),key(eventId));
+        if(old!=null && !(old.equals(eventId)&&deferredMarks.remove(id)))throw new IllegalArgumentException("Duplicate mark: " + id);
     }
+    /** Record a mark without adding it to completion totals. A later registerMark promotes it. */
+    public void registerDeferredMark(String id,String eventId){registerMark(id,eventId);deferredMarks.add(id);}
     public void registerUnlock(Unlock rule) {
         if (unlocks.putIfAbsent(rule.id, rule) != null) throw new IllegalArgumentException("Duplicate unlock: " + rule.id);
     }
-    public Set<String> markIds() { return Collections.unmodifiableSet(new LinkedHashSet<>(marks.keySet())); }
+    public boolean hasMark(String id) { return marks.containsKey(id); }
+    public Set<String> markIds() { Set<String> visible=new LinkedHashSet<>(marks.keySet());visible.removeAll(deferredMarks);return Collections.unmodifiableSet(visible); }
     public Set<String> unlockIds() { return Collections.unmodifiableSet(new LinkedHashSet<>(unlocks.keySet())); }
     public Mark mark(String hero, String id) { return earned.getOrDefault(key(hero) + "/" + key(id), Mark.NONE); }
     public boolean isUnlocked(String id) { return opened.contains(key(id)); }
@@ -59,7 +64,7 @@ public final class MetaProgress {
         Set<String> uniqueHeroes = new LinkedHashSet<>();
         for (String hero : heroes) uniqueHeroes.add(key(hero));
         int normal = 0, hard = 0, total = 0;
-        for (String hero : uniqueHeroes) for (String id : marks.keySet()) {
+        for (String hero : uniqueHeroes) for (String id : markIds()) {
             Mark grade = mark(hero, id);
             total++;
             if (grade != Mark.NONE) normal++;

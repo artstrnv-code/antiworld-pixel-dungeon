@@ -410,11 +410,13 @@ public abstract class RegularLevel extends Level {
 			nItems += 2;
 		}
 		
-		nItems = DifficultyAPI.count(nItems);
+		nItems = com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.loot(DifficultyAPI.count(nItems));
+        {Item card=com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.randomCard();if(card!=null)addItemToSpawn(card);}
         for (int i=0; i < nItems; i++) {
 
 			Item toDrop = com.shatteredpixel.shatteredpixeldungeon.items.trinkets.MeatCube.replace(Generator.random());
 			if (toDrop == null) continue;
+            toDrop=com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.doublePotion(toDrop);
 
 			int cell = randomDropCell();
 			if (map[cell] == Terrain.HIGH_GRASS || map[cell] == Terrain.FURROWED_GRASS) {

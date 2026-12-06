@@ -38,7 +38,8 @@ public class WndInfoArmorAbility extends WndTitledMessage {
 	public WndInfoArmorAbility(HeroClass cls, ArmorAbility ability){
 		super( new HeroIcon(ability), Messages.titleCase(ability.name()), ability.desc());
 
-		ArrayList<LinkedHashMap<Talent, Integer>> talentList = new ArrayList<>();
+		if(ability.talents().length==0)return;
+        ArrayList<LinkedHashMap<Talent, Integer>> talentList = new ArrayList<>();
 		Talent.initArmorTalents(ability, talentList);
 
 		Ratmogrify.useRatroicEnergy = ability instanceof Ratmogrify;

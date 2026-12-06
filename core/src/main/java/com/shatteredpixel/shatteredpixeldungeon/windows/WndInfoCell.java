@@ -196,5 +196,6 @@ public class WndInfoCell extends Window {
 		info.setPos(titlebar.left(), titlebar.bottom() + 2*GAP);
 		
 		resize( WIDTH, (int)info.bottom()+2 );
+        enableFloating(titlebar.width(), Math.min(16, titlebar.height()));
 	}
 }

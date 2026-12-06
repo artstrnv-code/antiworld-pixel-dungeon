@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -163,7 +164,8 @@ public class WndHero extends WndTabbed {
 			else
 				title.label((hero.name() + "\n" + Messages.get(this, "title", hero.lvl, hero.className())).toUpperCase(Locale.ENGLISH));
 			title.color(Window.TITLE_COLOR);
-			title.setRect( 0, 0, WIDTH-16, 0 );
+			boolean huntress = TaintedHuntressAPI.huntress(hero);
+			title.setRect( 0, 0, WIDTH-(huntress ? 32 : 16), 0 );
 			add(title);
 
 			IconButton infoButton = new IconButton(Icons.get(Icons.INFO)){
@@ -185,6 +187,23 @@ public class WndHero extends WndTabbed {
 			};
 			infoButton.setRect(title.right(), 0, 16, 16);
 			add(infoButton);
+
+            // The old mycelium panel is now optional information, not a talent replacement.
+            if (huntress) {
+                IconButton mycelium = new IconButton(Icons.get(Icons.GRASS)) {
+                    @Override protected void onClick() {
+                        super.onClick();
+                        GameScene.show(new WndMessage(Messages.get(WndHero.class, "mycelium",
+                                String.format(Locale.ROOT, "%.1f", TaintedHuntressAPI.effectiveCount()),
+                                TaintedHuntressAPI.sporeDamage(), TaintedHuntressAPI.interval())));
+                    }
+                    @Override protected String hoverText() {
+                        return Messages.get(WndHero.class, "mycelium_title");
+                    }
+                };
+                mycelium.setRect(infoButton.right(), 0, 16, 16);
+                add(mycelium);
+            }
 
 			pos = title.bottom() + 2*GAP;
 
@@ -252,25 +271,19 @@ public class WndHero extends WndTabbed {
 	public class TalentsTab extends Component {
 
 		TalentsPane pane;
-        private com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock evolution;
 
 		@Override
 		protected void createChildren() {
 			super.createChildren();
 			pane = new TalentsPane(TalentButton.Mode.UPGRADE);
             add(pane);
-            if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.huntress(Dungeon.hero)){
-                pane.visible=pane.active=false;
-                evolution=com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.renderTextBlock(Messages.get(WndHero.class,"mycelium",String.format(java.util.Locale.ROOT,"%.1f",com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.effectiveCount()),com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.sporeDamage(),com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.interval()),6);
-                add(evolution);
-            }
+
 		}
 
 		@Override
 		protected void layout() {
 			super.layout();
 			pane.setRect(x, y, width, height);
-            if(evolution!=null){evolution.maxWidth((int)width-8);evolution.setPos(x+4,y+4);}
 		}
 
 	}

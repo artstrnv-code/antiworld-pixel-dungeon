@@ -47,7 +47,11 @@ public abstract class ExoticScroll extends Scroll {
 	public static final LinkedHashMap<Class<?extends Scroll>, Class<?extends ExoticScroll>> regToExo = new LinkedHashMap<>();
 	public static final LinkedHashMap<Class<?extends ExoticScroll>, Class<?extends Scroll>> exoToReg = new LinkedHashMap<>();
 	static{
-		regToExo.put(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfKnowledge.class,ScrollOfUndergroundWaters.class);
+		regToExo.put(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTwisting.class,ScrollOfMadness.class);
+        exoToReg.put(ScrollOfMadness.class,com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTwisting.class);
+        regToExo.put(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfSanctification.class,ScrollOfCorruption.class);
+        exoToReg.put(ScrollOfCorruption.class,com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfSanctification.class);
+        regToExo.put(com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfKnowledge.class,ScrollOfUndergroundWaters.class);
         exoToReg.put(ScrollOfUndergroundWaters.class,com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfKnowledge.class);
         regToExo.put(ScrollOfUpgrade.class, ScrollOfEnchantment.class);
 		exoToReg.put(ScrollOfEnchantment.class, ScrollOfUpgrade.class);
@@ -124,7 +128,7 @@ public abstract class ExoticScroll extends Scroll {
 		
 		@Override
 		public boolean testIngredients(ArrayList<Item> ingredients) {
-			if (ingredients.size() == 1 && regToExo.containsKey(ingredients.get(0).getClass())){
+			if (ingredients.size() == 1 && regToExo.containsKey(ingredients.get(0).getClass()) && com.shatteredpixel.shatteredpixeldungeon.content.GuardianRewards.permitted(regToExo.get(ingredients.get(0).getClass()))){
 				return true;
 			}
 
@@ -138,6 +142,7 @@ public abstract class ExoticScroll extends Scroll {
 		
 		@Override
 		public Item brew(ArrayList<Item> ingredients) {
+            if(!testIngredients(ingredients))return null;
 			for (Item i : ingredients){
 				i.quantity(i.quantity()-1);
 			}
@@ -147,6 +152,7 @@ public abstract class ExoticScroll extends Scroll {
 		
 		@Override
 		public Item sampleOutput(ArrayList<Item> ingredients) {
+            if(!testIngredients(ingredients))return null;
 			return Reflection.newInstance(regToExo.get(ingredients.get(0).getClass()));
 		}
 	}

@@ -300,7 +300,8 @@ public class Generator {
 
 		//in case there are multiple matches, this will return the latest match
 		public static int order( Item item ) {
-			int catResult = -1, subResult = 0;
+			if(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard)return values().length*100;
+            int catResult = -1, subResult = 0;
 			for (int i=0; i < values().length; i++) {
 				ArrayList<Class> subOrdering = subOrderings.get(values()[i].superClass);
 				if (subOrdering != null){

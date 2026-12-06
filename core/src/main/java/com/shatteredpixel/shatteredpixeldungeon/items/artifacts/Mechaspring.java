@@ -37,6 +37,12 @@ public class Mechaspring extends Artifact {
         }
 
     });}
+    public boolean crownLanding(Hero h,int cell){Level l=Dungeon.level;return h.isAlive()&&!h.rooted&&cell!=h.pos&&landing(h,l,cell)&&l.heroFOV[cell];}
+    public void crownJump(Hero h,int to){
+        charge=chargeCap;partialCharge=0;updateQuickslot();int from=h.pos;
+        h.busy();Alpha30Talents.jumpDamage(h,from,level(),true);
+        h.sprite.jump(from,to,()->{h.move(to,false);if(!h.isAlive())return;h.sprite.place(h.pos);Alpha30Talents.jumpDamage(h,h.pos,level(),false);Dungeon.observe();GameScene.updateFog();h.spend(1f);h.cleaverAction=h.apdActions;h.next();});
+    }
     private boolean landing(Hero h,Level l,int cell){return l.insideMap(cell)&&l.passable[cell]&&!l.solid[cell]&&!l.pit[cell]&&Actor.findChar(cell)==null&&AlchemistEffects.canMove(h,cell);}
     private boolean clear(int from,int to){return new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica(from,to,com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.STOP_TARGET|com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.STOP_SOLID).collisionPos==to;}
     private void jumpLeg(Hero h,ArrayList<Integer> route,int i){

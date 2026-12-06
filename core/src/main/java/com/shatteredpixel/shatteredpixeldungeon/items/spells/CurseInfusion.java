@@ -60,7 +60,7 @@ public class CurseInfusion extends InventorySpell {
 		CellEmitter.get(curUser.pos).burst(ShadowParticle.UP, 5);
 		Sample.INSTANCE.play(Assets.Sounds.CURSED);
 		
-		item.cursed = true;
+		item.setCursed(true);
 		if (item instanceof Weapon) {
 			Weapon w = (Weapon) item;
 			if (w.enchantment != null) {

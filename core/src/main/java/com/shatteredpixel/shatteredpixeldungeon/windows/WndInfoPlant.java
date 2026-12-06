@@ -32,6 +32,7 @@ public class WndInfoPlant extends WndTitledMessage {
 		
 		super(TerrainFeaturesTilemap.tile( plant.pos, Dungeon.level.map[plant.pos]),
 				Messages.titleCase(plant.name()), plant.desc());
+        enableFloating(width, 16);
 
 	}
 }

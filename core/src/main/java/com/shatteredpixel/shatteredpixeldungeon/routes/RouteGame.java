@@ -234,6 +234,9 @@ public final class RouteGame {
     }
     public static boolean allowed(LevelTransition t) {
         if(t.forkReserved!=null)return false;
+        if(Dungeon.level instanceof SaucerLevel.Arena&&!((SaucerLevel.Arena)Dungeon.level).defeated())return false;
+        if(Dungeon.level instanceof ReactorLevel.Arena){ReactorLevel.Arena arena=(ReactorLevel.Arena)Dungeon.level;if(!arena.defeated()||!arena.endingDone())return false;}
+        if(Dungeon.level instanceof AlienLevel.Arena && !((AlienLevel.Arena)Dungeon.level).defeated())return false;
         if(Dungeon.level instanceof JasgBossLevel && com.shatteredpixel.shatteredpixeldungeon.content.JasgContent.EXIT.equals(t.forkRoute) && !((JasgBossLevel)Dungeon.level).defeated())return false;
         if(Dungeon.level instanceof VoidLevel && !((VoidLevel)Dungeon.level).allowRoute(t))return false;
         if(Dungeon.level instanceof TearKingLevel && com.shatteredpixel.shatteredpixeldungeon.content.TearsContent.down(20).equals(t.forkRoute) && !((TearKingLevel)Dungeon.level).defeated())return false;

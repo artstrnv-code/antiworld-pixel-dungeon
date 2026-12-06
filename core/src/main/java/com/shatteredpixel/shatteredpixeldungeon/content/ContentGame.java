@@ -81,6 +81,8 @@ public final class ContentGame {
         Set<String> opened = new TreeSet<>();
         if (enabled) for (String id : MetaGame.unlockIds()) if (MetaGame.isUnlocked(id)) opened.add(id);
         if (enabled && InterestingAccess.allows("feature.mirror_room")) opened.add("feature.mirror_room");
+        // Preview access is captured for this run only; profile unlocks remain untouched.
+        if (enabled && InterestingAccess.allows(TearsContent.UNLOCK)) opened.add(TearsContent.UNLOCK);
         run.begin(Dungeon.seed, enabled, opened);
         run.extended(Dungeon.extendedSeed);
         if (enabled) {

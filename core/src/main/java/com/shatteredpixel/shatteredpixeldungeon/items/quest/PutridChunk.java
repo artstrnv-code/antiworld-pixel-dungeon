@@ -14,7 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import java.util.ArrayList;
 public class PutridChunk extends Item {
- {image=ItemSpriteSheet.PUTRID_CHUNK;unique=true;cursed=true;cursedKnown=true;}
+ {image=ItemSpriteSheet.PUTRID_CHUNK;unique=true;setCursed(true);cursedKnown=true;}
  @Override public ArrayList<String> actions(Hero h){return new ArrayList<>();}
  @Override public boolean isIdentified(){return true;} @Override public boolean isUpgradable(){return false;}
  @Override public boolean doPickUp(Hero h,int pos){if(!super.doPickUp(h,pos))return false;Buff.affect(h,Stench.class);return true;}

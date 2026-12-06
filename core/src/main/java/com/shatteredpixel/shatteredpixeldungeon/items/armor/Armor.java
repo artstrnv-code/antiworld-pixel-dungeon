@@ -463,7 +463,7 @@ public class Armor extends EquipableItem {
 			if (glyph == null){
 				inscribe( Glyph.random() );
 			}
-		} else if (glyph != null) {
+		} else if (glyph != null && !sanctified()) {
 			//chance to lose harden buff is 10/20/40/80/100% when upgrading from +6/7/8/9/10
 			if (glyphHardened) {
 				if (level() >= 6 && Random.Float(10) < Math.pow(2, level()-6)){
@@ -489,7 +489,7 @@ public class Armor extends EquipableItem {
 			}
 		}
 		
-		if(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.preserve(this))cursed = false;
+		if(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.preserve(this))setCursed(false);
 
 		if (seal != null && seal.level() == 0)
 			seal.upgrade();
@@ -676,7 +676,7 @@ public class Armor extends EquipableItem {
 			float effectRoll = Random.Float();
 			if (effectRoll < 0.3f * ParchmentScrap.curseChanceMultiplier()) {
 				inscribe(Glyph.randomCurse());
-				cursed = true;
+				setCursed(true);
 			} else if (effectRoll >= 1f - (0.15f * ParchmentScrap.enchantChanceMultiplier())){
 				inscribe();
 			}
@@ -726,6 +726,8 @@ public class Armor extends EquipableItem {
 	}
 
 	public Armor inscribe( Glyph glyph ) {
+        if(sanctified() && (glyph==null || glyph.curse()))return this;
+        if(corrupted() && hasCurseGlyph() && (glyph==null||!glyph.curse()))return this;
 		if (glyph == null || !glyph.curse()) curseInfusionBonus = false;
 		this.glyph = glyph;
 		updateQuickslot();

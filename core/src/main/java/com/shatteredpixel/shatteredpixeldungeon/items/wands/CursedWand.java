@@ -1164,7 +1164,7 @@ public class CursedWand {
 				return false;
 			}
 			if (origin.isEquipped(Dungeon.hero) && origin instanceof EquipableItem){
-				origin.cursed = false;
+				origin.setCursed(false);
 				((EquipableItem) origin).doUnequip(Dungeon.hero, false);
 			} else {
 				origin.detach(Dungeon.hero.belongings.backpack);
@@ -1175,7 +1175,7 @@ public class CursedWand {
 						Generator.Category.RING, Generator.Category.ARTIFACT));
 			} while (result.cursed);
 			if (result.isUpgradable()) result.upgrade();
-			result.cursed = result.cursedKnown = true;
+			result.setCursed(result.cursedKnown = true);
 			if (origin instanceof Wand){
 				GLog.w( Messages.get(CursedWand.class, "transmogrify_wand") );
 			} else {

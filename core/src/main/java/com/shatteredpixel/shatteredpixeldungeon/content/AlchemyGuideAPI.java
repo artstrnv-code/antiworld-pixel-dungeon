@@ -11,6 +11,8 @@ public final class AlchemyGuideAPI {
         if(TaintedMageAPI.isMage(h))for(Talent t:new Talent[]{Talent.MAGIC_BLOOD,Talent.MAGIC_LUNCH,Talent.LIQUID_CHARGES})if(h.hasTalent(t))b.append("\n\n").append(Messages.get(com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.class,"apd_recipe_"+t.name().toLowerCase(java.util.Locale.ROOT)));
         if(TaintedMageAPI.isJeweler(h))b.append("\n\n").append(Messages.get(com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.class,"apd_recipe_jeweler"));
         if(MetaGame.isUnlocked(TaintedHuntressAPI.MOONSHINE))b.append("\n\n").append(Messages.get(com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.class,"apd_recipe_moonshine"));
+        if(CommanderRewards.opened(CommanderRewards.BLOOD)&&!h.hasTalent(Talent.MAGIC_BLOOD))b.append("\n\n").append(Messages.get(com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.class,"apd_recipe_magic_blood"));
+        b.append("\n\n").append(Messages.get(com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.class,"commander_recipes"));
         if(MetaGame.isUnlocked(TaintedMageAPI.ATOMIC))b.append("\n\n").append(Messages.get(com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.class,"apd_recipe_atomic"));return b.toString();
     }
 }

@@ -349,7 +349,7 @@ public class Imp extends NPC {
 				rewardOptions.add(w);
 
 				for (Item i : rewardOptions){
-					i.cursed = false;
+					i.setCursed(false);
 				}
 			}
 

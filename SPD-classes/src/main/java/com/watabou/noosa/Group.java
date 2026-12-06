@@ -293,6 +293,14 @@ public class Group extends Gizmo {
 		length = 0;
 	}
 	
+    /** Restore input stacking when a floating window is brought to the front. */
+    public synchronized void prioritizePointerTree(){
+        for (Gizmo g : members){
+            if (g instanceof PointerArea) ((PointerArea)g).givePointerPriority();
+            else if (g instanceof Group) ((Group)g).prioritizePointerTree();
+        }
+    }
+
 	public synchronized Gizmo bringToFront( Gizmo g ) {
 		if (members.contains( g )) {
 			members.remove( g );

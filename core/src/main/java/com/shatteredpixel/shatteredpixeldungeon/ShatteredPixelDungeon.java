@@ -34,6 +34,16 @@ import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.PlatformSupport;
 
 public class ShatteredPixelDungeon extends Game {
+    private final com.shatteredpixel.shatteredpixeldungeon.effects.ScreenDistortion screenDistortion=new com.shatteredpixel.shatteredpixeldungeon.effects.ScreenDistortion();
+    @Override protected void draw(){
+        boolean ingame=Game.scene() instanceof GameScene;
+        float cosmo=ingame&&Dungeon.hero!=null&&Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cosmolite.class)!=null?1:0;
+        float glitch=ingame?com.shatteredpixel.shatteredpixeldungeon.content.ReactorTime.glitch():0;
+        screenDistortion.draw(()->super.draw(),cosmo,Math.min(1,glitch/3f),Math.max(0,Math.min(1,glitch-4f)),SPDSettings.reactorFlashes()?1f:0f,Game.elapsed);
+    }
+    @Override public void pause(){screenDistortion.dispose();super.pause();}
+    @Override public void dispose(){screenDistortion.dispose();super.dispose();}
+
 
 	//rankings from v1.2.3 and older use a different score formula, so this reference is kept
 	public static final int v1_2_3 = 628;

@@ -155,7 +155,7 @@ abstract public class MissileWeapon extends Weapon {
 		boolean wasCursed = cursed;
 		super.upgrade( enchant );
 		if (wasCursed && hasCurseEnchant()){
-			cursed = wasCursed;
+			setCursed(wasCursed);
 		}
 		return this;
 	}
@@ -385,7 +385,7 @@ abstract public class MissileWeapon extends Weapon {
 			float effectRoll = Random.Float();
 			if (effectRoll < 0.3f * ParchmentScrap.curseChanceMultiplier()) {
 				enchant(Enchantment.randomCurse());
-				cursed = true;
+				setCursed(true);
 			} else if (effectRoll >= 1f - (0.1f * ParchmentScrap.enchantChanceMultiplier())){
 				enchant();
 			}
@@ -441,6 +441,7 @@ abstract public class MissileWeapon extends Weapon {
 	}
 
 	public void damage( float amount ){
+        if(sanctified())return;
 		durability -= amount;
 		durability = Math.max(durability, 1); //cannot break from doing this
 	}
@@ -505,6 +506,7 @@ abstract public class MissileWeapon extends Weapon {
 	}
 
 	protected void decrementDurability(){
+        if(sanctified() || (parent!=null&&parent.sanctified())) {parent=null;return;}
 		//if this weapon was thrown from a source stack, degrade that stack.
 		//unless a weapon is about to break, then break the one being thrown
 		if (parent != null){
@@ -588,15 +590,15 @@ abstract public class MissileWeapon extends Weapon {
 			if (!curseInfusionBonus && ((MissileWeapon) other).curseInfusionBonus && ((MissileWeapon) other).hasCurseEnchant()){
 				enchantment = ((MissileWeapon) other).enchantment;
 				curseInfusionBonus = true;
-				cursed = cursed || other.cursed;
+				setCursed(cursed || other.cursed);
 			//enchanted
 			} else if (!curseInfusionBonus && !hasGoodEnchant() && ((MissileWeapon) other).hasGoodEnchant()){
 				enchantment = ((MissileWeapon) other).enchantment;
-				cursed = other.cursed;
+				setCursed(other.cursed);
 			//nothing
 			} else if (!curseInfusionBonus && hasCurseEnchant() && !((MissileWeapon) other).hasCurseEnchant()){
 				enchantment = ((MissileWeapon) other).enchantment;
-				cursed = other.cursed;
+				setCursed(other.cursed);
 			}
 			//cursed (no copy as other cannot have a higher priority status)
 

@@ -337,6 +337,8 @@ public abstract class Level implements Bundlable {
             com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.afterGeneration(this);
         }
 
+		JpmNotePlacement.place(this);
+        com.shatteredpixel.shatteredpixeldungeon.content.AlienContent.placeTerminal(this);
 		Random.popGenerator();
 	}
 	
@@ -383,8 +385,11 @@ public abstract class Level implements Bundlable {
 		//do nothing by default
 	}
 	
-	@Override
-	public void restoreFromBundle( Bundle bundle ) {
+    public boolean jdollarPagePlaced;
+
+    @Override
+    public void restoreFromBundle( Bundle bundle ) {
+        jdollarPagePlaced=bundle.getBoolean("jdollar_page_placed");
 
 		version = bundle.getInt( VERSION );
 		
@@ -500,6 +505,7 @@ public abstract class Level implements Bundlable {
 	
 	@Override
 	public void storeInBundle( Bundle bundle ) {
+        bundle.put("jdollar_page_placed",jdollarPagePlaced);
 		bundle.put( VERSION, Game.versionCode );
 		bundle.put( WIDTH, width );
 		bundle.put( HEIGHT, height );
@@ -750,7 +756,7 @@ public abstract class Level implements Bundlable {
 
 	public Mob findMob( int pos ){
 		for (Mob mob : mobs){
-			if (mob.pos == pos){
+			if (mob.pos == pos || (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody && ((com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody)mob).occupies(this,pos))){
 				return mob;
 			}
 		}
@@ -1108,6 +1114,10 @@ public abstract class Level implements Bundlable {
 		
 		plant = seed.couch( pos, this );
 		plants.put( pos, plant );
+        if (plant instanceof com.shatteredpixel.shatteredpixeldungeon.plants.LargeSpores && this == Dungeon.level) {
+            GameScene.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob.seed(pos, 25,
+                com.shatteredpixel.shatteredpixeldungeon.plants.LargeSpores.MushroomEmitter.class));
+        }
 		
 		GameScene.plantSeed( pos );
 
@@ -1618,6 +1628,7 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public String tileName( int tile ) {
+        if (tile == Terrain.DUSTY_FLOOR) return Messages.get(Level.class, "dusty_floor_name");
         if (tile == Terrain.ICE) return Messages.get(Level.class, "ice_name");
         if (tile == Terrain.ICE_BLOCK) return Messages.get(Level.class, "ice_block_name");
         if (tile == Terrain.FREEZER) return Messages.get(Level.class, "freezer_name");
@@ -1688,6 +1699,7 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public String tileDesc( int tile ) {
+        if (tile == Terrain.DUSTY_FLOOR) return Messages.get(Level.class, "dusty_floor_desc");
         if (tile == Terrain.ICE) return Messages.get(Level.class, "ice_desc");
         if (tile == Terrain.ICE_BLOCK) return Messages.get(Level.class, "ice_block_desc");
         if (tile == Terrain.FREEZER) return Messages.get(Level.class, "freezer_desc");

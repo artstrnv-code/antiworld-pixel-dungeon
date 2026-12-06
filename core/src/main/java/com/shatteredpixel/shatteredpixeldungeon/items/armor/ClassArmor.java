@@ -100,22 +100,26 @@ abstract public class ClassArmor extends Armor {
 		ClassArmor classArmor = null;
 		
 		switch (owner.heroClass) {
-			case WARRIOR:
+			case TAINTED_WARRIOR:
+            case WARRIOR:
 				classArmor = new WarriorArmor();
 				break;
-			case ROGUE:
+			case TAINTED_ROGUE:
+            case ROGUE:
 				classArmor = new RogueArmor();
 				break;
 			case MAGE:
 				classArmor = new MageArmor();
 				break;
-			case HUNTRESS:
+			case TAINTED_HUNTRESS:
+            case HUNTRESS:
 				classArmor = new HuntressArmor();
 				break;
 			case DUELIST:
 				classArmor = new DuelistArmor();
 				break;
-			case CLERIC:
+			case TAINTED_CLERIC:
+            case CLERIC:
 				classArmor = new ClericArmor();
 				break;
 		}
@@ -128,7 +132,8 @@ abstract public class ClassArmor extends Armor {
 			classArmor.seal = armor.seal;
 		}
 		classArmor.glyphHardened = armor.glyphHardened;
-		classArmor.cursed = armor.cursed;
+		classArmor.setCursed(armor.cursed);
+        if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.isHeretic(owner)) classArmor.hereticEffects.addAll(armor.hereticEffects);
 		classArmor.curseInfusionBonus = armor.curseInfusionBonus;
 		classArmor.masteryPotionBonus = armor.masteryPotionBonus;
 		if (armor.levelKnown && armor.cursedKnown) {
@@ -162,7 +167,12 @@ abstract public class ClassArmor extends Armor {
 	
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
-		ArrayList<String> actions = super.actions( hero );
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.ghost(hero)) {
+            ArrayList<String> onlyAbility = new ArrayList<>();
+            if (isEquipped(hero) && hero.armorAbility instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32) onlyAbility.add(AC_ABILITY);
+            return onlyAbility;
+        }
+        ArrayList<String> actions = super.actions( hero );
 		if (isEquipped( hero )) {
 			actions.add( AC_ABILITY );
 		}
@@ -187,6 +197,7 @@ abstract public class ClassArmor extends Armor {
 	@Override
 	public void execute( Hero hero, String action ) {
 
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.ghost(hero) && (!AC_ABILITY.equals(action) || !(hero.armorAbility instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32)))return;
 		super.execute( hero, action );
 
 		if (action.equals(AC_ABILITY)){
@@ -240,7 +251,7 @@ abstract public class ClassArmor extends Armor {
 								level(armor.trueLevel());
 								tier = armor.tier;
 								augment = armor.augment;
-								cursed = armor.cursed;
+								setCursed(armor.cursed);
 								curseInfusionBonus = armor.curseInfusionBonus;
 								masteryPotionBonus = armor.masteryPotionBonus;
 								if (armor.checkSeal() != null) {

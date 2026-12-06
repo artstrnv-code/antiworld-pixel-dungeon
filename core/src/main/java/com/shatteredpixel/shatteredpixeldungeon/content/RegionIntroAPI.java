@@ -28,6 +28,8 @@ public final class RegionIntroAPI {
         register("city_of_tears", CityOfTearsLevel.class,TearKingLevel.class);
         register("gardeners_tower", GardenersTowerLevel.class,GardenerBossLevel.class);
         register("jasg", JasgLevel.class,JasgBossLevel.class);
+        register("alien", AlienLevel.class, AlienLevel.Arena.class);
+        register("reactor",ReactorLevel.class,ReactorLevel.Arena.class);
     }
     private RegionIntroAPI() {}
     @SafeVarargs

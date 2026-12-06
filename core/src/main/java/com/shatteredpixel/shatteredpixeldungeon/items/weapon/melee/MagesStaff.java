@@ -95,7 +95,7 @@ public class MagesStaff extends MeleeWeapon {
 	public MagesStaff(Wand wand){
 		this();
 		wand.identify();
-		wand.cursed = wand instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.PermanentlyCursedWand;
+		wand.setCursed(wand instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.PermanentlyCursedWand);
 		this.wand = wand;
 		updateWand(false);
 		wand.curCharges = wand.maxCharges;
@@ -148,8 +148,8 @@ public class MagesStaff extends MeleeWeapon {
 				return;
 			}
 
-			if (cursed || hasCurseEnchant()) wand.cursed = true;
-			else wand.cursed = wand instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.PermanentlyCursedWand;
+			if (cursed || hasCurseEnchant()) wand.setCursed(true);
+			else wand.setCursed(wand instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.PermanentlyCursedWand);
 			wand.execute(hero, AC_ZAP);
 		}
 	}
@@ -260,7 +260,7 @@ public class MagesStaff extends MeleeWeapon {
 
 		if (wand.cursed && (!this.cursed || !this.hasCurseEnchant())){
 			equipCursed(Dungeon.hero);
-			this.cursed = this.cursedKnown = true;
+			this.setCursed(this.cursedKnown = true);
 			enchant(Enchantment.randomCurse());
 		}
 

@@ -51,6 +51,7 @@ public class BuffIcon extends Image {
 
 	public void refresh(Buff buff){
 		String id=null;
+        if(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cosmolite){String path="interfaces/cosmolite_icon"+(large?"_large":"")+".png";if(!path.equals(customPath)){texture(path);scale.set(1f);customPath=path;}return;}
         if(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TearsOxygen)id="oxygen";
         if(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonusBuffs.Marked)id="marked";
         else if(buff instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonusBuffs.CausticSlime)id="caustic_slime";

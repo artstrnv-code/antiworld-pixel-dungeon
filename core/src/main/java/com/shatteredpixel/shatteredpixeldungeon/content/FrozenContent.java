@@ -24,7 +24,7 @@ public final class FrozenContent {
         ContentGame.registerCraftedItem("item.forget_me_not",com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.class);
         ContentGame.registerCraftedItem("item.forget_me_not_petal",com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.Petal.class);
         ContentGame.registerCraftedItem("item.potion_metamorphosis",com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.PotionOfMetamorphosis.class);
-        ContentGame.registerMob("mob.frozen_slime", "sewers", true, FrozenSlime.class, null, 40,
+        ContentGame.registerMob("mob.frozen_slime", "sewers.4", false, FrozenSlime.class, null, 40,
             ctx -> ContentGame.regionVariantSelected(ID));
         ContentGame.registerMob("mob.stiff_gnoll", "sewers", true, StiffGnoll.class, null, 40,
             ctx -> ContentGame.regionVariantSelected(ID));

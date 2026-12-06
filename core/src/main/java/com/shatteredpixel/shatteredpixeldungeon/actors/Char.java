@@ -374,7 +374,8 @@ public abstract class Char extends Actor {
 	
 	public boolean attack( Char enemy, float dmgMulti, float dmgBonus, float accMulti ) {
 
-		if (enemy == null) return false;
+		if (enemy == null || com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked(this,enemy)) return false;
+        com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.retaliate(enemy,this);
 		
 		boolean visibleFight = Dungeon.level.heroFOV[pos] || Dungeon.level.heroFOV[enemy.pos];
 
@@ -419,7 +420,8 @@ public abstract class Char extends Actor {
 
 			}
 
-			dmg = dmg*dmgMulti*DifficultyAPI.factor(this);
+			if(this instanceof Hero)dmg=com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.attackDamage((Hero)this,dmg);
+            dmg = dmg*dmgMulti*DifficultyAPI.factor(this);
 
 			//flat damage bonus is affected by multipliers
 			dmg += dmgBonus;
@@ -835,7 +837,11 @@ public abstract class Char extends Actor {
 		return cachedIncomingDOT;
 	}
 	
+    /** Zero preserves vanilla damage and overkill behavior. */
+    protected int minimumHealthAfterDamage(){return 0;}
+
 	public void damage( int dmg, Object src ) {
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blockedDamage(this,src))return;
         if(src instanceof Char&&!com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.canAttack((Char)src))return;
 		
 		if (!isAlive() || dmg < 0) {
@@ -995,6 +1001,10 @@ public abstract class Char extends Actor {
 		int shielded = dmg;
 		dmg = ShieldBuff.processDamage(this, dmg, src);
 		shielded -= dmg;
+        // Multi-stage bosses may retain a fixed amount of health at a phase boundary.
+        // Clamp after armor, resistances and shields, not the unmodified incoming hit.
+        int healthFloor = minimumHealthAfterDamage();
+        if (healthFloor > 0) dmg = Math.min(dmg, Math.max(0, HP-healthFloor));
 		HP -= dmg;
 
 		if (HP > 0 && src instanceof Char && ((Char) src).buff(Grim.GrimTracker.class) != null){
@@ -1004,6 +1014,7 @@ public abstract class Char extends Actor {
 
 			if (Random.Float() < finalChance) {
 				int extraDmg = Math.round(HP*resist(Grim.class));
+                if (healthFloor > 0) extraDmg = Math.min(extraDmg, Math.max(0, HP-healthFloor));
 				dmg += extraDmg;
 				HP -= extraDmg;
 
@@ -1337,7 +1348,10 @@ public abstract class Char extends Actor {
 		}
 		
 		Dungeon.level.occupyCell(this );
-        if(apdOldPos!=pos)com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.moved(this);
+        if(apdOldPos!=pos){
+            com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.moved(this);
+            com.shatteredpixel.shatteredpixeldungeon.content.ReactorLiquids.moved(this);
+        }
 	}
 	
 	public int distance( Char other ) {

@@ -219,6 +219,7 @@ public class Hero extends Char {
 	public HeroClass heroClass = HeroClass.ROGUE;
 	public HeroSubClass subClass = HeroSubClass.NONE;
 	public ArmorAbility armorAbility = null;
+    public float crownCharge; // Tainted mage: separate from equipment and alchemy.
 	public ArrayList<LinkedHashMap<Talent, Integer>> talents = new ArrayList<>();
 	public LinkedHashMap<Talent, Talent> metamorphedTalents = new LinkedHashMap<>();
 	
@@ -245,8 +246,11 @@ public class Hero extends Char {
 	public int exp = 0;
 	
 	public int HTBoost = 0;
+    public int tarotHT=0;
     public int steelRepeats, grownDamage, cleaverAction=-1;
     public float bytecodeClock;
+    public int bytecodeNext;
+    public int bytecodeRank;
     public MechanicalHunterAPI.State robotState=new MechanicalHunterAPI.State();
 	
 	private ArrayList<Mob> visibleEnemies;
@@ -271,7 +275,7 @@ public class Hero extends Char {
 		
 		HT = 20 + 5*(lvl-1) + HTBoost + TaintedHeroAPI.health(this) + TaintedHuntressAPI.health(this) + MechanicalHunterAPI.health(this);
 		float multiplier = RingOfMight.HTMultiplier(this);
-		HT = Math.round(multiplier * HT);
+		HT = Math.round(multiplier * HT)+tarotHT;
 		
 		if (buff(ElixirOfMight.HTBoost.class) != null){
 			HT += buff(ElixirOfMight.HTBoost.class).boost();
@@ -285,6 +289,7 @@ public class Hero extends Char {
 
 	public int STR() {
 		int strBonus = buff(Alpha25Buffs.KettlebellStrength.class)!=null?1:0;
+        if (buff(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.GuardianSmog.Inhalation.class) != null) strBonus += 3;
 
 		strBonus += RingOfMight.strengthBonus( this );
 		
@@ -297,7 +302,7 @@ public class Hero extends Char {
 			strBonus += (int)Math.floor(STR * (0.03f + 0.05f*pointsInTalent(Talent.STRONGMAN)));
 		}
 
-		return STR + strBonus + TaintedHeroAPI.strengthBonus(this) + TaintedHuntressAPI.strength(this);
+		return Math.max(1, STR + strBonus + TaintedHeroAPI.strengthBonus(this) + TaintedHuntressAPI.strength(this) + com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SideEffects.strength(this));
 	}
 
 	private static final String CLASS       = "class";
@@ -318,13 +323,14 @@ public class Hero extends Char {
 		super.storeInBundle( bundle );
 
 		bundle.put("apdActions",apdActions);
-        bundle.put("steelRepeats",steelRepeats);bundle.put("grownDamage",grownDamage);bundle.put("cleaverAction",cleaverAction);bundle.put("bytecodeClock",bytecodeClock);
+        bundle.put("steelRepeats",steelRepeats);bundle.put("grownDamage",grownDamage);bundle.put("cleaverAction",cleaverAction);bundle.put("bytecodeClock",bytecodeClock);bundle.put("bytecodeNext",bytecodeNext);bundle.put("bytecodeRank",bytecodeRank);
         if(MechanicalHunterAPI.robot(this))bundle.put("robotState",robotState);
         bundle.put("mageEnergyTime",mageEnergyTime);
         bundle.put("ghostForm",ghostForm);bundle.put("ghostOldFlying",ghostOldFlying);bundle.put("ghostTime",ghostTime);bundle.put("ghostHP",ghostHP);bundle.put("roguePhysicalTurns",roguePhysicalTurns);bundle.put("rogueFirstAttack",rogueFirstAttack);bundle.put("rogueDodge",rogueDodge);
         bundle.put( CLASS, heroClass );
 		bundle.put( SUBCLASS, subClass );
 		bundle.put( ABILITY, armorAbility );
+        bundle.put("crownCharge", crownCharge);
 		Talent.storeTalentsInBundle( bundle, this );
 		
 		bundle.put( ATTACK, attackSkill );
@@ -338,6 +344,7 @@ public class Hero extends Char {
 		bundle.put( EXPERIENCE, exp );
 		
 		bundle.put( HTBOOST, HTBoost );
+        bundle.put("tarot_ht",tarotHT);
 
 		belongings.storeInBundle( bundle );
 	}
@@ -346,18 +353,20 @@ public class Hero extends Char {
 	public void restoreFromBundle( Bundle bundle ) {
 
 		apdActions=bundle.getInt("apdActions");
-        steelRepeats=bundle.getInt("steelRepeats");grownDamage=bundle.getInt("grownDamage");cleaverAction=bundle.contains("cleaverAction")?bundle.getInt("cleaverAction"):-1;bytecodeClock=bundle.getFloat("bytecodeClock");
+        steelRepeats=bundle.getInt("steelRepeats");grownDamage=bundle.getInt("grownDamage");cleaverAction=bundle.contains("cleaverAction")?bundle.getInt("cleaverAction"):-1;bytecodeClock=bundle.getFloat("bytecodeClock");bytecodeNext=bundle.getInt("bytecodeNext");bytecodeRank=bundle.getInt("bytecodeRank");
         mageEnergyTime=bundle.getFloat("mageEnergyTime");
         lvl = bundle.getInt( LEVEL );
 		exp = bundle.getInt( EXPERIENCE );
 
 		HTBoost = bundle.getInt(HTBOOST);
+        tarotHT=bundle.getInt("tarot_ht");
 
 		super.restoreFromBundle( bundle );
 
 		heroClass = bundle.getEnum( CLASS, HeroClass.class );
 		subClass = bundle.getEnum( SUBCLASS, HeroSubClass.class );
 		armorAbility = (ArmorAbility)bundle.get( ABILITY );
+        crownCharge = bundle.getFloat("crownCharge");
 		Talent.restoreTalentsFromBundle( bundle, this );
 		
 		attackSkill = bundle.getInt( ATTACK );
@@ -528,7 +537,7 @@ public class Hero extends Char {
 	@Override
 	public boolean attack(Char enemy, float dmgMulti, float dmgBonus, float accMulti) {
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ParadiseNPC.punishAttack(enemy);
-        if(!TaintedRogueAPI.canAttack(this))return false;
+        if(!TaintedRogueAPI.canAttack(this)||com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked(this,enemy))return false;
         boolean robotMelee=MechanicalHunterAPI.robot(this)&&belongings.thrownWeapon==null;
         com.shatteredpixel.shatteredpixeldungeon.items.robot.WeldedWeapon welded=belongings.attackingWeapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.robot.WeldedWeapon?(com.shatteredpixel.shatteredpixeldungeon.items.robot.WeldedWeapon)belongings.attackingWeapon():null;
         if(welded!=null)welded.rememberDelay(this);
@@ -536,7 +545,7 @@ public class Hero extends Char {
         if(robotMelee){robotState.lastDelay=MechanicalHunterAPI.delay(this);robotState.stealth=0;}
         com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon current=belongings.attackingWeapon();
         if(current instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon && ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon)current).enchantment instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Genius && current.isEquipped(this)){
-            current.cursed=false;boolean removed=current.doUnequip(this,true,false);current.cursed=true;if(removed)spend(-1f);return false;
+            current.setCursed(false);boolean removed=current.doUnequip(this,true,false);current.setCursed(true);if(removed)spend(-1f);return false;
         }
         if(robotMelee && cleaverAction==apdActions){dmgMulti*=Alpha30Rules.cleaver(pointsInTalent(Talent.COMBAT_CLEAVER));cleaverAction=-1;}
         boolean result = super.attack(enemy, dmgMulti, dmgBonus, accMulti);
@@ -563,7 +572,7 @@ public class Hero extends Char {
 	public int attackSkill( Char target ) {
 		KindOfWeapon wep = belongings.attackingWeapon();
 		
-		float accuracy = 1;
+		float accuracy = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SideEffects.factor(this);
 		accuracy *= RingOfAccuracy.accuracyMultiplier( this ) * TaintedMageAPI.accuracyFactor(this)
                 * TaintedHeroAPI.accuracyFactor(this);
         if(MechanicalHunterAPI.robot(this)&&belongings.thrownWeapon==null)return Math.max(1,Math.round(attackSkill*accuracy*MechanicalHunterAPI.accuracy(this,target)));
@@ -633,7 +642,7 @@ public class Hero extends Char {
 			return INFINITE_EVASION;
 		}
 		
-		float evasion = defenseSkill;
+		float evasion = defenseSkill * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SideEffects.factor(this);
 		
 		evasion *= RingOfEvasion.evasionMultiplier( this );
 
@@ -762,7 +771,7 @@ public class Hero extends Char {
 		}
 
 		if (dmg < 0) dmg = 0;
-		return Math.round(dmg*TaintedHeroAPI.damageFactor(this)*MechanicalHunterAPI.grace(this))+TaintedHuntressAPI.damage(this)+HereticAPI.bonusDamage(this);
+		return Math.round((Math.round(dmg*TaintedHeroAPI.damageFactor(this)*MechanicalHunterAPI.grace(this))+TaintedHuntressAPI.damage(this)+HereticAPI.bonusDamage(this))*com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SideEffects.factor(this)*(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this)?2:1));
 	}
 
 	//damage rolls that come from the hero can have their RNG influenced by clover
@@ -800,6 +809,7 @@ public class Hero extends Char {
 
 		speed = AscensionChallenge.modifyHeroSpeed(speed)*TaintedHeroAPI.speedFactor(this);
         if(buff(Alpha25Buffs.Shiny.class)!=null)speed*=1.15f;
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.injected(this))speed*=2f;
 		
 		return speed;
 		
@@ -823,6 +833,13 @@ public class Hero extends Char {
 		}
 
 		if(enemy instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.Player)for(int c:((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.Player)enemy).occupied())if(Dungeon.level.adjacent(pos,c))return true;
+        if(enemy instanceof com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody){
+            KindOfWeapon held=belongings.attackingWeapon();
+            for(int c:((com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody)enemy).occupied(Dungeon.level)){
+                if(Dungeon.level.adjacent(pos,c))return true;
+                if(fieldOfView[c]&&held!=null&&held.canReach(this,c))return true;
+            }
+        }
         //can always attack adjacent enemies
 		if (Dungeon.level.adjacent(pos, enemy.pos)) {
 			return true;
@@ -853,8 +870,10 @@ public class Hero extends Char {
 			return 0;
 		}
 
-		if(MechanicalHunterAPI.robot(this)&&belongings.thrownWeapon==null)return MechanicalHunterAPI.delay(this);
+		if(MechanicalHunterAPI.robot(this)&&belongings.thrownWeapon==null)return MechanicalHunterAPI.delay(this)*(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this)?.5f:1f);
         float delay = TaintedHeroAPI.attackDelay(this) / TaintedMageAPI.attackSpeedFactor(this) / TaintedHuntressAPI.attackSpeed(this);
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.injected(this))delay*=.5f;
+        if(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this))delay*=.5f;
 
 		if (!RingOfForce.fightingUnarmed(this)) {
 			
@@ -892,7 +911,7 @@ public class Hero extends Char {
 
 	@Override
 	public void spendConstant(float time) {
-        if(time>0){com.shatteredpixel.shatteredpixeldungeon.items.dinosaur.CookerFryer.tick(this,time);apdActions++;Alpha30Talents.turn(this,time);TaintedMageAPI.spend(this,time);HereticAPI.spend(this,time);TaintedRogueAPI.turn(this,time);TaintedHuntressAPI.turn(this,time);if(MechanicalHunterAPI.robot(this)&&isAlive())MechanicalHunterAPI.wet(this);}
+        if(time>0){com.shatteredpixel.shatteredpixeldungeon.content.ReactorTime.heroAction(this);com.shatteredpixel.shatteredpixeldungeon.items.dinosaur.CookerFryer.tick(this,time);apdActions++;Alpha30Talents.turn(this,time);TaintedMageAPI.spend(this,time);HereticAPI.spend(this,time);TaintedRogueAPI.turn(this,time);TaintedHuntressAPI.turn(this,time);if(MechanicalHunterAPI.robot(this)&&isAlive())MechanicalHunterAPI.wet(this);}
 		super.spendConstant(time);
 	}
 
@@ -911,6 +930,7 @@ public class Hero extends Char {
 	@Override
 	public boolean act() {
         TaintedRogueAPI.maintain(this);
+        com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.ensureMageCharge(this);
 		
 		//calls to dungeon.observe will also update hero's local FOV.
 		fieldOfView = Dungeon.level.heroFOV;
@@ -1529,7 +1549,7 @@ public class Hero extends Char {
 		int stairs = action.dst;
 		LevelTransition transition = Dungeon.level.getTransition(stairs);
 
-		if (rooted) {
+		if (rooted || com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this)) {
 			PixelScene.shake(1, 1f);
 			ready();
 			return false;
@@ -1559,6 +1579,7 @@ public class Hero extends Char {
         if(!TaintedRogueAPI.canInteract(this)){ready();return false;}
 
 		attackTarget = action.target;
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked(this,attackTarget)){ready();return false;}
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ParadiseNPC.punishAttack(attackTarget);
 
 		if (isCharmedBy(attackTarget)){
@@ -1586,7 +1607,14 @@ public class Hero extends Char {
 
 		} else {
 
-			if (fieldOfView[attackTarget.pos] && getCloser( attackTarget.pos )) {
+			int approach=attackTarget.pos;
+            if(attackTarget instanceof com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody){
+                int best=Integer.MAX_VALUE;
+                for(int c:((com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody)attackTarget).occupied(Dungeon.level)){
+                    int d=Dungeon.level.distance(pos,c);if(fieldOfView[c]&&d<best){approach=c;best=d;}
+                }
+            }
+            if (fieldOfView[approach] && getCloser( approach )) {
 
 				attackTarget = null;
 				return true;
@@ -1626,6 +1654,7 @@ public class Hero extends Char {
 	public int attackProc( final Char enemy, int damage ) {
         if(belongings.attackingWeapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Excalibur && com.shatteredpixel.shatteredpixeldungeon.content.Alpha71.isDwarf(enemy))return 0;
 		damage = super.attackProc( enemy, damage );
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.bladeActive(this))GameScene.effect(new com.shatteredpixel.shatteredpixeldungeon.effects.CrownVisual(pos,enemy.pos,"effects/apd_shadow_blade.png",false));
         if(hasTalent(Talent.RAKING)&&belongings.thrownWeapon==null&&Dungeon.level.adjacent(pos,enemy.pos)&&enemy.alignment==Char.Alignment.ENEMY&&enemy.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Spores.class)==null)Buff.affect(enemy,com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Spores.class);
 
 		KindOfWeapon wep;
@@ -1737,6 +1766,7 @@ public class Hero extends Char {
 
 	@Override
 	public void damage( int dmg, Object src ) {
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blockedDamage(this,src))return;
         if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ParadiseLevel)return;
         if(src instanceof Mob && ((Mob)src).alignment==Alignment.ENEMY)dmg=com.shatteredpixel.shatteredpixeldungeon.content.InfinityRules.scale(dmg,Dungeon.infinityCycle);
         if(TaintedRogueAPI.invulnerable(this)&&!(src instanceof Hunger))return;
@@ -1842,7 +1872,7 @@ public class Hero extends Char {
 				Notes.add(m.landmark());
 			}
 
-			if (fieldOfView[ m.pos ] && m.alignment == Alignment.ENEMY) {
+			if ((fieldOfView[m.pos] || (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody && ((com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody)m).visible(Dungeon.level,fieldOfView))) && m.alignment == Alignment.ENEMY) {
 				visible.add(m);
 				if (!visibleEnemies.contains( m )) {
 					newMob = true;
@@ -1922,14 +1952,13 @@ public class Hero extends Char {
 		return new ArrayList<>(visibleEnemies);
 	}
 	
-	private boolean walkingToVisibleTrapInFog = false;
-	
 	private boolean getCloser( final int target ) {
 
+        if (buff(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.ChainAnchor.class)!=null)return false;
 		if (target == pos)
 			return false;
 
-		if (rooted) {
+		if (rooted || com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this)) {
 			PixelScene.shake( 1, 1f );
 			return false;
 		}
@@ -1944,52 +1973,24 @@ public class Hero extends Char {
 				if (Dungeon.level.passable[target] || Dungeon.level.avoid[target]) {
 					step = target;
 				}
-				if (walkingToVisibleTrapInFog
-						&& Dungeon.level.traps.get(target) != null
-						&& Dungeon.level.traps.get(target).visible
-						&& Dungeon.level.traps.get(target).active){
-					return false;
-				}
+
 			}
 			
 		} else {
 
-			boolean newPath = false;
-			if (path == null || path.isEmpty() || !Dungeon.level.adjacent(pos, path.getFirst()))
-				newPath = true;
-			else if (path.getLast() != target)
-				newPath = true;
-			else {
-				if (!Dungeon.level.passable[path.get(0)] || Actor.findChar(path.get(0)) != null) {
-					newPath = true;
-				}
-			}
-
-			if (newPath) {
-
-				int len = Dungeon.level.length();
-				boolean[] p = Dungeon.level.passable;
-				boolean[] v = Dungeon.level.visited;
-				boolean[] m = Dungeon.level.mapped;
-				boolean[] passable = new boolean[len];
-				for (int i = 0; i < len; i++) {
-					passable[i] = p[i] && (v[i] || m[i]);
-				}
-
-				PathFinder.Path newpath = Dungeon.findPath(this, target, passable, fieldOfView, true);
-				if (newpath != null && path != null && newpath.size() > 2*path.size()){
-					path = null;
-				} else {
-					path = newpath;
-				}
-			}
-
-			if (path == null) return false;
+			// Rebuild before every automatic step, because threats can move or spread.
+			// No unsafe fallback: a new click on a neighboring cell remains manual.
+			path = SafePathing.find(this, target);
+			if (path == null || path.isEmpty()) return false;
 			step = path.removeFirst();
 
 		}
 
-		if (step != -1 && com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.targetAt(step)==null && com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.canMove(this,step)) {
+		if (step != -1 && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.twisted(this)) {
+            step=com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.reverseStep(pos,step);
+            if(step<0){interrupt();spend(1f);return true;}
+        }
+        if (step != -1 && com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.targetAt(step)==null && com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.canMove(this,step)) {
 
 			float delay = 1;
 
@@ -2038,6 +2039,7 @@ public class Hero extends Char {
 	}
 	
 	public boolean handle( int cell ) {
+        SafePathing.newGoal(this);
 		
 		if (cell == -1) {
 			return false;
@@ -2048,15 +2050,7 @@ public class Hero extends Char {
 			Dungeon.level.updateFieldOfView( this, fieldOfView );
 		}
 
-		if (!Dungeon.level.visited[cell] && !Dungeon.level.mapped[cell]
-				&& Dungeon.level.traps.get(cell) != null
-				&& Dungeon.level.traps.get(cell).visible
-				&& Dungeon.level.traps.get(cell).active) {
-			walkingToVisibleTrapInFog = true;
-		} else {
-			walkingToVisibleTrapInFog = false;
-		}
-		
+
 		Char ch = Actor.findChar( cell );
         if(ch==null)ch=com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.targetAt(cell);
 		Heap heap = Dungeon.level.heaps.get( cell );
@@ -2250,6 +2244,7 @@ public class Hero extends Char {
     @Override public boolean isInvulnerable(Class effect){return (TaintedRogueAPI.invulnerable(this)&&!Hunger.class.isAssignableFrom(effect))||com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.god()||super.isInvulnerable(effect);}
 	@Override
 	public boolean add( Buff buff ) {
+        if(buff.type==Buff.buffType.NEGATIVE&&Actor.currentActor() instanceof Char&&com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked((Char)Actor.currentActor(),this))return false;
         if(TaintedRogueAPI.invulnerable(this)&&buff.type==Buff.buffType.NEGATIVE&&!(buff instanceof Hunger))return false;
 
 		if (buff.type == Buff.buffType.NEGATIVE &&

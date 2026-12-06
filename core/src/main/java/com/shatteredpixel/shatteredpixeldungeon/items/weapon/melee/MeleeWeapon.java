@@ -106,6 +106,7 @@ public class MeleeWeapon extends Weapon {
 		super.execute(hero, action);
 
 		if (action.equals(AC_ABILITY)){
+            tarotCard=null;
 			usesTargeting = false;
 			if (!isEquipped(hero)) {
 				if (hero.hasTalent(Talent.SWIFT_EQUIP)){
@@ -168,11 +169,17 @@ public class MeleeWeapon extends Weapon {
 		//do nothing by default
 	}
 
-	protected void beforeAbilityUsed(Hero hero, Char target){
+	private transient com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.Empress tarotCard;
+ public void tarotAbility(Hero hero, com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.Empress card){
+  if(!isEquipped(hero))return;
+  if(targetingPrompt()==null){invokeTarot(hero,hero.pos,card);}else GameScene.selectCell(new CellSelector.Listener(){public void onSelect(Integer c){if(c!=null&&isEquipped(hero))invokeTarot(hero,c,card);}public String prompt(){return targetingPrompt();}});
+ }
+ private void invokeTarot(Hero hero,int cell,com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.Empress card){if(!hero.belongings.contains(card))return;tarotCard=card;duelistAbility(hero,cell);}
+ protected void beforeAbilityUsed(Hero hero, Char target){
 		hero.belongings.abilityWeapon = this;
 		Charger charger = Buff.affect(hero, Charger.class);
 
-		charger.partialCharge -= abilityChargeUse(hero, target);
+		if(tarotCard!=null&&hero.belongings.contains(tarotCard)){tarotCard.used(hero);tarotCard=null;}else charger.partialCharge -= abilityChargeUse(hero, target);
 		while (charger.partialCharge < 0 && charger.charges > 0) {
 			charger.charges--;
 			charger.partialCharge++;

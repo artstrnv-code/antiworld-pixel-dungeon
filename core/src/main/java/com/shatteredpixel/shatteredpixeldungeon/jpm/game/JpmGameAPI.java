@@ -64,6 +64,7 @@ public final class JpmGameAPI {
         for(String key:JpmAddressBook.keys())if(key.startsWith("variant:")){String[] p=key.split(":",3);int d=Integer.parseInt(p[1]);put(destinations,key,new Destination(d,0,p[2]));}
         for(Catalog c:Catalog.values())for(Class<?> t:c.items())addClass(items,Item.class,t);
         for(Class<?> t:ContentGame.registeredItems().keySet())addClass(items,Item.class,t);
+        items.put(JpmAddressBook.MAGIC_BLOOD_TEST_HASH,com.shatteredpixel.shatteredpixeldungeon.items.spells.MagicBlood.class);
         for(Generator.Category c:Generator.Category.values())if(c.classes!=null)for(Class<?> t:c.classes)addClass(items,Item.class,t);
         // Arena-bound bosses and quest actors have level-specific casts and lifecycle hooks.
         for(Bestiary c:Arrays.asList(Bestiary.REGIONAL,Bestiary.UNIVERSAL,Bestiary.RARE,Bestiary.NEUTRAL,Bestiary.ALLY))

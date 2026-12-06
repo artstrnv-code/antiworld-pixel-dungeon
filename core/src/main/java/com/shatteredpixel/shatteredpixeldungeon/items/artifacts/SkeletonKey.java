@@ -83,7 +83,7 @@ public class SkeletonKey extends Artifact {
 		ArrayList<String> actions = super.actions(hero);
 		if (isEquipped(hero)
 				&& hero.buff(MagicImmune.class) == null
-				&& !cursed) {
+				&& !curseDisablesEffect()) {
 			actions.add(AC_INSERT);
 		}
 		return actions;
@@ -102,7 +102,7 @@ public class SkeletonKey extends Artifact {
 			if (!isEquipped( hero )) {
 				GLog.i( Messages.get(Artifact.class, "need_to_equip") );
 
-			} else if (cursed) {
+			} else if (curseDisablesEffect()) {
 				GLog.w( Messages.get(this, "cursed") );
 
 			} else {
@@ -401,7 +401,7 @@ public class SkeletonKey extends Artifact {
 
 	@Override
 	public void charge(Hero target, float amount) {
-		if (charge < chargeCap && !cursed && target.buff(MagicImmune.class) == null){
+		if (charge < chargeCap && !curseDisablesEffect() && target.buff(MagicImmune.class) == null){
 			partialCharge += 0.133f*amount;
 			while (partialCharge >= 1){
 				partialCharge--;
@@ -419,7 +419,7 @@ public class SkeletonKey extends Artifact {
 		String desc = super.desc();
 
 		if ( isEquipped (Dungeon.hero) ){
-			if (cursed){
+			if (curseDisablesEffect()){
 				desc += "\n\n" + Messages.get(this, "desc_cursed");
 			} else {
 				desc += "\n\n" + Messages.get(this, "desc_worn");
@@ -433,7 +433,7 @@ public class SkeletonKey extends Artifact {
 		@Override
 		public boolean act() {
 			if (charge < chargeCap
-					&& !cursed
+					&& !curseDisablesEffect()
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//120 turns to charge at full, 60 turns to charge at 0/8

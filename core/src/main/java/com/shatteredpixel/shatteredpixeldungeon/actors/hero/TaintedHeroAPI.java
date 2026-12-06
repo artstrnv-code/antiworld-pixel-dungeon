@@ -25,6 +25,7 @@ public final class TaintedHeroAPI {
     public static void init(Hero h){
         // Use the native starting strength; the permanent reward still grants +1.
         h.STR = TaintedRules.startingStrength(Hero.STARTING_STR, MetaGame.isUnlocked(POWER_ETERNAL));
+        Buff.prolong(h,StartingAccuracy.class,750f);
         h.belongings.weapon=new Kettlebell();h.belongings.weapon.identify();
         new VelvetPouch().collect();Dungeon.LimitedDrops.VELVET_POUCH.drop();new Waterskin().collect();
     }
@@ -36,7 +37,11 @@ public final class TaintedHeroAPI {
     public static boolean strengthPotion(Hero h){return !warrior(h)||h.pointsInTalent(Talent.ETERNAL_STRENGTH)>=1;}
     /** Multiplicative accuracy bonus, without changing weapon or evasion rules. */
     public static float accuracyFactor(Hero h) {
-        return warrior(h) ? TaintedRules.WARRIOR_ACCURACY_MULTIPLIER : 1f;
+        return warrior(h) ? TaintedRules.WARRIOR_ACCURACY_MULTIPLIER * (h.buff(StartingAccuracy.class)!=null ? TaintedRules.KETTLEBELL_ACCURACY : 1f) : 1f;
+    }
+    public static class StartingAccuracy extends FlavourBuff {
+        {type=buffType.POSITIVE;}
+        @Override public int icon(){return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.BLESS;}
     }
     public static void train(Hero h){
         if(!warrior(h)||com.watabou.utils.Random.Float()>=TaintedRules.trainingChance(h.STR))return;

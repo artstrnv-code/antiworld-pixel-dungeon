@@ -86,6 +86,23 @@ public class Item implements Bundlable {
 	public boolean levelKnown = false;
 	
 	public boolean cursed;
+    private boolean sanctified, corrupted;
+    public final boolean sanctified(){return sanctified;}
+    public final boolean corrupted(){return corrupted;}
+    public final boolean setCursed(boolean value){
+        cursed=corrupted || (!sanctified && value); return cursed;
+    }
+    public final boolean sanctify(){
+        if(cursed || corrupted || sanctified)return false;
+        if(this instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon && ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon)this).hasCurseEnchant())return false;
+        if(this instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor && ((com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor)this).hasCurseGlyph())return false;
+        if(!hereticEffects.isEmpty())return false;
+        sanctified=true;return true;
+    }
+    public final boolean corrupt(){
+        if(sanctified||corrupted||!isUpgradable())return false;
+        corrupted=true;setCursed(true);cursedKnown=true;upgrade();setCursed(true);return true;
+    }
     public final java.util.ArrayList<com.watabou.utils.Bundlable> hereticEffects=new java.util.ArrayList<>();
 	public boolean cursedKnown;
 	
@@ -367,7 +384,7 @@ public class Item implements Bundlable {
 	}
 	
 	public boolean isSimilar( Item item ) {
-		return getClass() == item.getClass();
+		return getClass() == item.getClass() && sanctified==item.sanctified && corrupted==item.corrupted;
 	}
 
 	protected void onDetach(){}
@@ -421,7 +438,7 @@ public class Item implements Bundlable {
 	
 	public Item degrade() {
 		
-		this.level--;
+		if (!sanctified) this.level--;
 		
 		return this;
 	}
@@ -594,6 +611,7 @@ public class Item implements Bundlable {
 		bundle.put( LEVEL, level );
 		bundle.put( LEVEL_KNOWN, levelKnown );
 		bundle.put( CURSED, cursed );
+        bundle.put("guardian_sanctified",sanctified);bundle.put("guardian_corrupted",corrupted);
         if(!hereticEffects.isEmpty())bundle.put("heretic_effects",hereticEffects);
 		bundle.put( CURSED_KNOWN, cursedKnown );
 		if (Dungeon.quickslot.contains(this)) {
@@ -616,7 +634,8 @@ public class Item implements Bundlable {
 			degrade( -level );
 		}
 		
-		cursed	= bundle.getBoolean( CURSED );
+		sanctified=bundle.getBoolean("guardian_sanctified");corrupted=bundle.getBoolean("guardian_corrupted");
+        setCursed(bundle.getBoolean(CURSED));
         hereticEffects.clear();if(bundle.contains("heretic_effects"))hereticEffects.addAll(bundle.getCollection("heretic_effects"));
 
 		//only want to populate slots when restoring belongings

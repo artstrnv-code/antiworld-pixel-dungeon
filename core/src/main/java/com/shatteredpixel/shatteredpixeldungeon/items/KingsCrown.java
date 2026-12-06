@@ -55,7 +55,10 @@ public class KingsCrown extends Item {
 	
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
-		ArrayList<String> actions = super.actions( hero );
+		if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.ghost(hero)){
+            ArrayList<String> onlyWear=new ArrayList<>();onlyWear.add(AC_WEAR);return onlyWear;
+        }
+        ArrayList<String> actions = super.actions( hero );
 		actions.add( AC_WEAR );
 		return actions;
 	}
@@ -63,15 +66,19 @@ public class KingsCrown extends Item {
 	@Override
 	public void execute( Hero hero, String action ) {
 
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.ghost(hero)&&!AC_WEAR.equals(action))return;
 		super.execute( hero, action );
 
 		if (action.equals(AC_WEAR)) {
-            if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.rogue(hero)||com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.huntress(hero))return;
+            if(hero.armorAbility instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33)return;
+            if(hero.armorAbility!=null && (com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.rogue(hero)||com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.huntress(hero)))return;
 
 			curUser = hero;
-            if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroAPI.warrior(hero)){if(hero.pointsInTalent(Talent.ETERNAL_STRENGTH)>=3){detach(hero.belongings.backpack);hero.STR+=4;hero.spendAndNext(Actor.TICK);}return;}
+            if(hero.armorAbility != null && (com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroAPI.warrior(hero)||com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.isMage(hero)))return;
 			if(hero.heroClass.armorAbilities().length==0)return;
-            if (hero.belongings.armor() != null){
+            if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.isMage(hero)||com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.robot(hero)){
+                GameScene.show(new WndChooseAbility(this, null, hero));
+            } else if (hero.belongings.armor() != null){
 				GameScene.show( new WndChooseAbility(this, hero.belongings.armor(), hero));
 			} else {
 				GLog.w( Messages.get(this, "naked"));
@@ -123,6 +130,8 @@ public class KingsCrown extends Item {
 		}
 
 		hero.armorAbility = ability;
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.independentCharge(hero)){hero.crownCharge=50;com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.ensureMageCharge(hero); }
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroAPI.warrior(hero)&&hero.pointsInTalent(Talent.ETERNAL_STRENGTH)>=3)hero.STR+=4;
 		Talent.initArmorTalents(hero);
 
 		hero.sprite.operate( hero.pos );

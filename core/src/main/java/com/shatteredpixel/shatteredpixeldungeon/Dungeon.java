@@ -191,6 +191,9 @@ public class Dungeon {
 
 	//keeps track of what levels the game should try to load instead of creating fresh
 	public static ArrayList<Integer> generatedLevels = new ArrayList<>();
+    private static final java.util.HashMap<Integer,Integer> tarotResets=new java.util.HashMap<>();
+    public static void tarotReset(){int key=depth+1000*branch;tarotResets.put(key,tarotResets.getOrDefault(key,0)+1);}
+    private static long tarotSeed(long original,int d,int b){int n=tarotResets.getOrDefault(d+1000*b,0);return n==0?original:original ^ (0x9E3779B97F4A7C15L*n);}
 
 	public static int gold;
 	public static int energy;
@@ -248,7 +251,7 @@ public class Dungeon {
         java.util.ArrayList<Integer> available=new java.util.ArrayList<>();for(int bit:Challenges.MASKS)if((challenges&bit)==0)available.add(bit);
         if(!available.isEmpty())challenges|=available.get(Random.Int(available.size()));
         Mob.clearHeldAllies(); Actor.clear();
-        if(extendedSeed!=null)randomExtendedSeed();else seed=Random.Long();generatedLevels.clear();droppedItems.clear();depth=1;branch=0;
+        if(extendedSeed!=null)randomExtendedSeed();else seed=Random.Long();tarotResets.clear();generatedLevels.clear();droppedItems.clear();depth=1;branch=0;
         RouteGame.beginRun();ContentGame.beginRun();LimitedDrops.reset();Notes.reset();chapters.clear();com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.reset();
         Ghost.Quest.reset();Wandmaker.Quest.reset();Blacksmith.Quest.reset();Imp.Quest.reset();
         Random.pushGenerator(seed+1);SpecialRoom.initForRun();SecretRoom.initForRun();Generator.fullReset();Random.popGenerator();
@@ -258,6 +261,7 @@ public class Dungeon {
     }
     public static void init() {
         infinityCycle=0;
+        tarotResets.clear();
         debugRun = com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.consumeNextRun();
 		MetaGame.beginRun();
 		RouteGame.beginRun();
@@ -358,7 +362,8 @@ public class Dungeon {
 		RouteGame.decorate(level);
 		ContentGame.decorate(level);
 		com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.generate(level);
-		RouteGame.validateLevel(level);
+		com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.decorateSpecial(level);
+        RouteGame.validateLevel(level);
 		
 		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();
 		Statistics.qualifiedForBossChallengeBadge = false;
@@ -379,7 +384,7 @@ public class Dungeon {
 	}
 
 	public static long seedForDepth(int depth, int branch){
-		if (branch >= 2) return RouteGame.seed(seed, depth, branch);
+		if (branch >= 2) return tarotSeed(RouteGame.seed(seed, depth, branch),depth,branch);
 		int lookAhead = depth;
 		lookAhead += 30*branch; //Assumes depth is always 1-30, and branch is always 0 or higher
 
@@ -391,7 +396,7 @@ public class Dungeon {
 			long result = Random.Long();
 
 		Random.popGenerator();
-		return result;
+		return tarotSeed(result,depth,branch);
 	}
 	
 	public static boolean shopOnLevel() {
@@ -445,6 +450,7 @@ public class Dungeon {
 		hero.pos = pos;
         if(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ParadiseLevel){for(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff b:hero.buffs())if(b.type==com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.buffType.NEGATIVE)b.detach();}
 		RouteGame.migrateEntry(level);
+        com.shatteredpixel.shatteredpixeldungeon.levels.JDollarNotePlacement.place(level);
         if (InterlevelScene.mode != InterlevelScene.Mode.CONTINUE
                 && InterlevelScene.mode != InterlevelScene.Mode.RESURRECT
                 && InterlevelScene.mode != InterlevelScene.Mode.RESET) {
@@ -624,6 +630,7 @@ public class Dungeon {
 			bundle.put( LAST_PLAYED, lastPlayed = Game.realTime);
 			bundle.put( CHALLENGES, challenges );
             bundle.put("infinity_cycle",infinityCycle);
+            int[] tarotData=new int[tarotResets.size()*2];int tarotIndex=0;for(var e:tarotResets.entrySet()){tarotData[tarotIndex++]=e.getKey();tarotData[tarotIndex++]=e.getValue();}bundle.put("tarot_resets",tarotData);
 			MetaGame.storeRun(bundle);
             com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.store(bundle);
 			bundle.put( MOBS_TO_CHAMPION, mobsToChampion );
@@ -725,7 +732,8 @@ public class Dungeon {
 		initialVersion = bundle.getInt( INIT_VER );
 		version = bundle.getInt( VERSION );
 
-		seed = bundle.contains( SEED ) ? bundle.getLong( SEED ) : DungeonSeed.randomSeed();
+		tarotResets.clear();if(bundle.contains("tarot_resets")){int[] data=bundle.getIntArray("tarot_resets");for(int i=0;i+1<data.length;i+=2)tarotResets.put(data[i],data[i+1]);}
+        seed = bundle.contains( SEED ) ? bundle.getLong( SEED ) : DungeonSeed.randomSeed();
 		customSeedText = bundle.getString( CUSTOM_SEED );
         restoreExtendedSeed(bundle.getString(EXTENDED_SEED));
         debugRun = bundle.getBoolean("fork_debug_run");
@@ -1070,8 +1078,10 @@ public class Dungeon {
 		if (chars) {
 			for (Char c : Actor.chars()) {
 				if (vis[c.pos]) {
-					passable[c.pos] = false;
-				}
+                    passable[c.pos] = false;
+                }
+                if(c!=ch && c instanceof com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody)
+                    for(int p:((com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody)c).occupied(level))if(vis[p])passable[p]=false;
 			}
 		}
 

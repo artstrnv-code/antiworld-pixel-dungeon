@@ -28,7 +28,7 @@ public class StoneSkull extends Artifact {
         return actions;
     }
     private boolean canInvoke(Hero hero) {
-        return isEquipped(hero) && !cursed && charge > 0 && hero.buff(MagicImmune.class) == null;
+        return isEquipped(hero) && !curseDisablesEffect() && charge > 0 && hero.buff(MagicImmune.class) == null;
     }
     @Override public void execute(Hero hero, String action) {
         super.execute(hero, action);
@@ -47,7 +47,7 @@ public class StoneSkull extends Artifact {
     public static void onHeroDamage(Hero hero, int damage) {
         if (damage <= 0 || !hero.isAlive() || hero.buff(MagicImmune.class) != null) return;
         for (StoneSkull skull : hero.belongings.getAllItems(StoneSkull.class)) {
-            if (skull.isEquipped(hero) && !skull.cursed) skull.absorbDamage(damage);
+            if (skull.isEquipped(hero) && !skull.curseDisablesEffect()) skull.absorbDamage(damage);
         }
     }
     private void absorbDamage(int damage) {

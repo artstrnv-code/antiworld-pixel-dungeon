@@ -74,7 +74,7 @@ public class MasterThievesArmband extends Artifact {
 		if (isEquipped(hero)
 				&& charge > 0
 				&& hero.buff(MagicImmune.class) == null
-				&& !cursed) {
+				&& !curseDisablesEffect()) {
 			actions.add(AC_STEAL);
 		}
 		return actions;
@@ -98,7 +98,7 @@ public class MasterThievesArmband extends Artifact {
 				GLog.i( Messages.get(this, "no_charge") );
 				usesTargeting = false;
 
-			} else if (cursed) {
+			} else if (curseDisablesEffect()) {
 				GLog.w( Messages.get(this, "cursed") );
 				usesTargeting = false;
 
@@ -228,7 +228,7 @@ public class MasterThievesArmband extends Artifact {
 	
 	@Override
 	public void charge(Hero target, float amount) {
-		if (cursed || target.buff(MagicImmune.class) != null) return;
+		if (curseDisablesEffect() || target.buff(MagicImmune.class) != null) return;
 		if (charge < chargeCap) {
 			partialCharge += 0.1f * amount;
 			while (partialCharge >= 1f) {
@@ -255,7 +255,7 @@ public class MasterThievesArmband extends Artifact {
 		String desc = super.desc();
 
 		if ( isEquipped (Dungeon.hero) ){
-			if (cursed){
+			if (curseDisablesEffect()){
 				desc += "\n\n" + Messages.get(this, "desc_cursed");
 			} else {
 				desc += "\n\n" + Messages.get(this, "desc_worn");
@@ -269,7 +269,7 @@ public class MasterThievesArmband extends Artifact {
 
 		@Override
 		public boolean act() {
-			if (cursed && Dungeon.gold > 0 && Random.Int(5) == 0){
+			if (curseDisablesEffect() && Dungeon.gold > 0 && Random.Int(5) == 0){
 				Dungeon.gold--;
 				updateQuickslot();
 			}
@@ -279,7 +279,7 @@ public class MasterThievesArmband extends Artifact {
 		}
 
 		public void gainCharge(float levelPortion) {
-			if (cursed || target.buff(MagicImmune.class) != null) return;
+			if (curseDisablesEffect() || target.buff(MagicImmune.class) != null) return;
 
 			if (charge < chargeCap){
 				//3 charges per hero lvl at +0, scaling to 4.5 per lvl at +10

@@ -44,6 +44,9 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat) {
         if (tile == Terrain.ALCHEMY && com.shatteredpixel.shatteredpixeldungeon.content.Alpha81.greatCauldron(Dungeon.level,pos)) tile=Terrain.EMPTY;
+        if (tile == Terrain.DUSTY_FLOOR) return 290;
+        if (!flat && Dungeon.hero!=null && Dungeon.level.heroFOV!=null && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.fakeWall(pos))
+            return DungeonTileSheet.getRaisedWallTile(Terrain.WALL,pos,Terrain.EMPTY,Terrain.EMPTY,Terrain.EMPTY);
         if (tile == Terrain.ICE) return 256;
         if (tile == Terrain.ICE_BLOCK) return 257;
         if (tile == Terrain.FREEZER) return 258;
@@ -52,6 +55,9 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
         if(tile==Terrain.INDOR_METAL) return 260+forgeFrame;
         if(tile==Terrain.INDOR_DREAM) return 264+forgeFrame;
         if(tile==Terrain.CATACOMB_CRACKED) return 272;
+        if(tile==Terrain.ALIEN_SHELF) return 274;
+        if(tile>=Terrain.SAUCER_GLASS && tile<=Terrain.SAUCER_REMAINS) return 280+tile-Terrain.SAUCER_GLASS;
+        if(tile>=Terrain.ELECTROMEN && tile<=Terrain.ENERGY_REMAINS) return 285+tile-Terrain.ELECTROMEN;
 		int visual = DungeonTileSheet.directVisuals.get(tile, -1);
 		if (visual != -1) {
 			if (visual == DungeonTileSheet.FLOOR_DECO && Dungeon.level instanceof MiningLevel) {

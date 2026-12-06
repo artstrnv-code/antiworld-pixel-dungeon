@@ -21,6 +21,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -380,6 +382,11 @@ public class GameScene extends PixelScene {
 		add( emoicons );
 		
 		add( cellSelector = new CellSelector( tiles ) );
+        // Color cast covers the world, not modal windows or controls, and never intercepts input.
+        cosmoTint = new com.watabou.noosa.ColorBlock(uiCamera.width, uiCamera.height, 0xFFFFFFFF);
+        cosmoTint.camera = uiCamera;
+        cosmoTint.visible = false;
+        add(cosmoTint);
 
 		int uiSize = SPDSettings.interfaceSize();
 
@@ -872,8 +879,25 @@ public class GameScene extends PixelScene {
     public static void focusForge(int cell){Game.runOnRenderThread(()->{if(scene!=null&&Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ForgeBossLevel){scene.forgeFocusCell=cell;scene.forgeFocusTime=1.5f;Camera.main.snapTo(DungeonTilemap.tileCenterToWorld(cell));}});}
 
 
-	@Override
-	public synchronized void update() {
+	private float cosmoClock, cosmoX, cosmoY;
+    private final java.util.ArrayList<ItemSprite> guardianPhantoms=new java.util.ArrayList<>();
+    private boolean guardianMad;
+    private int guardianMadPos=-1;
+    private void updateGuardianMadness() {
+        boolean active=com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.mad(Dungeon.hero);
+        if(active==guardianMad && (!active||guardianMadPos==Dungeon.hero.pos))return;
+        guardianMad=active;guardianMadPos=Dungeon.hero.pos;
+        for(ItemSprite phantom:guardianPhantoms)phantom.killAndErase(); guardianPhantoms.clear();
+        GameScene.updateMap();
+        if(active)for(int c=0;c<Dungeon.level.length();c++)if(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.fakeLoot(c)){
+            ItemSprite phantom=new ItemSprite(ItemSpriteSheet.GOLD);phantom.place(c);heaps.add(phantom);guardianPhantoms.add(phantom);
+        }
+    }
+    private com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock reactorClock;
+    private boolean migratedAlienVictories;
+    private com.watabou.noosa.ColorBlock cosmoTint;
+    @Override
+    public synchronized void update() {
 		lastOffset = null;
 
 		if (updateItemDisplays){
@@ -891,10 +915,22 @@ public class GameScene extends PixelScene {
 		}
 
         super.update();
+        updateGuardianMadness();
+        if(!migratedAlienVictories){migratedAlienVictories=true;com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.migrateAlienVictories();}
         if(forgeFocusTime>0){forgeFocusTime-=Game.elapsed;if(forgeFocusTime>0)Camera.main.snapTo(DungeonTilemap.tileCenterToWorld(forgeFocusCell));else Camera.main.panFollow(hero,3f);}
         boolean unlockWindow=false;
-        for (com.watabou.noosa.Gizmo member:members) if(member instanceof com.shatteredpixel.shatteredpixeldungeon.ui.Window){unlockWindow=true;break;}
-        if(!unlockWindow){String notice=com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.nextNotice();if(notice!=null)show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndUnlockNotice(notice));}
+        for (com.watabou.noosa.Gizmo member:members) if(member instanceof Window && !((Window)member).isPinned()){unlockWindow=true;break;}
+        if(!unlockWindow){String notice=com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.nextNotice();if(notice!=null){show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndUnlockNotice(notice));unlockWindow=true;}}
+        com.shatteredpixel.shatteredpixeldungeon.content.ReactorTime.update(com.badlogic.gdx.Gdx.graphics.getDeltaTime(),unlockWindow);
+        if(com.shatteredpixel.shatteredpixeldungeon.content.ReactorTime.active()){
+            if(reactorClock==null){reactorClock=renderTextBlock(8);reactorClock.camera=uiCamera;add(reactorClock);}
+            reactorClock.visible=true;
+            String clockText=String.format(java.util.Locale.ROOT,"%.1fs",com.shatteredpixel.shatteredpixeldungeon.content.ReactorTime.remaining());
+            if(!clockText.equals(reactorClock.text()))reactorClock.text(clockText);
+            reactorClock.hardlight(com.shatteredpixel.shatteredpixeldungeon.content.ReactorTime.remaining()<2?0xFF8844:0x80DFFF);
+            reactorClock.setPos(uiCamera.width-reactorClock.width()-4,uiCamera.height/2f);
+        }else if(reactorClock!=null)reactorClock.visible=false;
+        if(com.shatteredpixel.shatteredpixeldungeon.content.ReactorTime.glitch()>0){cellSelector.enabled=false;return;}
 
 		if (notifyDelay > 0) notifyDelay -= Game.elapsed;
 
@@ -906,7 +942,7 @@ public class GameScene extends PixelScene {
             water.offsetTo( phase==1?0:(float)Math.sin(waterOfs*.25f)*phase, waterOfs );
 			waterOfs = water.offsetY(); //re-assign to account for auto adjust
             if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CityOfTearsLevel)
-                for(com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap tile:new java.util.ArrayList<>(Dungeon.level.customTiles))if(tile instanceof com.shatteredpixel.shatteredpixeldungeon.tiles.TearsSurface)((com.shatteredpixel.shatteredpixeldungeon.tiles.TearsSurface)tile).animate(Game.elapsed);
+                for(com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap tile:new java.util.ArrayList<>(Dungeon.level.customTiles))if(tile instanceof com.shatteredpixel.shatteredpixeldungeon.tiles.TearsSurface)((com.shatteredpixel.shatteredpixeldungeon.tiles.TearsSurface)tile).animate(Game.elapsed);else if(tile instanceof com.shatteredpixel.shatteredpixeldungeon.tiles.CrownSurface)((com.shatteredpixel.shatteredpixeldungeon.tiles.CrownSurface)tile).animate(Game.elapsed);
 		}
 
 		if (!Actor.processing() && Dungeon.hero.isAlive()) {
@@ -984,7 +1020,7 @@ public class GameScene extends PixelScene {
 	@Override
 	public synchronized Gizmo erase (Gizmo g) {
 		Gizmo result = super.erase(g);
-		if (result instanceof Window){
+		if (result instanceof Window && !((Window)result).isPinned()){
 			lastOffset = ((Window) result).getOffset();
 		}
 		return result;
@@ -1110,7 +1146,7 @@ public class GameScene extends PixelScene {
 	
 	private synchronized void addMobSprite( Mob mob ) {
 		CharSprite sprite = mob.sprite();
-		sprite.visible = sprite.visibleOutOfFFOV || Dungeon.level.heroFOV[mob.pos];
+		sprite.visible = sprite.visibleOutOfFFOV || (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody?((com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody)mob).visible(Dungeon.level,Dungeon.level.heroFOV):Dungeon.level.heroFOV[mob.pos]);
 		mobs.add( sprite );
 		sprite.link( mob );
 		sortMobSprites();
@@ -1258,7 +1294,7 @@ public class GameScene extends PixelScene {
 	}
 
 	public static TargetedCell targetedCell(int pos, int color, float delay){
-		return targetedCell(pos, delay);
+		TargetedCell cell=targetedCell(pos,delay);if(cell!=null){cell.markerColor=color;cell.hardlight(color);}return cell;
 	}
 
 	public static TargetedCell targetedCell(int pos, float delay){
@@ -1267,11 +1303,12 @@ public class GameScene extends PixelScene {
 			synchronized (TargetedCell.cells) {
 				if (TargetedCell.cells.containsKey(pos)) {
 					cell = TargetedCell.cells.get(pos);
-					cell.reset(pos, Actor.now()+delay);
+					cell.markerColor=0xFF0000;cell.reset(pos, Actor.now()+delay);
 					return cell;
 				}
 			}
 			cell = (TargetedCell) scene.targetedCells.recycle(TargetedCell.class);
+            cell.markerColor=0xFF0000;
 			cell.reset(pos, Actor.now()+delay);
 			return cell;
 		} else {
@@ -1463,7 +1500,7 @@ public class GameScene extends PixelScene {
 			if (scene.inventory != null && scene.inventory.visible){
 				Point offsetToInherit = null;
 				for (Gizmo g : scene.members){
-					if (g instanceof Window) offsetToInherit = ((Window) g).getOffset();
+					if (g instanceof Window && !((Window)g).isPinned()) offsetToInherit = ((Window) g).getOffset();
 				}
 				if (lastOffset != null) {
 					offsetToInherit = lastOffset;
@@ -1478,11 +1515,20 @@ public class GameScene extends PixelScene {
 		}
 	}
 
-	public static boolean showingWindow(){
+	/** Reapply hit-test priority in the same order as visible window stacking. */
+    public static void refreshWindowPointerOrder(){
+        if (scene != null){
+            for (Gizmo g : scene.members){
+                if (g instanceof Window) ((Window)g).prioritizePointerTree();
+            }
+        }
+    }
+
+    public static boolean showingWindow(){
 		if (scene == null) return false;
 
 		for (Gizmo g : scene.members){
-			if (g instanceof Window) return true;
+			if (g instanceof Window && !((Window)g).isPinned()) return true;
 		}
 
 		return false;
@@ -1551,7 +1597,7 @@ public class GameScene extends PixelScene {
 		if (scene != null) {
 			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
 				if (mob.sprite != null) {
-					mob.sprite.visible = mob.sprite.visibleOutOfFFOV || Dungeon.level.heroFOV[mob.pos];
+					mob.sprite.visible = mob.sprite.visibleOutOfFFOV || (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody?((com.shatteredpixel.shatteredpixeldungeon.actors.MultiCellBody)mob).visible(Dungeon.level,Dungeon.level.heroFOV):Dungeon.level.heroFOV[mob.pos]);
                     if(Dungeon.level.heroFOV[mob.pos]&&!Dungeon.debugRun)Bestiary.setSeen(mob.getClass());
 				}
 				if (mob instanceof Ghoul){

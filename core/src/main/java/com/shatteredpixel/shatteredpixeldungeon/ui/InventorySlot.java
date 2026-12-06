@@ -21,6 +21,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
@@ -71,6 +73,9 @@ public class InventorySlot extends ItemSlot {
 	public void item( Item item ) {
 
 		super.item( item );
+        // Display a false item icon, retaining the actual slot object and click handler.
+        if (item!=null && Dungeon.hero!=null && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.mad(Dungeon.hero))
+            sprite.view(ItemSpriteSheet.POTION_CRIMSON, null);
 
 		bg.visible = !(item instanceof Gold || item instanceof Bag);
 

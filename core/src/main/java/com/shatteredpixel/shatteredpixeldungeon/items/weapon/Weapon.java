@@ -386,7 +386,7 @@ abstract public class Weapon extends KindOfWeapon {
 			if (enchantment == null){
 				enchant(Enchantment.random());
 			}
-		} else if (enchantment != null) {
+		} else if (enchantment != null && !sanctified()) {
 			//chance to lose harden buff is 10/20/40/80/100% when upgrading from +6/7/8/9/10
 			if (enchantHardened){
 				if (level() >= 6 && Random.Float(10) < Math.pow(2, level()-6)){
@@ -408,7 +408,7 @@ abstract public class Weapon extends KindOfWeapon {
 			}
 		}
 		
-		if(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.preserve(this))cursed = false;
+		if(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.preserve(this))setCursed(false);
 
 		return super.upgrade();
 	}
@@ -447,7 +447,7 @@ abstract public class Weapon extends KindOfWeapon {
 			float effectRoll = Random.Float();
 			if (effectRoll < 0.3f * ParchmentScrap.curseChanceMultiplier()) {
 				enchant(Enchantment.randomCurse());
-				cursed = true;
+				setCursed(true);
 			} else if (effectRoll >= 1f - (0.1f * ParchmentScrap.enchantChanceMultiplier())){
 				enchant();
 			}
@@ -458,6 +458,8 @@ abstract public class Weapon extends KindOfWeapon {
 	}
 	
 	public Weapon enchant( Enchantment ench ) {
+        if(sanctified() && (ench==null || ench.curse()))return this;
+        if(corrupted() && hasCurseEnchant() && (ench==null||!ench.curse()))return this;
 		if (ench == null || !ench.curse()) curseInfusionBonus = false;
 		enchantment = ench;
 		updateQuickslot();

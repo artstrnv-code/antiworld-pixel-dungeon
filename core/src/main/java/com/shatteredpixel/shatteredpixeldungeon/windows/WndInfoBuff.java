@@ -53,5 +53,6 @@ public class WndInfoBuff extends Window {
 		add( txtInfo );
 
 		resize( WIDTH, (int)txtInfo.bottom() + 2 );
+        enableFloating(titlebar.width(), Math.min(16, titlebar.height()));
 	}
 }

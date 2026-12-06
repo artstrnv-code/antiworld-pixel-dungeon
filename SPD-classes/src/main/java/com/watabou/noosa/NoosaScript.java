@@ -68,8 +68,11 @@ public class NoosaScript extends Script {
 		
 		super.use();
 		
+		// External renderers (e.g. SpriteBatch) can unbind our index buffer.
+		Quad.bindIndices();
 		aXY.enable();
 		aUV.enable();
+		resetCamera();
 		
 	}
 
