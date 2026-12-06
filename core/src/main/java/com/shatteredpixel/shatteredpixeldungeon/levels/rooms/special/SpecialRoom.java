@@ -82,7 +82,8 @@ public abstract class SpecialRoom extends Room {
 	//9 special rooms which give equipment more often than consumables (or as often as)
 	private static final ArrayList<Class<? extends SpecialRoom>> EQUIP_SPECIALS = new ArrayList<>( Arrays.asList(
 			WeakFloorRoom.class, CryptRoom.class, PoolRoom.class, ArmoryRoom.class, SentryRoom.class,
-			StatueRoom.class, CrystalVaultRoom.class, CrystalChoiceRoom.class, SacrificeRoom.class
+			StatueRoom.class, CrystalVaultRoom.class, CrystalChoiceRoom.class, SacrificeRoom.class,
+            StoneBarrierRoom.class
 	));
 
 	//10 special rooms which give consumables more often than equipment
@@ -90,7 +91,7 @@ public abstract class SpecialRoom extends Room {
 	private static final ArrayList<Class<? extends SpecialRoom>> CONSUMABLE_SPECIALS = new ArrayList<>( Arrays.asList(
 			RunestoneRoom.class, GardenRoom.class, LibraryRoom.class, StorageRoom.class,
 			TreasuryRoom.class, MagicWellRoom.class, ToxicGasRoom.class, MagicalFireRoom.class,
-			TrapsRoom.class, CrystalPathRoom.class
+			TrapsRoom.class, CrystalPathRoom.class, MinedPassageRoom.class, AttractionPortalRoom.class
 	) );
 
 	//only one special that uses crystal keys per floor
@@ -129,7 +130,12 @@ public abstract class SpecialRoom extends Room {
 	}
 	
 	public static void initForFloor(){
-		floorSpecials = (ArrayList<Class<?extends Room>>) runSpecials.clone();
+        // Extend the saved rotation once, without resetting its existing order.
+        for (Class<? extends Room> type : Arrays.<Class<? extends Room>>asList(
+                MinedPassageRoom.class, StoneBarrierRoom.class, AttractionPortalRoom.class)) {
+            if (!runSpecials.contains(type)) runSpecials.add(type);
+        }
+        floorSpecials = (ArrayList<Class<?extends Room>>) runSpecials.clone();
 		
 		//laboratory rooms spawn on floor 3 or 4 each chapter
 		if (Dungeon.labRoomNeeded()){

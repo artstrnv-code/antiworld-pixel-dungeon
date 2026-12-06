@@ -37,9 +37,9 @@ public class Challenges {
 	public static final int CHAMPION_ENEMIES	= 128;
 	public static final int STRONGER_BOSSES 	= 256;
 
-	public static final int FLOODED = 512, TANGLED = 1024;
-	public static final int MAX_VALUE           = 2047;
-	public static final int MAX_CHALS           = 11;
+	public static final int FLOODED = 512, TANGLED = 1024, TEMPORAL_ANOMALY = 2048, PROGRAMMING = 4096;
+	public static final int MAX_VALUE           = 8191;
+	public static final int MAX_CHALS           = 13;
 
 	public static final String[] NAME_IDS = {
 			"champion_enemies",
@@ -50,11 +50,11 @@ public class Challenges {
 			"no_herbalism",
 			"swarm_intelligence",
 			"darkness",
-			"no_scrolls", "flooded", "tangled"
+			"no_scrolls", "flooded", "tangled", "temporal_anomaly", "programming"
 	};
 
 	public static final int[] MASKS = {
-			CHAMPION_ENEMIES, STRONGER_BOSSES, NO_FOOD, NO_ARMOR, NO_HEALING, NO_HERBALISM, SWARM_INTELLIGENCE, DARKNESS, NO_SCROLLS, FLOODED, TANGLED
+			CHAMPION_ENEMIES, STRONGER_BOSSES, NO_FOOD, NO_ARMOR, NO_HEALING, NO_HERBALISM, SWARM_INTELLIGENCE, DARKNESS, NO_SCROLLS, FLOODED, TANGLED, TEMPORAL_ANOMALY, PROGRAMMING
 	};
 
 	public static int activeChallenges(){

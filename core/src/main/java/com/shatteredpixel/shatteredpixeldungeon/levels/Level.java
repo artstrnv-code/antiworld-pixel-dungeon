@@ -313,6 +313,9 @@ public abstract class Level implements Bundlable {
 			width = height = length = 0;
 
 			transitions = new ArrayList<>();
+            regionalSpecials.clear();
+            regionalStructure=null;
+            regionalSupplyTypes.clear();
 
 			mobs = new HashSet<>();
 			heaps = new SparseArray<>();
@@ -386,10 +389,22 @@ public abstract class Level implements Bundlable {
 	}
 	
     public boolean jdollarPagePlaced;
+    com.shatteredpixel.shatteredpixeldungeon.levels.builders.RegionalBuilder.Layout regionalStructure;
+    final java.util.HashMap<Integer,Class<? extends Item>> regionalSupplyTypes=new java.util.HashMap<>();
+    public final java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom> regionalSpecials = new java.util.ArrayList<>();
+    public boolean isRegionalSpecial(int c) {
+        if(c<0||c>=length()||regionalSpecials.isEmpty())return false;
+        for(com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom room:regionalSpecials)
+            if(room.inside(cellToPoint(c)))return true;
+        return false;
+    }
 
     @Override
     public void restoreFromBundle( Bundle bundle ) {
         jdollarPagePlaced=bundle.getBoolean("jdollar_page_placed");
+        regionalSpecials.clear();
+        if(bundle.contains("regional_specials")) for(Bundlable room:bundle.getCollection("regional_specials"))
+            if(room instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom)regionalSpecials.add((com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom)room);
 
 		version = bundle.getInt( VERSION );
 		
@@ -506,6 +521,7 @@ public abstract class Level implements Bundlable {
 	@Override
 	public void storeInBundle( Bundle bundle ) {
         bundle.put("jdollar_page_placed",jdollarPagePlaced);
+        bundle.put("regional_specials",regionalSpecials);
 		bundle.put( VERSION, Game.versionCode );
 		bundle.put( WIDTH, width );
 		bundle.put( HEIGHT, height );
@@ -837,6 +853,7 @@ public abstract class Level implements Bundlable {
 
 		} while ((Dungeon.level == this && heroFOV[cell])
 				|| !passable[cell]
+                || isRegionalSpecial(cell)
 				|| (Char.hasProp(ch, Char.Property.LARGE) && !openSpace[cell])
 				|| Actor.findChar( cell ) != null);
 		return cell;
@@ -847,6 +864,7 @@ public abstract class Level implements Bundlable {
 		do {
 			cell = Random.Int( length() );
 		} while (!passable[cell]
+                || isRegionalSpecial(cell)
 				|| (Char.hasProp(ch, Char.Property.LARGE) && !openSpace[cell]));
 		return cell;
 	}
@@ -1628,6 +1646,8 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public String tileName( int tile ) {
+        if (tile == Terrain.ATTRACTION_RUNE) return Messages.get(Level.class, "attraction_rune_name");
+        if (tile == Terrain.CATACOMB_CRACKED) return Messages.get(CatacombLevel.class, "cracked_name");
         if (tile == Terrain.DUSTY_FLOOR) return Messages.get(Level.class, "dusty_floor_name");
         if (tile == Terrain.ICE) return Messages.get(Level.class, "ice_name");
         if (tile == Terrain.ICE_BLOCK) return Messages.get(Level.class, "ice_block_name");
@@ -1699,6 +1719,8 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public String tileDesc( int tile ) {
+        if (tile == Terrain.ATTRACTION_RUNE) return Messages.get(Level.class, "attraction_rune_desc");
+        if (tile == Terrain.CATACOMB_CRACKED) return Messages.get(CatacombLevel.class, "cracked_desc");
         if (tile == Terrain.DUSTY_FLOOR) return Messages.get(Level.class, "dusty_floor_desc");
         if (tile == Terrain.ICE) return Messages.get(Level.class, "ice_desc");
         if (tile == Terrain.ICE_BLOCK) return Messages.get(Level.class, "ice_block_desc");

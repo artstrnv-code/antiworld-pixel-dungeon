@@ -52,6 +52,6 @@ public final class JpmWindowLibrary {
         m.put("input.get",a->{arity(a,1,1);Control c=control(a.get(0));if(c.kind!=Kind.INPUT)throw new IllegalArgumentException("Not an input");return c.value();});
         m.put("input.set",a->{arity(a,2,2);Control c=control(a.get(0));c.input(text(a.get(1),1024));return c.id;});
         m.put("event.eval",a->{arity(a,2,2);Control c=control(a.get(0));if(c.kind!=Kind.BUTTON||!(a.get(1) instanceof JpmInterpreter.Deferred))throw new IllegalArgumentException("Expected button and callback");c.action=(JpmInterpreter.Deferred)a.get(1);return c.id;});
-        registry.registerHash("000a81d0e91b02c06dbe9bf6a9f1c511be53bb19db077d1861f1c8b0aa77aa5e8f74777a96244bb00412c03fb801a94beced95623323be35b5c5d19e055e21ef",m);
+        registry.registerHash(JpmFragmentBook.hash("library:window"),m);
     }
 }

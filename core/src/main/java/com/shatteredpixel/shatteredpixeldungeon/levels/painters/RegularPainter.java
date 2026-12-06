@@ -364,7 +364,7 @@ public abstract class RegularPainter extends Painter {
 	}
 	
 	protected void paintWater( Level l, ArrayList<Room> rooms ){
-		boolean[] lake = Patch.generate( l.width(), l.height(), waterFill, waterSmoothness, true );
+		boolean[] lake = Patch.generate( l.width(), l.height(), Math.min(1f,waterFill*com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.water()), waterSmoothness, true );
 		
 		if (!rooms.isEmpty()){
 			for (Room r : rooms){

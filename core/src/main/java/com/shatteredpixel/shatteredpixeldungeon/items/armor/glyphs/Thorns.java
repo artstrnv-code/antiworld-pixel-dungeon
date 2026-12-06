@@ -43,7 +43,7 @@ public class Thorns extends Armor.Glyph {
 		float procChance = (level+2f)/(level+12f) * procChanceMultiplier(defender);
 		if ( attacker.alignment != defender.alignment && Random.Float() < procChance ) {
 
-			float powerMulti = Math.max(1f, procChance);
+			float powerMulti = Math.max(1f, procChance)*(armor.worldThorns?1.5f:1f);
 
 			Buff.affect( attacker, Bleeding.class).set( Math.round((4 + level)*powerMulti) );
 

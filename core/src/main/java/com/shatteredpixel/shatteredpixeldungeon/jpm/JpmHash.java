@@ -11,11 +11,15 @@ public final class JpmHash {
     public static String normalize(String text){String s=text.replaceAll("\\s", "").toLowerCase(Locale.ROOT);if(!s.matches("(?:[0-9a-f]{2}){4,32}"))throw new IllegalArgumentException("Invalid magic address");return s;}
     public static String address(String text){String s=normalize(text);byte[] a=new byte[s.length()/2];for(int i=0;i<a.length;i++)a[i]=(byte)Integer.parseInt(s.substring(i*2,i*2+2),16);return hex(digest(a));}
     public static String hex(byte[] a){StringBuilder s=new StringBuilder();for(byte b:a){s.append("0123456789abcdef".charAt((b>>>4)&15));s.append("0123456789abcdef".charAt(b&15));}return s.toString();}
-    public static byte[] digest(byte[] input){
+    public static byte[] digest(byte[] input){return sha3(input,64);}
+    /** Portable fallback for devices without a SHA3 JCA provider. */
+    public static byte[] sha3(byte[] input,int bytes){
+        if(bytes!=32&&bytes!=64)throw new IllegalArgumentException("Unsupported SHA3 length");
+        int rate=200-2*bytes;
         long[] a=new long[25];int p=0;
-        while(input.length-p>=72){for(int i=0;i<72;i++)a[i/8]^=(input[p+i]&255L)<<(8*(i%8));permute(a);p+=72;}
-        int n=input.length-p;for(int i=0;i<n;i++)a[i/8]^=(input[p+i]&255L)<<(8*(i%8));a[n/8]^=6L<<(8*(n%8));a[8]^=0x8000000000000000L;permute(a);
-        byte[] out=new byte[64];for(int i=0;i<64;i++)out[i]=(byte)(a[i/8]>>>(8*(i%8)));return out;
+        while(input.length-p>=rate){for(int i=0;i<rate;i++)a[i/8]^=(input[p+i]&255L)<<(8*(i%8));permute(a);p+=rate;}
+        int n=input.length-p;for(int i=0;i<n;i++)a[i/8]^=(input[p+i]&255L)<<(8*(i%8));a[n/8]^=6L<<(8*(n%8));a[rate/8-1]^=0x8000000000000000L;permute(a);
+        byte[] out=new byte[bytes];for(int i=0;i<bytes;i++)out[i]=(byte)(a[i/8]>>>(8*(i%8)));return out;
     }
     private static void permute(long[] a){long[] b=new long[25],c=new long[5],d=new long[5];for(long rc:RC){
         for(int x=0;x<5;x++)c[x]=a[x]^a[x+5]^a[x+10]^a[x+15]^a[x+20];

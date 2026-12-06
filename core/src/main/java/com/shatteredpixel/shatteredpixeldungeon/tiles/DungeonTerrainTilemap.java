@@ -45,6 +45,7 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 	protected int getTileVisual(int pos, int tile, boolean flat) {
         if (tile == Terrain.ALCHEMY && com.shatteredpixel.shatteredpixeldungeon.content.Alpha81.greatCauldron(Dungeon.level,pos)) tile=Terrain.EMPTY;
         if (tile == Terrain.DUSTY_FLOOR) return 290;
+        if (tile == Terrain.ATTRACTION_RUNE) return 291;
         if (!flat && Dungeon.hero!=null && Dungeon.level.heroFOV!=null && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.fakeWall(pos))
             return DungeonTileSheet.getRaisedWallTile(Terrain.WALL,pos,Terrain.EMPTY,Terrain.EMPTY,Terrain.EMPTY);
         if (tile == Terrain.ICE) return 256;

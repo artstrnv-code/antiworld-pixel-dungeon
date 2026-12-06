@@ -17,8 +17,8 @@ public final class DangerMask {
     }
 
     public void mark(int cell) {
-        // A deliberate destination is never prohibited by this overlay.
-        if (contains(cell) && cell != goal) blocked[cell] = true;
+        // Record actual danger even at the destination; routing decides whether to allow it.
+        if (contains(cell)) blocked[cell] = true;
     }
 
     public void radius(int center, int range) {
@@ -39,11 +39,14 @@ public final class DangerMask {
         if (distance > 1) radius(center, 1);
     }
 
+    /** Snapshot including danger at the destination, for the escape/override policy. */
+    public boolean[] hazards() { return blocked.clone(); }
+
     public boolean[] apply(boolean[] original) {
         if (original.length != blocked.length) throw new IllegalArgumentException("map size mismatch");
         boolean[] result = original.clone();
         for (int cell = 0; cell < result.length; cell++) {
-            if (blocked[cell]) result[cell] = false;
+            if (blocked[cell] && cell != goal) result[cell] = false;
         }
         return result;
     }

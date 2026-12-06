@@ -95,6 +95,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalSpire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DwarfKing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollGeomancer;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Necromancer;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Tengu;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.MirrorImage;
@@ -390,6 +391,7 @@ public abstract class Char extends Actor {
 			return false;
 
 		} else if (hit( this, enemy, accMulti, false )) {
+        if(this==Dungeon.hero&&enemy instanceof Mob)com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.joeDamage((Mob)enemy,1,this);
 			
 			int dr = Math.round(enemy.drRoll() * AscensionChallenge.statModifier(enemy) * DifficultyAPI.factor(enemy));
 			

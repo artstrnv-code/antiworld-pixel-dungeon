@@ -14,34 +14,48 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.watabou.noosa.audio.Music;
 import com.watabou.utils.*;
 import java.util.ArrayList;
+import com.shatteredpixel.shatteredpixeldungeon.levels.builders.RegionalBuilder;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.RegionalRooms;
 /** City blocks surround a connected street grid; sealed reward rooms are never mandatory. */
 public class SaucerLevel extends Level {
     static final int SIZE=35;
     private final ArrayList<Integer> rewards=new ArrayList<>();
     public boolean arenaFloor(){return false;}
     protected int c(int x,int y){return x+y*width();}
-    @Override protected boolean build(){feeling=Feeling.NONE;setSize(SIZE,SIZE);rewards.clear();
+    @Override protected boolean build(){feeling=Feeling.NONE;setSize(SIZE,SIZE);rewards.clear();int in=c(2,32),out=c(32,2);
         if(arenaFloor()){for(int y=2;y<33;y++)for(int x=2;x<33;x++)map[c(x,y)]=Terrain.EMPTY;}
         else {
-            for(int y=2;y<33;y++)for(int x=2;x<33;x++)if(x%10<=2||y%10<=2)map[c(x,y)]=Terrain.EMPTY;
-            for(int by=3;by<=23;by+=10)for(int bx=3;bx<=23;bx+=10){
-                for(int y=by+1;y<=by+6;y++)for(int x=bx+1;x<=bx+6;x++)map[c(x,y)]=Terrain.EMPTY;
-                int door=c(bx,by+3);boolean sealed=(bx==3&&by==3)||Random.Int(3)==0;map[door]=sealed?(Random.Int(2)==0?Terrain.SAUCER_GLASS:Terrain.SAUCER_METAL):Terrain.EMPTY;
-                if(sealed)rewards.add(c(bx+4,by+4));
-                else {map[c(bx+6,by+1)]=Terrain.SAUCER_PANEL;map[c(bx+5,by+6)]=Terrain.SAUCER_GARDEN;map[c(bx+2,by+2)]=Terrain.SAUCER_REMAINS;}
+            RegionalBuilder.Layout layout=RegionalGeneration.build(this,RegionalBuilder.Profile.SAUCER,Terrain.EMPTY);
+            in=layout.entry;out=layout.exit;
+            for(RegionalBuilder.Chamber room:layout.rooms){
+                RegionalGeneration.fixture(this,layout,c(room.x+1,room.y+1),Terrain.SAUCER_PANEL);
+                RegionalGeneration.fixture(this,layout,c(room.x+room.w-2,room.y+1),Terrain.SAUCER_GARDEN);
+                RegionalGeneration.fixture(this,layout,c(room.x+1,room.y+room.h-2),Terrain.SAUCER_REMAINS);
             }
+            // Optional sealed rooms are annexes, never part of the connected main route.
+            for(int i=0,n=Random.IntRange(1,2);i<n;i++){
+                RegionalBuilder.Annex annex=layout.annex(8,Random::Int);if(annex==null)break;
+                RegionalBuilder.Chamber b=annex.bounds;
+                for(int y=b.y+1;y<b.y+b.h-1;y++)for(int x=b.x+1;x<b.x+b.w-1;x++)map[c(x,y)]=Terrain.EMPTY;
+                map[annex.door]=Random.Int(2)==0?Terrain.SAUCER_GLASS:Terrain.SAUCER_METAL;
+                rewards.add(b.center(width()));
+                // Keep random teleport, monsters and ordinary loot out of sealed vaults.
+                RegionalRooms.reserve(this,annex);
+            }
+            DungeonStructure.populate(this,layout);
         }
-        int in=c(2,32),out=exit();map[in]=Terrain.ENTRANCE;map[out]=Terrain.EXIT;
+        map[in]=Terrain.ENTRANCE;map[out]=Terrain.EXIT;
         LevelTransition t=new LevelTransition(this,in,LevelTransition.Type.REGULAR_ENTRANCE);transitions.add(t);RouteGame.bind(this,t,"alien.up."+(Dungeon.depth+5));RouteGame.anchor(t,"entry");
         RouteGame.anchor(RouteGame.place(this,out,arenaFloor()?"saucer.exit":"alien.down."+(Dungeon.depth+5)),"exit");return true;
     }
-    @Override public int exit(){return c(32,2);}
-    private int free(){ArrayList<Integer> cells=new ArrayList<>();for(int p=0;p<length();p++)if(insideMap(p)&&map[p]==Terrain.EMPTY&&findMob(p)==null&&heaps.get(p)==null&&plants.get(p)==null&&getTransition(p)==null&&distance(p,entrance())>3&&((p%width())%10<=2||(p/width())%10<=2))cells.add(p);return cells.isEmpty()?-1:Random.element(cells);}
+    @Override public int exit(){return arenaFloor()?c(32,2):RegionalGeneration.exit(this,c(32,2));}
+    private int free(){ArrayList<Integer> cells=new ArrayList<>();for(int p=0;p<length();p++)if(RegionalGeneration.ordinary(this,p)&&map[p]==Terrain.EMPTY&&findMob(p)==null&&heaps.get(p)==null&&plants.get(p)==null&&getTransition(p)==null&&distance(p,entrance())>3)cells.add(p);return cells.isEmpty()?-1:Random.element(cells);}
     @Override public Mob createMob(){switch(Random.Int(5)){case 0:return new SaucerMobs.Crawler();case 1:return new SaucerMobs.Jumper();case 2:return new SaucerMobs.Spitter();case 3:return new SaucerMobs.Builder();default:return new SaucerMobs.Vendor();}}
-    @Override protected void createMobs(){if(arenaFloor()){Mob boss=new SaucerMobs.Commander();boss.pos=c(17,5);mobs.add(boss);}else for(int i=0;i<8;i++){int p=free();if(p>=0){Mob m=createMob();m.pos=p;mobs.add(m);}}}
+    @Override protected void createMobs(){if(arenaFloor()){Mob boss=new SaucerMobs.Commander();boss.pos=c(17,5);mobs.add(boss);}else for(int i=0;i<RegionalGeneration.population(this,8,300);i++){int p=free();if(p>=0){Mob m=createMob();m.pos=p;mobs.add(m);}}}
     @Override protected void createItems(){if(!arenaFloor()){
         for(int p:rewards)drop(Generator.randomUsingDefaults(),p);
-        for(int i=0;i<10;i++){int p=free();if(p>=0)drop(new Bomb(),p);}
+        // Ten bombs, grouped in four supply caches rather than ten separate heaps.
+        for(int i=0;i<4;i++){int p=free();if(p>=0)drop(new Bomb().quantity(i<2?3:2),p);}
         for(int i=0;i<4;i++){int p=free();if(p>=0){PlantAt(i,p);}}
         for(int i=0;i<4;i++){int p=free();if(p>=0)drop(i%2==0?new SaucerPlants.Cosmo.Seed():new SaucerPlants.Light.Seed(),p);}}
         for(Item i:itemsToSpawn){int p=free();if(p>=0)drop(i,p);}itemsToSpawn.clear();}

@@ -40,12 +40,13 @@ public class MobSprite extends CharSprite {
 		super.update();
 	}
 	
-    private com.watabou.noosa.Image crownGhostMarker, crownThornMarker;
+    private com.watabou.noosa.Image crownGhostMarker, crownThornMarker, joeMarker;
     @Override public void draw(){
         float oldAlpha=am;
         if(ch!=null&&ch.isAlive()&&com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.spectral(ch))am*=.55f;
         super.draw();am=oldAlpha;
         if(ch==null||!ch.isAlive()||!visible)return;
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.isJoe(ch)){if(joeMarker==null)joeMarker=new com.watabou.noosa.Image("effects/joe_marker.png");joeMarker.camera=camera();joeMarker.x=x+(width-16)/2;joeMarker.y=y-8;joeMarker.draw();}
         if(ch.buff(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.SpectralEnemy.class)!=null){
             if(crownGhostMarker==null)crownGhostMarker=new com.watabou.noosa.Image("effects/apd32_ghost_marker.png");
             crownGhostMarker.camera=camera();crownGhostMarker.x=x+(width-16)/2;crownGhostMarker.y=y-10;crownGhostMarker.draw();
@@ -55,7 +56,7 @@ public class MobSprite extends CharSprite {
             crownThornMarker.frame(((int)(Game.timeTotal*3)%2)*16,0,16,16);crownThornMarker.camera=camera();crownThornMarker.x=x+(width-16)/2;crownThornMarker.y=y+height-16;crownThornMarker.draw();
         }
     }
-    @Override public void destroy(){if(crownGhostMarker!=null)crownGhostMarker.destroy();if(crownThornMarker!=null)crownThornMarker.destroy();super.destroy();}
+    @Override public void destroy(){if(joeMarker!=null)joeMarker.destroy();if(crownGhostMarker!=null)crownGhostMarker.destroy();if(crownThornMarker!=null)crownThornMarker.destroy();super.destroy();}
 
 	@Override
 	public void onComplete( Animation anim ) {

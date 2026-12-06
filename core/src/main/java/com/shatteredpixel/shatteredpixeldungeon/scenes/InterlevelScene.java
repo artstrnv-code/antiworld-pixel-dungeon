@@ -672,7 +672,8 @@ public class InterlevelScene extends PixelScene {
 			} else {
 				Mob.holdAllies(Dungeon.level);
 			}
-			Dungeon.saveAll();
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.depart(curTransition.destDepth,curTransition.destBranch);
+            Dungeon.saveAll();
 
 			Level level;
 			Dungeon.depth = curTransition.destDepth;
@@ -700,7 +701,8 @@ public class InterlevelScene extends PixelScene {
 		Mob.holdAllies( Dungeon.level );
 		
 		Buff.affect( Dungeon.hero, Chasm.Falling.class );
-		Dungeon.saveAll();
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.depart(RouteGame.localFall()?Dungeon.depth:Dungeon.depth+1,Dungeon.branch);
+        Dungeon.saveAll();
 
 		Level level;
 		if (!RouteGame.localFall()) Dungeon.depth++;
@@ -719,7 +721,8 @@ public class InterlevelScene extends PixelScene {
 		} else {
 			Mob.holdAllies(Dungeon.level);
 		}
-		Dungeon.saveAll();
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.depart(curTransition.destDepth,curTransition.destBranch);
+        Dungeon.saveAll();
 
 		Level level;
 		Dungeon.depth = curTransition.destDepth;
@@ -739,7 +742,8 @@ public class InterlevelScene extends PixelScene {
 	
 	private void returnTo() throws IOException {
 		Mob.holdAllies( Dungeon.level );
-		Dungeon.saveAll();
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.depart(returnDepth,returnBranch);
+        Dungeon.saveAll();
 
 		Level level;
 		Dungeon.depth = returnDepth;

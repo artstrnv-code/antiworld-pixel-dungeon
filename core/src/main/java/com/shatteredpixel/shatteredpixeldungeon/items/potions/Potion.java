@@ -161,6 +161,7 @@ public class Potion extends Item {
 	protected static ItemStatusHandler<Potion> handler;
 	
 	protected String color;
+    public String jdollarColor(){return color==null?"":color;}
 
 	//affects how strongly on-potion talents trigger from this potion
 	protected float talentFactor = 1;
@@ -348,6 +349,7 @@ public class Potion extends Item {
 	
 	@Override
 	protected void onThrow( int cell ) {
+        if(this instanceof PotionOfHealing && Dungeon.level.findMob(cell) instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WoundedWarrior){((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WoundedWarrior)Dungeon.level.findMob(cell)).healFromPotion();identify();}
 		if (Dungeon.level.map[cell] == Terrain.WELL || Dungeon.level.pit[cell]) {
 			
 			super.onThrow( cell );

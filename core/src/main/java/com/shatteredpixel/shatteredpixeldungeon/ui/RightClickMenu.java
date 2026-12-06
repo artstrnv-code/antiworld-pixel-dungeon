@@ -126,7 +126,8 @@ public class RightClickMenu extends Component {
 						GameScene.nextWndOffset(childOffset);
 					}
 					if (item != null){
-						item.execute(Dungeon.hero, options[finalI]);
+						if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.itemAllowed(item))return;
+                        item.execute(Dungeon.hero, options[finalI]);
 
 						if (options[finalI].equals(item.defaultAction()) && item.usesTargeting){
 							InventoryPane.useTargeting();

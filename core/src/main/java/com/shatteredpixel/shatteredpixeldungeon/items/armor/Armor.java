@@ -115,6 +115,7 @@ public class Armor extends EquipableItem {
 	
 	public Glyph glyph;
 	public boolean glyphHardened = false;
+    public boolean worldThorns;
 	public boolean curseInfusionBonus = false;
 	public boolean masteryPotionBonus = false;
 	
@@ -146,6 +147,7 @@ public class Armor extends EquipableItem {
 		bundle.put( AVAILABLE_USES, availableUsesToID );
 		bundle.put( GLYPH, glyph );
 		bundle.put( GLYPH_HARDENED, glyphHardened );
+        bundle.put("world_thorns",worldThorns);
 		bundle.put( CURSE_INFUSION_BONUS, curseInfusionBonus );
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
 		bundle.put( SEAL, seal);
@@ -159,6 +161,7 @@ public class Armor extends EquipableItem {
 		availableUsesToID = bundle.getInt( AVAILABLE_USES );
 		inscribe((Glyph) bundle.get(GLYPH));
 		glyphHardened = bundle.getBoolean(GLYPH_HARDENED);
+        worldThorns=bundle.getBoolean("world_thorns");
 		curseInfusionBonus = bundle.getBoolean( CURSE_INFUSION_BONUS );
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
 		seal = (BrokenSeal)bundle.get(SEAL);
@@ -463,7 +466,7 @@ public class Armor extends EquipableItem {
 			if (glyph == null){
 				inscribe( Glyph.random() );
 			}
-		} else if (glyph != null && !sanctified()) {
+		} else if (glyph != null && !sanctified() && !(worldThorns && glyph instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Thorns)) {
 			//chance to lose harden buff is 10/20/40/80/100% when upgrading from +6/7/8/9/10
 			if (glyphHardened) {
 				if (level() >= 6 && Random.Float(10) < Math.pow(2, level()-6)){
@@ -729,7 +732,8 @@ public class Armor extends EquipableItem {
         if(sanctified() && (glyph==null || glyph.curse()))return this;
         if(corrupted() && hasCurseGlyph() && (glyph==null||!glyph.curse()))return this;
 		if (glyph == null || !glyph.curse()) curseInfusionBonus = false;
-		this.glyph = glyph;
+		if(this.glyph != glyph)worldThorns=false;
+        this.glyph = glyph;
 		updateQuickslot();
 		//the hero needs runic transference to actually transfer, but we still attach the glyph here
 		// in case they take that talent in the future

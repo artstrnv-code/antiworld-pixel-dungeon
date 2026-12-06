@@ -103,7 +103,8 @@ public class WndQuickBag extends Window {
 						return;
 					}
 
-					hide();
+					if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.itemAllowed(item)){Game.scene().addToFront(new WndUseItem(WndQuickBag.this,item));return;}
+                    hide();
 					item.execute(Dungeon.hero);
 					if (item.usesTargeting && bag != null){
 						int idx = Dungeon.quickslot.getSlot(WndQuickBag.bag);

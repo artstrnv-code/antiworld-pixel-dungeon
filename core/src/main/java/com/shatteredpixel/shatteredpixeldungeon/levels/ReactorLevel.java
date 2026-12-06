@@ -13,6 +13,9 @@ import com.watabou.noosa.audio.Music;
 import com.watabou.utils.*;
 import com.watabou.utils.Random;
 import java.util.*;
+import com.shatteredpixel.shatteredpixeldungeon.levels.builders.RegionalBuilder;
+import com.shatteredpixel.shatteredpixeldungeon.levels.builders.ReactorBuilder;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.RegionalRooms;
 /** Four abandoned machine halls and one collider chamber. */
 public class ReactorLevel extends Level {
     private static final int SIZE=35;
@@ -21,28 +24,30 @@ public class ReactorLevel extends Level {
     protected int cell(int x,int y){return x+y*width();}
     @Override protected boolean build(){
         feeling=Feeling.NONE;setSize(SIZE,SIZE);
-        for(int y=2;y<33;y++)for(int x=2;x<33;x++){
-            if(arenaFloor()||x%11<3||y%11<3||((x%11)>3&&(y%11)>3))map[cell(x,y)]=Terrain.EMPTY;
-        }
-        if(!arenaFloor()){
-            for(int y=3;y<30;y+=11)for(int x=3;x<30;x+=11){map[cell(x,y+3)]=Terrain.EMPTY;map[cell(x+3,y)]=Terrain.EMPTY;}
+        int in=cell(2,32),out=cell(32,2);
+        if(arenaFloor()){
+            for(int y=2;y<33;y++)for(int x=2;x<33;x++)map[cell(x,y)]=Terrain.EMPTY;
+        }else{
+            RegionalBuilder.Layout layout=RegionalGeneration.paint(this,com.shatteredpixel.shatteredpixeldungeon.levels.builders.DungeonStructureBuilder.reactor(Random::Int),Terrain.EMPTY);
+            in=layout.entry;out=layout.exit;
             // Puddles, not impassable barriers; the central corridors always connect both stairs.
             for(int i=0;i<42;i++){
-                int p=cell(Random.IntRange(3,31),Random.IntRange(3,31));int t=Terrain.ELECTROMEN+Random.Int(3);
-                for(int q:AlienGeometry.square(p,Random.Int(2),width(),height()))if(map[q]==Terrain.EMPTY&&distance(q,cell(2,32))>3&&distance(q,exit())>3)map[q]=t;
+                int p=cell(Random.IntRange(3,width()-4),Random.IntRange(3,height()-4));int t=Terrain.ELECTROMEN+Random.Int(3);
+                for(int q:AlienGeometry.square(p,Random.Int(2),width(),height()))if(map[q]==Terrain.EMPTY&&distance(q,in)>3&&distance(q,out)>3)map[q]=t;
             }
             for(int i=0;i<24;i++){int p=Random.Int(length());if(map[p]==Terrain.EMPTY)map[p]=Terrain.ENERGY_REMAINS;}
+            DungeonStructure.populate(this,layout);
         }
-        int in=cell(2,32),out=exit();map[in]=Terrain.ENTRANCE;map[out]=Terrain.EXIT;
+        map[in]=Terrain.ENTRANCE;map[out]=Terrain.EXIT;
         int logical=Dungeon.depth+10;
         LevelTransition t=new LevelTransition(this,in,LevelTransition.Type.REGULAR_ENTRANCE);transitions.add(t);
         RouteGame.anchor(RouteGame.bind(this,t,"alien.up."+logical),"entry");
         RouteGame.anchor(RouteGame.place(this,out,arenaFloor()?"reactor.exit":"alien.down."+logical),"exit");return true;
     }
-    @Override public int exit(){return cell(32,2);}
-    private int free(){ArrayList<Integer> cells=new ArrayList<>();for(int p=0;p<length();p++)if(insideMap(p)&&map[p]==Terrain.EMPTY&&findMob(p)==null&&heaps.get(p)==null&&getTransition(p)==null&&distance(p,entrance())>4)cells.add(p);return cells.isEmpty()?-1:Random.element(cells);}
+    @Override public int exit(){return arenaFloor()?cell(32,2):RegionalGeneration.exit(this,cell(32,2));}
+    private int free(){ArrayList<Integer> cells=new ArrayList<>();for(int p=0;p<length();p++)if(RegionalGeneration.ordinary(this,p)&&map[p]==Terrain.EMPTY&&findMob(p)==null&&heaps.get(p)==null&&getTransition(p)==null&&distance(p,entrance())>4)cells.add(p);return cells.isEmpty()?-1:Random.element(cells);}
     @Override public Mob createMob(){switch(Random.Int(5)){case 0:return new ReactorMobs.ThirdArm();case 1:return new ReactorMobs.Atomic();case 2:return new ReactorMobs.Cleaner();case 3:return new ReactorMobs.Temporal();default:return new ReactorMobs.SlimedSkeleton();}}
-    @Override protected void createMobs(){if(arenaFloor()){if(((Arena)this).defeated()||!((Arena)this).parts().isEmpty())return;Mob boss=new ReactorMobs.Survivor();boss.pos=cell(17,9);mobs.add(boss);}else{for(int i=0;i<9;i++){int p=free();if(p<0)break;Mob m=i==0?new ReactorMobs.Atomic():i==1?new ReactorMobs.Cleaner():createMob();m.pos=p;mobs.add(m);}}}
+    @Override protected void createMobs(){if(arenaFloor()){if(((Arena)this).defeated()||!((Arena)this).parts().isEmpty())return;Mob boss=new ReactorMobs.Survivor();boss.pos=cell(17,9);mobs.add(boss);}else{for(int i=0;i<RegionalGeneration.population(this,9,500);i++){int p=free();if(p<0)break;Mob m=i==0?new ReactorMobs.Atomic():i==1?new ReactorMobs.Cleaner():createMob();m.pos=p;mobs.add(m);}}}
     @Override protected void createItems(){if(!arenaFloor())for(int i=0;i<5;i++){int p=free();if(p>=0)drop(Generator.randomUsingDefaults(),p);}for(Item item:itemsToSpawn){int p=free();if(p>=0)drop(item,p);}itemsToSpawn.clear();}
     @Override public int mobLimit(){return 0;} @Override public boolean spawnMob(int n){return false;} @Override public Actor addRespawner(){return null;}
     @Override public int fallCell(boolean pit){return entrance();}

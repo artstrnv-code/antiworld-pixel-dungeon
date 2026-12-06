@@ -99,11 +99,12 @@ public class WndUseItem extends WndInfoItem {
 			y += GAP;
 			ArrayList<RedButton> buttons = new ArrayList<>();
 			for (final String action : item.actions(Dungeon.hero)) {
-                if(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.allowed(Dungeon.hero,item))continue;
+                if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.itemAllowed(item)||!com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.allowed(Dungeon.hero,item))continue;
 
 				RedButton btn = new RedButton(item.actionName(action, Dungeon.hero), 8) {
 					@Override
 					protected void onClick() {
+                        if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.itemAllowed(item))return;
                         boolean pinned = isPinned();
                         if (pinned && (!validItem() || !Dungeon.hero.ready
                             || !item.actions(Dungeon.hero).contains(action)

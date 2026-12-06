@@ -76,6 +76,7 @@ public class Terrain {
     public static final int ELECTROMEN=54, REACTOR_WASTE=55, GRAVITY_FLUID=56, ENERGY_REMAINS=57;
 	public static final int WATER		    = 29;
     public static final int DUSTY_FLOOR = 58;
+    public static final int ATTRACTION_RUNE = 59;
 	
 	public static final int PASSABLE		= 0x01;
 	public static final int LOS_BLOCKING	= 0x02;
@@ -91,6 +92,7 @@ public class Terrain {
 		flags[CHASM]		= AVOID	| PIT;
 		flags[EMPTY]		= PASSABLE;
         flags[DUSTY_FLOOR] = PASSABLE;
+        flags[ATTRACTION_RUNE] = PASSABLE;
 		flags[GRASS]		= PASSABLE | FLAMABLE;
 		flags[EMPTY_WELL]	= PASSABLE;
 		flags[WATER]		= PASSABLE | LIQUID;

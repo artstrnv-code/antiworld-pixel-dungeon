@@ -145,6 +145,7 @@ public class ActionIndicator extends Tag {
 
 	@Override
 	protected void onClick() {
+        if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())return;
 		super.onClick();
 		if (action != null && Dungeon.hero.ready) {
 			action.doAction();
@@ -161,7 +162,12 @@ public class ActionIndicator extends Tag {
 		}
 	}
 
-	public static void setAction(Action action){
+	public static boolean jdollarAction(){
+        if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.authorized()||action==null||!Dungeon.hero.ready)return false;
+        action.doAction();return true;
+    }
+
+    public static void setAction(Action action){
 		synchronized (ActionIndicator.class) {
 			ActionIndicator.action = action;
 			refresh();

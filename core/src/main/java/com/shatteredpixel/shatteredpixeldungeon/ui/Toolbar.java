@@ -177,7 +177,7 @@ public class Toolbar extends Component {
 								});
 							} else {
 
-								item.execute(Dungeon.hero);
+								if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.itemAllowed(item))item.execute(Dungeon.hero);
 								if (item.usesTargeting) {
 									QuickSlotButton.useTargeting(idx);
 								}
@@ -200,7 +200,7 @@ public class Toolbar extends Component {
 			protected void onClick() {
 				if (Dungeon.hero != null &&  Dungeon.hero.ready && !GameScene.cancel()) {
 					examining = false;
-					Dungeon.hero.rest(false);
+					if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())Dungeon.hero.rest(false);
 				}
 			}
 			
@@ -222,7 +222,7 @@ public class Toolbar extends Component {
 			protected boolean onLongClick() {
 				if (Dungeon.hero != null && Dungeon.hero.ready && !GameScene.cancel()) {
 					examining = false;
-					Dungeon.hero.rest(true);
+					if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())Dungeon.hero.rest(true);
 				}
 				return true;
 			}
@@ -235,7 +235,7 @@ public class Toolbar extends Component {
 			protected void onClick() {
 				if (Dungeon.hero != null && Dungeon.hero.ready && !GameScene.cancel()) {
 					examining = false;
-					Dungeon.hero.rest(true);
+					if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())Dungeon.hero.rest(true);
 				}
 			}
 
@@ -264,7 +264,7 @@ public class Toolbar extends Component {
 						Dungeon.hero.next();
 					} else {
 						examining = false;
-						Dungeon.hero.rest(false);
+						if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())Dungeon.hero.rest(false);
 					}
 				}
 			}
@@ -272,7 +272,7 @@ public class Toolbar extends Component {
 			protected boolean onLongClick() {
 				if (Dungeon.hero != null && Dungeon.hero.ready && !GameScene.cancel()) {
 					examining = false;
-					Dungeon.hero.rest(true);
+					if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())Dungeon.hero.rest(true);
 				}
 				return true;
 			}
@@ -293,7 +293,7 @@ public class Toolbar extends Component {
 						examining = true;
 					} else if (examining) {
 						informer.onSelect(null);
-						Dungeon.hero.search(true);
+						if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())Dungeon.hero.search(true);
 					}
 				}
 			}
@@ -310,7 +310,7 @@ public class Toolbar extends Component {
 			
 			@Override
 			protected boolean onLongClick() {
-				Dungeon.hero.search(true);
+				if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())Dungeon.hero.search(true);
 				return true;
 			}
 		});
@@ -462,7 +462,7 @@ public class Toolbar extends Component {
 									super.onSelect(idx, alt);
 									Item item = items.get(idx);
 									if (alt && item.defaultAction() != null) {
-										item.execute(Dungeon.hero);
+										if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.itemAllowed(item))item.execute(Dungeon.hero);
 									} else {
 										InventoryPane.clearTargetingSlot();
 										Game.scene().addToFront(new WndUseItem(null, item));

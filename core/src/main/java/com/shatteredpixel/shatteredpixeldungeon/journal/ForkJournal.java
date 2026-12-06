@@ -37,6 +37,8 @@ public final class ForkJournal {
     public static void register(){
         for(Class<?> c:ContentGame.registeredItems().keySet())item(c);
         extraItems();
+        group(Bestiary.QUEST,com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WoundedWarrior.class,com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.MoonVampire.class,com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.LostBoy.class,com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.GoldenGhost.class,com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.KindDemon.class,com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CactusNPC.class);
+        for(Class<?> c:com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldGifts.class.getDeclaredClasses())item(c);
         for(Class<?> c:com.shatteredpixel.shatteredpixeldungeon.items.remains.TaintedRemains.class.getDeclaredClasses())item(c);
         item(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Mechaspring.class);
         item(com.shatteredpixel.shatteredpixeldungeon.items.robot.WeldingBadge.class);

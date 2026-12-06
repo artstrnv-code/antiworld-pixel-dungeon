@@ -59,12 +59,14 @@ public class ScrollOfTeleportation extends Scroll {
 	@Override
 	public void doRead() {
 
-		detach(curUser.belongings.backpack);
-		Sample.INSTANCE.play( Assets.Sounds.READ );
-		
-		if (teleportPreferringUnseen( curUser )){
-			readAnimation();
-		}
+        // The escape scroll must remain available if a temporary effect blocks movement.
+        boolean portalEscape = com.shatteredpixel.shatteredpixeldungeon.levels.rooms.AttractionPortals.inVault(Dungeon.level, curUser);
+        if (!portalEscape) detach(curUser.belongings.backpack);
+        Sample.INSTANCE.play( Assets.Sounds.READ );
+        if (teleportPreferringUnseen(curUser)) {
+            if (portalEscape) detach(curUser.belongings.backpack);
+            readAnimation();
+        }
 		identify();
 
 	}
@@ -96,6 +98,9 @@ public class ScrollOfTeleportation extends Scroll {
 	}
 
 	public static boolean teleportChar( Char ch, Class source ) {
+        Boolean portal = teleportThroughAttraction(ch, source);
+        if (portal != null) return portal;
+
 
 		//in locked levels, we must do a pathfind check, so just default to non-regular level logic
 		if (!(Dungeon.level instanceof RegularLevel) || Dungeon.level.locked){
@@ -140,6 +145,9 @@ public class ScrollOfTeleportation extends Scroll {
 	}
 	
 	public static boolean teleportPreferringUnseen( Hero hero ){
+        Boolean portal = teleportThroughAttraction(hero, ScrollOfTeleportation.class);
+        if (portal != null) return portal;
+
 
 		//in locked levels, we must do a pathfind check, so just default to non-regular level logic
 		if (!(Dungeon.level instanceof RegularLevel) || Dungeon.level.locked){
@@ -224,6 +232,27 @@ public class ScrollOfTeleportation extends Scroll {
 		
 	}
 
+    /** Null means the origin is outside a portal puzzle; use the original implementation. */
+    private static Boolean teleportThroughAttraction(Char ch, Class source) {
+        int dest = com.shatteredpixel.shatteredpixeldungeon.levels.rooms.AttractionPortals.destination(Dungeon.level, ch);
+        if (dest == com.shatteredpixel.shatteredpixeldungeon.levels.rooms.AttractionPortals.UNHANDLED) return null;
+        if (dest < 0 || Char.hasProp(ch, Char.Property.IMMOVABLE) || ch.isImmune(source)) {
+            if (ch == Dungeon.hero) GLog.w(Messages.get(ScrollOfTeleportation.class, "no_tele"));
+            return false;
+        }
+        appear(ch, dest);
+        if (ch.pos != dest) return false;
+        Dungeon.level.occupyCell(ch);
+        Buff.detach(ch, Roots.class);
+        if (ch == Dungeon.hero) {
+            GLog.i(Messages.get(ScrollOfTeleportation.class, "tele"));
+            Dungeon.observe();
+            GameScene.updateFog();
+            Dungeon.hero.interrupt();
+        }
+        return true;
+    }
+
 	//teleports to a random pathable location on the floor
 	//prefers not seen(optional) > not visible > visible
 	private static boolean teleportInNonRegularLevel(Char ch, boolean preferNotSeen ){
@@ -247,6 +276,7 @@ public class ScrollOfTeleportation extends Scroll {
 
 		for (int i = 0; i < Dungeon.level.length(); i++){
 			if (PathFinder.distance[i] < Integer.MAX_VALUE
+                    && !Dungeon.level.isRegionalSpecial(i)
 					&& !Dungeon.level.secret[i]
 					&& Actor.findChar(i) == null){
 				if (preferNotSeen && !Dungeon.level.visited[i]){

@@ -74,7 +74,7 @@ public class YogDzewa extends Mob {
 	{
 		spriteClass = YogSprite.class;
 
-		HP = HT = 1000;
+		HP = HT = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.yogEmpowered()?1070:1000;
 
 		EXP = 50;
 
@@ -228,9 +228,9 @@ public class YogDzewa extends Mob {
 
 					if (hit( this, ch, true )) {
 						if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)) {
-							ch.damage(Random.NormalIntRange(30, 50), new Eye.DeathGaze());
+							ch.damage(Math.round(Random.NormalIntRange(30, 50)*(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.yogEmpowered()?1.07f:1f)), new Eye.DeathGaze());
 						} else {
-							ch.damage(Random.NormalIntRange(20, 30), new Eye.DeathGaze());
+							ch.damage(Math.round(Random.NormalIntRange(20, 30)*(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.yogEmpowered()?1.07f:1f)), new Eye.DeathGaze());
 						}
 						if (Dungeon.level.heroFOV[pos]) {
 							ch.sprite.flash();

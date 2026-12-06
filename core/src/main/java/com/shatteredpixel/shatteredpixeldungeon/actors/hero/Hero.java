@@ -228,7 +228,7 @@ public class Hero extends Char {
 
 	public boolean ready = false;
 	public boolean damageInterrupt = true;
-	public HeroAction curAction = null;
+	public volatile HeroAction curAction = null;
 	public HeroAction lastAction = null;
 
 	//reference to the enemy the hero is currently in the process of attacking
@@ -811,7 +811,7 @@ public class Hero extends Char {
         if(buff(Alpha25Buffs.Shiny.class)!=null)speed*=1.15f;
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.injected(this))speed*=2f;
 		
-		return speed;
+		return speed * com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.speed(this);
 		
 	}
 
@@ -870,8 +870,8 @@ public class Hero extends Char {
 			return 0;
 		}
 
-		if(MechanicalHunterAPI.robot(this)&&belongings.thrownWeapon==null)return MechanicalHunterAPI.delay(this)*(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this)?.5f:1f);
-        float delay = TaintedHeroAPI.attackDelay(this) / TaintedMageAPI.attackSpeedFactor(this) / TaintedHuntressAPI.attackSpeed(this);
+		if(MechanicalHunterAPI.robot(this)&&belongings.thrownWeapon==null)return MechanicalHunterAPI.delay(this)*(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this)?.5f:1f)/com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.attack(this);
+        float delay = TaintedHeroAPI.attackDelay(this) / TaintedMageAPI.attackSpeedFactor(this) / TaintedHuntressAPI.attackSpeed(this) / com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.attack(this);
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.injected(this))delay*=.5f;
         if(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this))delay*=.5f;
 
@@ -929,6 +929,7 @@ public class Hero extends Char {
 	
 	@Override
 	public boolean act() {
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.weatherTick();
         TaintedRogueAPI.maintain(this);
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.ensureMageCharge(this);
 		
@@ -1429,6 +1430,15 @@ public class Hero extends Char {
             });
             return false;
         }
+        if (Dungeon.level.adjacent(pos,action.dst) && belongings.getItem(Pickaxe.class)!=null
+                && Dungeon.level.map[action.dst]==Terrain.CATACOMB_CRACKED
+                && com.shatteredpixel.shatteredpixeldungeon.levels.rooms.RegionalRooms.mineable(Dungeon.level,action.dst)) {
+            path=null;
+            sprite.attack(action.dst,()->{
+                Dungeon.level.destroy(action.dst);GameScene.updateMap(action.dst);Dungeon.observe();
+                Sample.INSTANCE.play(Assets.Sounds.MINE);spendAndNext(TICK);ready();
+            });return false;
+        }
 		if (Dungeon.level.adjacent(pos, action.dst)){
 			path = null;
 			if ((Dungeon.level.map[action.dst] == Terrain.WALL
@@ -1832,6 +1842,7 @@ public class Hero extends Char {
 		int effectiveDamage = preHP - postHP;
 
 		if (effectiveDamage <= 0) return;
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.heroHurt(effectiveDamage);
         HereticAPI.hurt(this);
 		com.shatteredpixel.shatteredpixeldungeon.items.artifacts.StoneSkull.onHeroDamage(this, effectiveDamage);
 
@@ -1965,7 +1976,10 @@ public class Hero extends Char {
 		
 		int step = -1;
 		
-		if (Dungeon.level.adjacent( pos, target )) {
+        boolean adjacent = Dungeon.level.adjacent(pos, target);
+        HeroAction navigation = curAction;
+        boolean automatic = navigation != null && navigation.automaticNavigation(adjacent);
+		if (adjacent && !automatic) {
 
 			path = null;
 
@@ -1983,6 +1997,8 @@ public class Hero extends Char {
 			path = SafePathing.find(this, target);
 			if (path == null || path.isEmpty()) return false;
 			step = path.removeFirst();
+            // Keep the original final-step occupancy check, including unseen actors.
+            if (step == target && Actor.findChar(target) != null) return false;
 
 		}
 
@@ -2038,12 +2054,20 @@ public class Hero extends Char {
 
 	}
 	
+    /** Upgrade an already running pointer route without restarting the actor turn. */
+    public boolean confirmHazardRoute(int cell) {
+        HeroAction action = curAction;
+        return action != null && action.confirmHazardRoute(cell);
+    }
+
 	public boolean handle( int cell ) {
+        return handle(cell, false);
+    }
+
+    public boolean handle(int cell, boolean hazardOverride) {
+        if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())return false;
+        if (cell < 0 || cell >= Dungeon.level.length()) return false;
         SafePathing.newGoal(this);
-		
-		if (cell == -1) {
-			return false;
-		}
 
 		if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()){
 			fieldOfView = new boolean[Dungeon.level.length()];
@@ -2051,33 +2075,33 @@ public class Hero extends Char {
 		}
 
 
-		Char ch = Actor.findChar( cell );
+		HeroAction action;
+        Char ch = Actor.findChar( cell );
         if(ch==null)ch=com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.targetAt(cell);
 		Heap heap = Dungeon.level.heaps.get( cell );
 
 		if (Dungeon.level.map[cell] == Terrain.ALCHEMY && cell != pos) {
 			
-			curAction = new HeroAction.Alchemy( cell );
+			action = new HeroAction.Alchemy( cell );
 			
 		} else if (ch instanceof Mob && (fieldOfView[cell] || Char.hasProp(ch, Property.OBJECT))) {
 
 			if (((Mob) ch).heroShouldInteract()) {
-				curAction = new HeroAction.Interact( ch );
+				action = new HeroAction.Interact( ch );
 			} else {
-				curAction = new HeroAction.Attack( ch );
+				action = new HeroAction.Attack( ch );
 			}
 
 		//TODO perhaps only trigger this if hero is already adjacent? reducing mistaps
 		} else if (Dungeon.level.map[cell]==Terrain.FREEZER && com.shatteredpixel.shatteredpixeldungeon.levels.FrozenEnvironment.applies(Dungeon.level)) {
-            curAction = new HeroAction.Mine(cell);
-        } else if (Dungeon.level instanceof MiningLevel &&
-					belongings.getItem(Pickaxe.class) != null &&
+            action = new HeroAction.Mine(cell);
+        } else if (belongings.getItem(Pickaxe.class) != null && (com.shatteredpixel.shatteredpixeldungeon.levels.rooms.RegionalRooms.mineable(Dungeon.level,cell) || (Dungeon.level instanceof MiningLevel &&
 				(Dungeon.level.map[cell] == Terrain.WALL
 						|| Dungeon.level.map[cell] == Terrain.WALL_DECO
 						|| Dungeon.level.map[cell] == Terrain.MINE_CRYSTAL
-						|| Dungeon.level.map[cell] == Terrain.MINE_BOULDER)){
+						|| Dungeon.level.map[cell] == Terrain.MINE_BOULDER)))){
 
-			curAction = new HeroAction.Mine( cell );
+			action = new HeroAction.Mine( cell );
 
 		} else if (heap != null && TaintedRogueAPI.canInteract(this)
 				//moving to an item doesn't auto-pickup when enemies are near...
@@ -2087,15 +2111,15 @@ public class Hero extends Char {
 
 			switch (heap.type) {
 			case HEAP:
-				curAction = new HeroAction.PickUp( cell );
+				action = new HeroAction.PickUp( cell );
 				break;
 			case FOR_SALE:
-				curAction = heap.size() == 1 && heap.peek().value() > 0 ?
+				action = heap.size() == 1 && heap.peek().value() > 0 ?
 					new HeroAction.Buy( cell ) :
 					new HeroAction.PickUp( cell );
 				break;
 			default:
-				curAction = new HeroAction.OpenChest( cell );
+				action = new HeroAction.OpenChest( cell );
 			}
 			
 		} else if (Dungeon.level.map[cell] == Terrain.RED_DOOR || Dungeon.level.map[cell] == Terrain.LOCKED_DOOR
@@ -2103,7 +2127,7 @@ public class Hero extends Char {
 				|| Dungeon.level.map[cell] == Terrain.CRYSTAL_DOOR
 				|| Dungeon.level.map[cell] == Terrain.LOCKED_EXIT) {
 			
-			curAction = new HeroAction.Unlock( cell );
+			action = new HeroAction.Unlock( cell );
 			
 		} else if (Dungeon.level.getTransition(cell) != null
 				//moving to a transition doesn't automatically trigger it when enemies are near
@@ -2113,19 +2137,22 @@ public class Hero extends Char {
 				&& (Dungeon.depth < 26 || Dungeon.branch >= 2 || Dungeon.level.getTransition(cell).forkRoute != null
 					|| Dungeon.level.getTransition(cell).type == LevelTransition.Type.REGULAR_ENTRANCE) ) {
 
-			curAction = new HeroAction.LvlTransition( cell );
+			action = new HeroAction.LvlTransition( cell );
 			
 		}  else {
 			
-			curAction = new HeroAction.Move( cell );
+			action = new HeroAction.Move( cell );
 			lastAction = null;
 			
 		}
 
+        action.navigationInput(cell, cell == pos || Dungeon.level.adjacent(pos, cell), hazardOverride);
+        curAction = action;
 		return true;
 	}
 	
 	public void earnExp( int exp, Class source ) {
+        if(source!=AscensionChallenge.class)exp=com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.experience(this,exp);
 
 		//xp granted by ascension challenge is only for on-exp gain effects
 		if (source != AscensionChallenge.class) {

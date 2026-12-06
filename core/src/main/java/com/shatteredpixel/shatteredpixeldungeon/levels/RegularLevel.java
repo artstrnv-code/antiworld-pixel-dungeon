@@ -173,6 +173,8 @@ public abstract class RegularLevel extends Level {
 			initRooms.add(SecretRoom.createRoom());
 		}
 		
+        com.shatteredpixel.shatteredpixeldungeon.levels.rooms.RegionalRooms.addNative(this,initRooms);
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.rooms(this,initRooms);
         return initRooms;
 	}
 	

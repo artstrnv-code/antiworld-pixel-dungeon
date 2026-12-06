@@ -107,6 +107,7 @@ public abstract class Scroll extends Item {
 	protected static ItemStatusHandler<Scroll> handler;
 	
 	protected String rune;
+    public String jdollarRune(){return rune==null?"":rune;}
 
 	//affects how strongly on-scroll talents trigger from this scroll
 	public float talentFactor = 1;
@@ -214,15 +215,19 @@ public abstract class Scroll extends Item {
 					&& !(this instanceof ScrollOfRemoveCurse || this instanceof ScrollOfAntiMagic)){
 				GLog.n( Messages.get(this, "cursed") );
 			} else {
-				doRead();
+				worldReadOrigin=hero.pos;
+                doRead();
 			}
 			
 		}
 	}
 	
-	public abstract void doRead();
+	private transient int worldReadOrigin=-1;
+    public abstract void doRead();
 
 	public void readAnimation() {
+        if(!anonymous)com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.scroll(curUser,worldReadOrigin>=0?worldReadOrigin:curUser.pos);
+        worldReadOrigin=-1;
 		Invisibility.dispel();
 		curUser.spend( TIME_TO_READ );
 		curUser.busy();

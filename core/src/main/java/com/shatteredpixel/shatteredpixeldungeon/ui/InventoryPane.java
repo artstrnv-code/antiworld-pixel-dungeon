@@ -573,6 +573,7 @@ public class InventoryPane extends Component {
 			if (selector == null && item.defaultAction() != null){
 				GameScene.centerNextWndOnInvPane();
 				if(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.allowed(Dungeon.hero,item))return;
+                        if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.itemAllowed(item))return;
                         item.execute(Dungeon.hero);
 				if (item != null && item.usesTargeting) {
 					targetingSlot = this;

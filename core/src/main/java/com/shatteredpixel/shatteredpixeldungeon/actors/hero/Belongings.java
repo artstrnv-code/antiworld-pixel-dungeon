@@ -57,6 +57,7 @@ public class Belongings implements Iterable<Item> {
 		}
 		public int capacity(){
 			int cap = super.capacity();
+            if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.enabled())cap++;
 			for (Item item : items){
 				if (item instanceof Bag){
 					cap++;

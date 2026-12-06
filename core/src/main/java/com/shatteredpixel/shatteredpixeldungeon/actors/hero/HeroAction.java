@@ -26,6 +26,36 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 public class HeroAction {
 	
 	public int dst;
+
+    // Navigation permission belongs to this action, not the hero or the floor.
+    private int pointerTarget = -1;
+    private boolean automaticNavigation;
+    private volatile boolean hazardOverride;
+
+    public void navigationInput(int cell, boolean adjacent, boolean forced) {
+        pointerTarget = cell;
+        automaticNavigation = !adjacent;
+        hazardOverride = forced;
+    }
+
+    public boolean automaticNavigation(boolean adjacent) {
+        // Also covers scripted actions and moving attack targets.
+        if (!adjacent) automaticNavigation = true;
+        return automaticNavigation;
+    }
+
+    public boolean confirmHazardRoute(int cell) {
+        if (pointerTarget != cell) return false;
+        hazardOverride = true;
+        return true;
+    }
+
+    public boolean hazardOverride() { return hazardOverride; }
+
+    public boolean approachOnly() {
+        return this instanceof Attack || this instanceof Interact || this instanceof Unlock
+                || this instanceof Mine || this instanceof Alchemy || this instanceof OpenChest;
+    }
 	
 	public static class Move extends HeroAction {
 		public Move( int dst ) {

@@ -53,21 +53,48 @@ public final class Alpha30Talents {
     }
     // Separate diagnostic RNG: cosmetic log messages do not perturb the dungeon RNG.
     private static final java.util.Random BYTECODE_RANDOM = new java.util.Random();
+    // The actor thread polls a single recovery task. A worker never touches game state.
+    private static java.lang.ref.WeakReference<Hero> bytecodeOwner = new java.lang.ref.WeakReference<>(null);
+    private static java.util.concurrent.Future<String> bytecodePending;
+    private static void clearBytecodePending() {
+        if (bytecodePending != null) com.shatteredpixel.shatteredpixeldungeon.jpm.game.BytecodeLogs.cancel(bytecodePending);
+        bytecodePending = null;
+    }
     public static void turn(Hero h, float time) {
         int rank = h.pointsInTalent(BYTECODE);
-        if (rank <= 0 || time <= 0) return;
+        if (rank <= 0) {
+            if (bytecodePending != null) clearBytecodePending();
+            return;
+        }
+        if (bytecodeOwner.get() != h) {
+            clearBytecodePending();
+            bytecodeOwner = new java.lang.ref.WeakReference<>(h);
+        }
+        if (time <= 0) return;
+        if (bytecodePending != null && bytecodePending.isDone()) {
+            try {
+                String log = bytecodePending.get(); // isDone(): never waits for the search.
+                GLog.newLine(); GLog.i(log); GLog.newLine();
+            } catch (java.util.concurrent.ExecutionException e) {
+                GLog.i("[error]: diagnostic address recovery failed.");
+            } catch (java.util.concurrent.CancellationException ignored) {
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } finally { bytecodePending = null; }
+        }
         if (h.bytecodeNext <= 0 || h.bytecodeRank != rank) {
             h.bytecodeNext = com.shatteredpixel.shatteredpixeldungeon.jpm.game.BytecodeLogs.interval(rank, BYTECODE_RANDOM);
             h.bytecodeRank = rank;
         }
         h.bytecodeClock += time;
-        if (h.bytecodeClock >= h.bytecodeNext) {
-            // At most one message per action, even on a large time jump.
+        if (h.bytecodeClock >= h.bytecodeNext && bytecodePending == null) {
             h.bytecodeClock = 0;
             h.bytecodeNext = com.shatteredpixel.shatteredpixeldungeon.jpm.game.BytecodeLogs.interval(rank, BYTECODE_RANDOM);
-            GLog.newLine();
-            GLog.i(com.shatteredpixel.shatteredpixeldungeon.jpm.game.BytecodeLogs.next(BYTECODE_RANDOM));
-            GLog.newLine();
+            try {
+                bytecodePending = com.shatteredpixel.shatteredpixeldungeon.jpm.game.BytecodeLogs.submit(BYTECODE_RANDOM.nextLong());
+            } catch (java.util.concurrent.RejectedExecutionException ignored) {
+                // A cancelled previous-run search may still be exiting. Try on the next interval.
+            }
         }
     }
     public static void jumpDamage(Hero h,int cell,int level,boolean start){int rank=h.pointsInTalent(ROBOTO_JUMP);if(rank<(start?2:1))return;for(Char c:Actor.chars())if(c.isAlive()&&c.alignment==Char.Alignment.ENEMY&&Dungeon.level.distance(cell,c.pos)<=1)c.damage(Alpha30Rules.jumpDamage(level),h);}

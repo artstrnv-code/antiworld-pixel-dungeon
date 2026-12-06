@@ -119,6 +119,7 @@ public class ShatteredPixelDungeon extends Game {
 	@Override
 	protected void switchScene() {
 		super.switchScene();
+        com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.sceneChanged();
 		if (scene instanceof PixelScene){
 			((PixelScene) scene).restoreWindows();
 		}
@@ -144,6 +145,7 @@ public class ShatteredPixelDungeon extends Game {
 	
 	@Override
 	public void destroy(){
+        com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.stop();
 		super.destroy();
 		GameScene.endActorThread();
 	}

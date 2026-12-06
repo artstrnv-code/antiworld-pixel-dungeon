@@ -41,7 +41,7 @@ public class RatCityLevel extends Level {
     private boolean hasStairs(int p){for(LevelTransition t:transitions)if(t.inside(cellToPoint(p)))return true;return false;}
     protected ArrayList<Integer> freeCells(boolean avoidEntry,boolean avoidHeaps){
         ArrayList<Integer> cells=new ArrayList<>();
-        for(int p=0;p<length();p++) if(insideMap(p)&&passable[p]&&!pit[p]&&findMob(p)==null
+        for(int p=0;p<length();p++) if(insideMap(p)&&!isRegionalSpecial(p)&&passable[p]&&!pit[p]&&findMob(p)==null
                 && !hasStairs(p) && (!avoidHeaps||heaps.get(p)==null)
                 && (!avoidEntry||distance(p,entrance())>=5)) cells.add(p);
         return cells;

@@ -28,6 +28,8 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Container;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -148,6 +150,25 @@ public class TextInput extends Component {
 		stage.setKeyboardFocus(textField);
 		Game.platform.setOnscreenKeyboardVisible(true, multiline);
 	}
+
+    private boolean wheelEnabled;
+    /** Route wheel events to the active multiline editor, even if its cursor is not over the text. */
+    public void enableWheelScroll(){
+        if(wheelEnabled||!(textField instanceof TextArea))return;
+        wheelEnabled=true;
+        final TextArea area=(TextArea)textField;
+        stage.setScrollFocus(area);
+        area.addListener(new InputListener(){
+            @Override public boolean scrolled(InputEvent event,float x,float y,float amountX,float amountY){
+                int delta=amountY>0?Math.max(1,Math.round(amountY*3)):amountY<0?-Math.max(1,Math.round(-amountY*3)):0;
+                int visible=Math.max(1,area.getLinesShowing());
+                int target=Math.max(0,Math.min(Math.max(0,area.getLines()-visible),area.getFirstLineShowing()+delta));
+                // TextArea's native line navigation scrolls the viewport to keep its caret visible.
+                if(delta!=0)area.moveCursorLine(delta>0?Math.min(area.getLines()-1,target+visible-1):target);
+                return true;
+            }
+        });
+    }
 
 	public void enterPressed(){
 		//fires any time enter is pressed, do nothing by default

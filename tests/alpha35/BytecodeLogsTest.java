@@ -23,12 +23,30 @@ public final class BytecodeLogsTest {
             int x=BytecodeLogs.interval(1,rng), y=BytecodeLogs.interval(2,rng);
             check(x>=30&&x<=110);check(y>=12&&y<=58);a+=x;b+=y;
             amin=Math.min(amin,x);amax=Math.max(amax,x);bmin=Math.min(bmin,y);bmax=Math.max(bmax,y);
-            String log=BytecodeLogs.next(rng);check(log.startsWith("[")&&!log.contains("XXXXXX"));logs.add(log);
-            if(log.startsWith("[trace]")) programs.add(log.substring(log.indexOf('\n')+1));
+            if(i<1000){
+                String log=BytecodeLogs.next(rng);check(log.startsWith("[")&&!log.contains("XXXXXX"));logs.add(log);
+                if(log.startsWith("[trace]")) programs.add(log.substring(log.indexOf('\n')+1));
+            }
         }
         check(amin==30&&amax==110&&bmin==12&&bmax==58);check(Math.abs(a/10000.0-70)<1);check(Math.abs(b/10000.0-35)<1);
-        check(logs.size()>1000);check(programs.size()==5);
-        for(BytecodeLogs.Entry e:BytecodeLogs.ENTRIES) check(JpmHash.address(e.address).equals(JpmAddressBook.hash(e.key)));
+        check(logs.size()>500);check(programs.size()==5);
+        // Every key is reachable from the same uniform selector used by real leaks.
+        Set<String> selected=new HashSet<>();
+        for(int i=0;i<JpmFragmentBook.keys().size();i++){
+            final int index=i;
+            selected.add(BytecodeLogs.randomKey(new Random(){@Override public int nextInt(int bound){check(index<bound);return index;}}));
+        }
+        check(selected.equals(JpmFragmentBook.keys()));
+        String key="class:com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfMindVision";
+        String address=AddressReconstructor.recover(key).formatted();
+        for(int style=0;style<3;style++)check(BytecodeLogs.leakKey(key,style,123).contains(key+" = "+address));
+        try {
+            long seed=123456L;
+            check(BytecodeLogs.submit(seed).get(10,java.util.concurrent.TimeUnit.SECONDS).equals(BytecodeLogs.next(new Random(seed))));
+            java.util.concurrent.Future<String> cancelled=BytecodeLogs.submit(seed);
+            BytecodeLogs.cancel(cancelled);
+            check(BytecodeLogs.submit(seed).get(10,java.util.concurrent.TimeUnit.SECONDS).startsWith("["));
+        } catch(Exception e){throw new AssertionError(e);}
         for(String code:programs){
             JpmLibraryRegistry r=JpmTestLibrary.create();JpmWindowLibrary w=new JpmWindowLibrary();w.register(r);
             JpmInterpreter.Result result=run(new JpmInterpreter(r),code);

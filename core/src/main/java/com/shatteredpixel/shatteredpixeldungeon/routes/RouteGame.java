@@ -290,6 +290,7 @@ public final class RouteGame {
         RouteRegistry.Floor<Level> f = currentFloor();
         if (f == null || !graph.bossAt(bossId, f.id) || !ContentGame.bossMatches(bossId, Dungeon.level)) return false;
         MetaGame.event("boss." + bossId);
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.bossDefeated();
         com.shatteredpixel.shatteredpixeldungeon.content.VoidRouteAPI.bossDefeated();
         com.shatteredpixel.shatteredpixeldungeon.content.BonusRegionAPI.bossDefeated();
         com.shatteredpixel.shatteredpixeldungeon.content.TearsContent.offer();

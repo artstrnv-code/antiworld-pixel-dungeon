@@ -227,7 +227,8 @@ public class GameScene extends PixelScene {
 			return;
 		}
 
-		Dungeon.level.playLevelMusic();
+		com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.giveTerminal(Dungeon.hero);
+        Dungeon.level.playLevelMusic();
 
 		SPDSettings.lastClass(Dungeon.hero.heroClass.ordinal());
 		
@@ -932,7 +933,9 @@ public class GameScene extends PixelScene {
         }else if(reactorClock!=null)reactorClock.visible=false;
         if(com.shatteredpixel.shatteredpixeldungeon.content.ReactorTime.glitch()>0){cellSelector.enabled=false;return;}
 
-		if (notifyDelay > 0) notifyDelay -= Game.elapsed;
+		com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.update(unlockWindow || interfaceBlockingHero());
+
+        if (notifyDelay > 0) notifyDelay -= Game.elapsed;
 
 		if (!Emitter.freezeEmitters) {
 			int phase=1;
@@ -1101,6 +1104,7 @@ public class GameScene extends PixelScene {
 	
 	@Override
 	protected void onBackPressed() {
+        if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.stop()){cancel();return;}
 		if (!cancel()) {
 			add( new WndGame() );
 		}
@@ -1702,9 +1706,11 @@ public class GameScene extends PixelScene {
 	}
 	
 	public static void selectCell( CellSelector.Listener listener ) {
+        if(listener!=defaultCellListener&&com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.captureCellSelector(listener))return;
 		if (cellSelector.listener != null && cellSelector.listener != defaultCellListener){
 			cellSelector.listener.onSelect(null);
 		}
+        if (listener != defaultCellListener) cellSelector.resetHazardTaps();
 		cellSelector.listener = listener;
 		cellSelector.enabled = Dungeon.hero.ready;
 		if (scene != null) {
@@ -1712,7 +1718,12 @@ public class GameScene extends PixelScene {
 		}
 	}
 	
-	public static boolean cancelCellSelector() {
+	/** Target selection through the same native listener as ordinary input. */
+    public static boolean jdollarTarget(int cell){
+        return com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.selectCell(cell);
+    }
+    public static boolean jdollarExamining(){return scene!=null&&scene.toolbar!=null&&scene.toolbar.examining;}
+    public static boolean cancelCellSelector() {
 		if (cellSelector.listener != null && cellSelector.listener != defaultCellListener) {
 			cellSelector.resetKeyHold();
 			cellSelector.cancel();
@@ -1723,6 +1734,7 @@ public class GameScene extends PixelScene {
 	}
 	
 	public static WndBag selectItem( WndBag.ItemSelector listener ) {
+        if(com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.captureItemSelector(listener))return null;
 		cancel();
 
 		if (scene != null) {
@@ -1778,6 +1790,7 @@ public class GameScene extends PixelScene {
 	}
 
 	public static boolean cancel() {
+        cellSelector.resetHazardTaps();
 		cellSelector.resetKeyHold();
 		if (Dungeon.hero != null && (Dungeon.hero.curAction != null || Dungeon.hero.resting)) {
 			
@@ -1906,10 +1919,14 @@ public class GameScene extends PixelScene {
 	private static final CellSelector.Listener defaultCellListener = new CellSelector.Listener() {
 		@Override
 		public void onSelect( Integer cell ) {
-			if (Dungeon.hero.handle( cell )) {
-				Dungeon.hero.next();
-			}
-		}
+            onSelect(cell, false);
+        }
+
+        @Override public boolean supportsHazardOverride() { return true; }
+
+        @Override public void onSelect(Integer cell, boolean forced) {
+            if (cell != null && Dungeon.hero.handle(cell, forced)) Dungeon.hero.next();
+        }
 
 		@Override
 		public void onRightClick(Integer cell) {

@@ -979,6 +979,7 @@ public abstract class Mob extends Char {
 
 	@Override
 	public void damage( int dmg, Object src ) {
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.joeDamage(this,dmg,src);
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blockedDamage(this,src))return;
 
 		if (!isInvulnerable(src.getClass())) {
@@ -1063,6 +1064,8 @@ public abstract class Mob extends Char {
 	
 	@Override
 	public void die( Object cause ) {
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.joeDeath(this,cause);
+        
 
 		if (cause == Chasm.class){
 			//50% chance to round up, 50% to round down

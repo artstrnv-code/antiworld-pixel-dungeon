@@ -13,20 +13,29 @@ public final class JpmInterpreter {
     public JpmInterpreter(JpmLibraryRegistry registry){this.registry=Objects.requireNonNull(registry);}
     public static final class Result {
         public final String output,error;public final int steps;public final Object value;
-        Result(String output,String error,int steps,Object value){this.output=output;this.error=error;this.steps=steps;this.value=value;}
+        public Result(String output,String error,int steps,Object value){this.output=output;this.error=error;this.steps=steps;this.value=value;}
         public boolean ok(){return error==null;}
     }
     private static final class Ins {final String text;final boolean pipe;Ins(String t,boolean p){text=t;pipe=p;}}
+    /** Internal host control signals are not ordinary catchable script errors. */
+    public static class ControlFlow extends RuntimeException {
+        public ControlFlow(String message){super(message, null, false, false);}
+    }
     private static final class State {
         final Map<String,Object> vars=new HashMap<>();final Set<String> imports=new HashSet<>();
-        final StringBuilder out=new StringBuilder();final Function<String,String> input;final Consumer<String> log;Object value;int steps;
-        State(Function<String,String> i,Consumer<String> l){input=i;log=l;}
-        void tick(){if(++steps>MAX_STEPS)throw bad("Instruction budget exceeded");}
+        final StringBuilder out=new StringBuilder();final Function<String,String> input;final Consumer<String> log;Object value;int steps;final Runnable hostTick;
+        State(Function<String,String> i,Consumer<String> l){this(i,l,null);}
+        State(Function<String,String> i,Consumer<String> l,Runnable hostTick){input=i;log=l;this.hostTick=hostTick;}
+        void tick(){++steps;if(hostTick!=null)hostTick.run();else if(steps>MAX_STEPS)throw bad("Instruction budget exceeded");}
         void print(String s){if(out.length()+s.length()+1>MAX_OUTPUT)throw bad("Output limit exceeded");out.append(s).append('\n');log.accept(s);}
     }
     private static IllegalArgumentException bad(String msg){return new IllegalArgumentException(msg);}
     public Result run(String source,Function<String,String> input,Consumer<String> log){
         return execute(source,new State(input,log));
+    }
+    /** Host-controlled budget for a restricted, possibly turn-based J$ execution. */
+    public Result run(String source,Function<String,String> input,Consumer<String> log,Runnable tick){
+        return execute(source,new State(input,log,Objects.requireNonNull(tick)));
     }
     /** Deferred callbacks capture a separate memory snapshot and get a new instruction budget per invocation. */
     public final class Deferred {
@@ -52,7 +61,7 @@ public final class JpmInterpreter {
                 ptr+=delta;if(ptr<0||ptr>instructions.size())throw bad("Jump outside program");
             }
             return new Result(s.out.toString(),null,s.steps,s.value);
-        }catch(RuntimeException ex){return new Result(s.out.toString(),"instruction "+(ptr+1)+": "+(ex.getMessage()==null?ex.getClass().getSimpleName():ex.getMessage()),s.steps,s.value);}
+        }catch(ControlFlow signal){throw signal;}catch(RuntimeException ex){return new Result(s.out.toString(),"instruction "+(ptr+1)+": "+(ex.getMessage()==null?ex.getClass().getSimpleName():ex.getMessage()),s.steps,s.value);}
     }
     private static int jump(String t){t=t.trim();if(t.matches("\\|>+"))return t.length()-1;if(t.matches("\\|<+"))return 1-t.length();throw bad("Invalid relative jump");}
     private static void append(List<Ins> out,StringBuilder b,boolean pipe){String t=b.toString().trim();if(!t.isEmpty())out.add(new Ins(t,pipe));b.setLength(0);}

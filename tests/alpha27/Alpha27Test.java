@@ -10,8 +10,8 @@ public final class Alpha27Test {
     static JpmInterpreter.Result run(JpmInterpreter vm,String code){return vm.run(code,p->"test",line->{});}
     static JpmInterpreter.Result ok(JpmInterpreter vm,String code){JpmInterpreter.Result r=run(vm,code);if(!r.ok())throw new AssertionError(r.error);check(true);return r;}
     public static void main(String[] args){
-        if(args.length!=1)throw new IllegalArgumentException("Pass the private window library address for tests");
-        String address=args[0],path="core.call.from."+JpmHash.normalize(address)+".",imp="core.libaries.impiort("+address+");";
+        if(args.length>1)throw new IllegalArgumentException("Pass at most one window library address");
+        String address=args.length==0?AddressReconstructor.recover("library:window").formatted():args[0],path="core.call.from."+JpmHash.normalize(address)+".",imp="core.libaries.impiort("+address+");";
         JpmLibraryRegistry registry=JpmTestLibrary.create();JpmWindowLibrary windows=new JpmWindowLibrary();windows.register(registry);
         int[] count={0};registry.registerMethod("core.world.test.increment",a->{JpmArguments.arity(a,1,1);count[0]+=JpmArguments.integer(a.get(0),1,5);return (long)count[0];});
         JpmInterpreter vm=new JpmInterpreter(registry);

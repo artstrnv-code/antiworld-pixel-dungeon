@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.glutils.*;
 import com.badlogic.gdx.math.Matrix4;
 import com.watabou.glscripts.Script;
 import com.watabou.glwrap.Texture;
+import com.watabou.glwrap.Quad;
 import com.watabou.glwrap.Blending;
 import com.watabou.noosa.NoosaScript;
 /** Draw once into an offscreen framebuffer, then transform the finished screen. */
@@ -85,6 +86,12 @@ public final class ScreenDistortion {
             noosa.aXY.disable();
             noosa.aUV.disable();
             Script.unuse();
+            // SpriteBatch may use client-side vertex and index arrays (GL20).
+            // Noosa leaves its shared element buffer bound. With that binding,
+            // glDrawElements(Buffer) interprets a native address as a buffer offset.
+            // Release both bindings AFTER the scene draw and BEFORE SpriteBatch.
+            Quad.releaseIndices();
+            Gdx.gl.glBindBuffer(GL20.GL_ARRAY_BUFFER, 0);
             Gdx.gl.glDisable(GL20.GL_SCISSOR_TEST);
             Gdx.gl.glDisable(GL20.GL_DEPTH_TEST);
             Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0);

@@ -920,6 +920,8 @@ public class ItemSpriteSheet {
     public static final int TAROT_BASE=992;
     static {for(int i=0;i<8;i++)assignItemRect(TAROT_BASE+i,16,16);for(int i=0;i<12;i++)assignItemRect(lastSurvivorTarot(i),16,16);}
     public static int lastSurvivorTarot(int i){return 1000+i+(i>=8?2:0);}
+    public static final int WORLD_SURFBOARD=1014,WORLD_JOE_CAP=1015,WORLD_THORN=1016,WORLD_GOLD_THORN=1017,WORLD_TELEPORT_WAND=1018;
+    static {for(int i=WORLD_SURFBOARD;i<=WORLD_TELEPORT_WAND;i++)assignItemRect(i,16,16);}
     public static final int SAUCER_COSMO_SEED=1008, SAUCER_LIGHT_SEED=1009;
     static {assignItemRect(SAUCER_COSMO_SEED,16,16);assignItemRect(SAUCER_LIGHT_SEED,16,16);}
     public static class Icons {

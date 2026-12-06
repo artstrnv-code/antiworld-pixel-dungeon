@@ -252,7 +252,8 @@ public class Dungeon {
         if(!available.isEmpty())challenges|=available.get(Random.Int(available.size()));
         Mob.clearHeldAllies(); Actor.clear();
         if(extendedSeed!=null)randomExtendedSeed();else seed=Random.Long();tarotResets.clear();generatedLevels.clear();droppedItems.clear();depth=1;branch=0;
-        RouteGame.beginRun();ContentGame.beginRun();LimitedDrops.reset();Notes.reset();chapters.clear();com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.reset();
+        RouteGame.beginRun();ContentGame.beginRun();
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.reset();LimitedDrops.reset();Notes.reset();chapters.clear();com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.reset();
         Ghost.Quest.reset();Wandmaker.Quest.reset();Blacksmith.Quest.reset();Imp.Quest.reset();
         Random.pushGenerator(seed+1);SpecialRoom.initForRun();SecretRoom.initForRun();Generator.fullReset();Random.popGenerator();
         Statistics.deepestFloor=1;Statistics.amuletObtained=false;
@@ -266,6 +267,7 @@ public class Dungeon {
 		MetaGame.beginRun();
 		RouteGame.beginRun();
 		ContentGame.beginRun();
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.reset();
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.reset();
 
 		initialVersion = version = Game.versionCode;
@@ -320,6 +322,7 @@ public class Dungeon {
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
+        com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.giveTerminal(hero);
 	}
 
 	public static boolean isChallenged( int mask ) {
@@ -363,7 +366,12 @@ public class Dungeon {
 		ContentGame.decorate(level);
 		com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.generate(level);
 		com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.decorateSpecial(level);
+        com.shatteredpixel.shatteredpixeldungeon.levels.DungeonStructure.finishGenerated(level);
         RouteGame.validateLevel(level);
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.extraWater(level);
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.claimRooms(level);
+        Random.pushGenerator(seedCurDepth() ^ 0x7e19fa21L);
+        try {com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.generated(level);} finally {Random.popGenerator();}
 		
 		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();
 		Statistics.qualifiedForBossChallengeBadge = false;
@@ -448,6 +456,7 @@ public class Dungeon {
 		
 		Dungeon.level = level;
 		hero.pos = pos;
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.arrive(level);
         if(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ParadiseLevel){for(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff b:hero.buffs())if(b.type==com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.buffType.NEGATIVE)b.detach();}
 		RouteGame.migrateEntry(level);
         com.shatteredpixel.shatteredpixeldungeon.levels.JDollarNotePlacement.place(level);
@@ -639,6 +648,7 @@ public class Dungeon {
 			bundle.put( BRANCH, branch );
 			RouteGame.store(bundle);
 			ContentGame.store(bundle);
+            com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.store(bundle);
 
 			bundle.put( GOLD, gold );
 			bundle.put( ENERGY, energy );
@@ -742,6 +752,7 @@ public class Dungeon {
 		dailyReplay = bundle.getBoolean( DAILY_REPLAY );
 		MetaGame.restoreRun(bundle);
 		ContentGame.restore(bundle);
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.restore(bundle);
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.restore(bundle);
 
 		Actor.clear();

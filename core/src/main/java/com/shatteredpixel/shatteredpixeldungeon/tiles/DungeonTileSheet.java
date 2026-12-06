@@ -181,7 +181,7 @@ public class DungeonTileSheet {
 	}
 
 	public static boolean floorTile(int tile){
-		return tile == Terrain.MAGMA || tile == Terrain.ICE || tile == Terrain.WATER || directVisuals.get(tile, CHASM) < CHASM;
+		return tile == Terrain.ATTRACTION_RUNE || tile == Terrain.MAGMA || tile == Terrain.ICE || tile == Terrain.WATER || directVisuals.get(tile, CHASM) < CHASM;
 	}
 
 

@@ -33,21 +33,29 @@ public final class SafePathing {
         if (goal < 0 || goal >= level.length() || goal == hero.pos) return null;
         boolean[] knownPassable = new boolean[level.length()];
         for (int p = 0; p < level.length(); p++) {
-            knownPassable[p] = level.passable[p] && (level.visited[p] || level.mapped[p]);
+            // Revealed traps are AVOID rather than PASSABLE in SPD. They are
+            // physically walkable, but the danger mask controls when to use them.
+            Trap trap = level.traps.get(p);
+            boolean knownTrap = trap != null && trap.visible && trap.active
+                    && level.avoid[p] && !level.pit[p] && !level.solid[p];
+            knownPassable[p] = (level.passable[p] || knownTrap) && (level.visited[p] || level.mapped[p]);
         }
         // First let SPD apply flight, character occupancy and class-specific passability.
         // Apply safety LAST so those modifiers cannot silently reopen hazardous cells.
         boolean[] normal = Dungeon.findPassable(hero, knownPassable, hero.fieldOfView, true);
         DangerMask mask = new DangerMask(level.width(), level.height(), goal);
         terrain(hero, level, mask);
-        RouteMemory route=memory(hero);route.begin(goal);
+        HeroAction action = hero.curAction;
+        boolean forced = action != null && action.hazardOverride();
+        boolean approach = action != null && action.approachOnly() && !level.adjacent(hero.pos, goal);
+        RouteMemory route=memory(hero);route.begin(goal,forced);
         enemies(hero, level, mask, route);
         effects(hero, level, mask);
         bombs(hero, level, mask);
         warnings(hero, mask);
-        // Native pathfinder permits its start and destination even if blocked. This
-        // is intentional: exit a hazardous starting cell, and allow explicit goals.
-        PathFinder.Path path=PathFinder.find(hero.pos, goal, mask.apply(normal));
+        // Keep native flight/occupancy rules; override removes only the risk overlay.
+        PathFinder.Path path = HazardEscapePolicy.find(level.width(), level.height(),
+                hero.pos, goal, normal, mask.hazards(), forced, approach);
         if(path!=null&&!path.isEmpty()&&!route.accept(hero.pos,path.getFirst()))return null;
         return path;
     }
@@ -64,6 +72,8 @@ public final class SafePathing {
             if (known && level.water[p] && MechanicalHunterAPI.robot(hero)
                     && !hero.isImmune(Corrosion.class)) mask.mark(p);
             if (hero.flying) continue;
+            if (known && level.map[p] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.MAGMA
+                    && !hero.isImmune(Burning.class)) mask.mark(p);
             Trap trap = level.traps.get(p);
             if (known && trap != null && trap.visible && trap.active) mask.mark(p);
             // Plants may change off-screen. Never reveal an unseen plant by routing around it.
@@ -104,7 +114,7 @@ public final class SafePathing {
         for (Blob blob : level.blobs.values()) {
             if (blob.cur == null || blob.volume <= 0 || !dangerousBlob(hero, blob)) continue;
             for (int p = 0; p < blob.cur.length; p++) {
-                if (blob.cur[p] > 0 && sees(hero, p)) mask.mark(p);
+                if (blob.cur[p] > 0 && (p == hero.pos || sees(hero, p))) mask.mark(p);
             }
         }
     }

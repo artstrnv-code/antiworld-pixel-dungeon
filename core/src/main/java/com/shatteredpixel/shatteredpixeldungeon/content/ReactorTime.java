@@ -13,7 +13,7 @@ import java.io.IOException;
 public final class ReactorTime {
     private static volatile long generation;
     private static long observed;
-    private static ReactorLevel level;
+    private static Level level;
     private static float remaining,glitch;
     private static volatile boolean glitchRequested;
     private static boolean victorySaved;
@@ -21,27 +21,32 @@ public final class ReactorTime {
     private ReactorTime(){}
     public static void heroAction(Hero h){
         if(!active()||h!=Dungeon.hero||!h.isAlive())return;
-        ReactorLevel l=(ReactorLevel)Dungeon.level;
-        if(!(l instanceof ReactorLevel.Arena)||!((ReactorLevel.Arena)l).defeated())l.nextTurn();
-        if(l instanceof ReactorLevel.Arena){ReactorLevel.Arena a=(ReactorLevel.Arena)l;
+        Level l=Dungeon.level;
+        // The challenge reuses the clock, not the reactor's environmental turn effects.
+        if(l instanceof ReactorLevel && (!(l instanceof ReactorLevel.Arena)||!((ReactorLevel.Arena)l).defeated()))((ReactorLevel)l).nextTurn();
+        if(l instanceof ReactorLevel.Arena && !((ReactorLevel.Arena)l).endingDone()){ReactorLevel.Arena a=(ReactorLevel.Arena)l;
             if(a.defeated()&&!a.endingDone()&&a.seconds()==1)glitchRequested=true;
             a.rollTime();
         }generation++;
     }
-    public static float interval(ReactorLevel l){int base=l instanceof ReactorLevel.Arena?((ReactorLevel.Arena)l).seconds():7;if(l instanceof ReactorLevel.Arena&&((ReactorLevel.Arena)l).defeated())return base;int nearby=0;
+    public static float interval(Level l){
+        if(!(l instanceof ReactorLevel))return 7f;
+        if(l instanceof ReactorLevel.Arena && ((ReactorLevel.Arena)l).endingDone())return 7f;
+        int base=l instanceof ReactorLevel.Arena?((ReactorLevel.Arena)l).seconds():7;if(l instanceof ReactorLevel.Arena&&((ReactorLevel.Arena)l).defeated())return base;int nearby=0;
         for(Mob m:l.mobs)if(m instanceof ReactorMobs.Temporal&&m.isAlive()&&l.distance(m.pos,Dungeon.hero.pos)<=3)nearby++;
         return Math.max(l instanceof ReactorLevel.Arena&&((ReactorLevel.Arena)l).defeated()?1:2,base-2*nearby);
     }
     public static void beginFinal(ReactorLevel.Arena a){glitchRequested=false;generation++;}
     public static float glitch(){return glitch;}
     /** A completed arena is no longer subject to the finale clock. Other reactor floors remain timed. */
-    public static boolean active(){return Dungeon.level instanceof ReactorLevel
-            && !(Dungeon.level instanceof ReactorLevel.Arena && ((ReactorLevel.Arena)Dungeon.level).endingDone());}
+    public static boolean active(){return Dungeon.level != null && (Dungeon.isChallenged(Challenges.TEMPORAL_ANOMALY)
+            || (Dungeon.level instanceof ReactorLevel
+            && !(Dungeon.level instanceof ReactorLevel.Arena && ((ReactorLevel.Arena)Dungeon.level).endingDone())));}
     public static float remaining(){return Math.max(0,remaining);}
     public static void reset(){level=null;remaining=0;glitch=0;closing=false;glitchRequested=false;victorySaved=false;}
     public static void update(float dt,boolean windowOpen){
         if(!active()||Dungeon.hero==null||!Dungeon.hero.isAlive()){reset();return;}
-        ReactorLevel l=(ReactorLevel)Dungeon.level;
+        Level l=Dungeon.level;
         if(level!=l){level=l;observed=generation;remaining=interval(l);glitch=0;closing=false;glitchRequested=false;victorySaved=false;}
         if(closing)return;
         boolean ending=l instanceof ReactorLevel.Arena&&((ReactorLevel.Arena)l).defeated()&&!((ReactorLevel.Arena)l).endingDone();

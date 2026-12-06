@@ -6,8 +6,12 @@ public final class RouteMemory {
     private final Map<Integer,Integer> lastSeen=new HashMap<>();
     private final Set<Long> edges=new HashSet<>();
     private int goal=-1;
+    private boolean override;
     public void newGoal(){goal=-1;edges.clear();}
-    public void begin(int target){if(goal!=target){goal=target;edges.clear();}}
+    public void begin(int target){begin(target,false);}
+    public void begin(int target,boolean forced){
+        if(goal!=target||override!=forced){goal=target;override=forced;edges.clear();}
+    }
     public void observe(int cell,int turn){lastSeen.put(cell,turn);}
     public Set<Integer> threats(int turn,boolean[] visible,Set<Integer> observed){
         Iterator<Map.Entry<Integer,Integer>> it=lastSeen.entrySet().iterator();

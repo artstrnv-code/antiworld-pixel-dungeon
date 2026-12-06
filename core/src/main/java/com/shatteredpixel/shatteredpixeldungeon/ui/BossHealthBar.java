@@ -48,14 +48,14 @@ public class BossHealthBar extends Component {
 	private Button bossInfo;
 	private BuffIndicator buffs;
 
-	private static Mob boss;
+	private static volatile Mob boss;
 
 	private Image skull;
 	private Emitter blood;
 
 	private static String asset = Assets.Interfaces.BOSSHP;
 
-	private static BossHealthBar instance;
+	private static volatile BossHealthBar instance;
 	private static boolean bleeding;
 
 	private boolean large;
@@ -69,8 +69,10 @@ public class BossHealthBar extends Component {
 	@Override
 	public synchronized void destroy() {
 		super.destroy();
-		if (instance == this) instance = null;
-		if (buffs != null) BuffIndicator.setBossInstance(null);
+		if (instance == this) {
+			instance = null;
+			if (buffs != null) BuffIndicator.setBossInstance(null);
+		}
 	}
 
 	@Override
@@ -239,53 +241,59 @@ public class BossHealthBar extends Component {
 		assignBoss(boss, false);
 	}
 
+	/** Deferred work belongs to a particular bar and boss, never a later scene. */
+	private static volatile long assignmentGeneration;
 	public static void assignBoss(Mob boss, boolean forceSpriteRefresh){
-		if (BossHealthBar.boss == boss && instance != null) {
-			//re-assign sprite if it has changed
-			if (forceSpriteRefresh && instance.large){
+		final BossHealthBar target = instance;
+		if (BossHealthBar.boss == boss && target != null) {
+			if (forceSpriteRefresh && target.large && boss != null){
+				final long generation = assignmentGeneration;
 				ShatteredPixelDungeon.runOnRenderThread(new Callback() {
-					@Override
-					public void call() {
-						instance.remove(instance.skull);
-						instance.skull.destroy();
-						instance.skull = boss.sprite();
-						instance.add(instance.skull);
-						instance.layout();
+					@Override public void call() {
+						if (instance != target || BossHealthBar.boss != boss || assignmentGeneration != generation) return;
+						if (target.skull != null){
+							target.remove(target.skull);
+							target.skull.destroy();
+						}
+						target.skull = boss.sprite();
+						target.add(target.skull);
+						target.layout();
 					}
 				});
 			}
 			return;
 		}
 		BossHealthBar.boss = boss;
+		final long generation = ++assignmentGeneration;
 		bleed(false);
-		if (instance != null) {
+		if (target != null) {
 			ShatteredPixelDungeon.runOnRenderThread(new Callback() {
-				@Override
-				public void call() {
-					instance.visible = instance.active = true;
+				@Override public void call() {
+					if (instance != target || BossHealthBar.boss != boss || assignmentGeneration != generation) return;
+					target.visible = target.active = true;
 					if (boss != null){
-						if (instance.large){
-							if (instance.skull != null){
-								instance.remove(instance.skull);
-								instance.skull.destroy();
+						if (target.large){
+							if (target.skull != null){
+								target.remove(target.skull);
+								target.skull.destroy();
 							}
-							instance.skull = boss.sprite();
-							instance.add(instance.skull);
+							target.skull = boss.sprite();
+							target.add(target.skull);
 						}
-						if (instance.buffs != null){
-							instance.remove(instance.buffs);
-							instance.buffs.destroy();
+						if (target.buffs != null){
+							target.remove(target.buffs);
+							target.buffs.destroy();
 						}
-						instance.buffs = new BuffIndicator(boss, instance.large);
-						BuffIndicator.setBossInstance(instance.buffs);
-						instance.add(instance.buffs);
-						instance.layout();
+						target.buffs = new BuffIndicator(boss, target.large);
+						BuffIndicator.setBossInstance(target.buffs);
+						target.add(target.buffs);
+						target.layout();
 					}
 				}
 			});
 		}
 	}
-	
+
 	public static boolean isAssigned(){
 		return boss != null && boss.isAlive() && Dungeon.level.mobs.contains(boss);
 	}

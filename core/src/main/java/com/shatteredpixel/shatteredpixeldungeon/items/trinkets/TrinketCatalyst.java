@@ -85,7 +85,8 @@ public class TrinketCatalyst extends Item {
 		}
 	}
 
-	private ArrayList<Trinket> rolledTrinkets = new ArrayList<>();
+	private int choiceCount=4;
+    private ArrayList<Trinket> rolledTrinkets = new ArrayList<>();
 
 	public boolean hasRolledTrinkets(){
 		return !rolledTrinkets.isEmpty();
@@ -96,6 +97,7 @@ public class TrinketCatalyst extends Item {
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
+        bundle.put("choice_count",choiceCount);
 		if (!rolledTrinkets.isEmpty()){
 			bundle.put(ROLLED_TRINKETS, rolledTrinkets);
 		}
@@ -104,6 +106,7 @@ public class TrinketCatalyst extends Item {
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
+        choiceCount=bundle.getInt("choice_count")==16?16:4;
 		rolledTrinkets.clear();
 		if (bundle.contains(ROLLED_TRINKETS)){
 			rolledTrinkets.addAll((Collection<Trinket>) ((Collection<?>)bundle.getCollection( ROLLED_TRINKETS )));
@@ -146,7 +149,13 @@ public class TrinketCatalyst extends Item {
 		}
 	}
 
-	public static class RandomTrinket extends Item {
+	public static class GoldenRecipe extends Recipe {
+        @Override public boolean testIngredients(ArrayList<Item> items){return items.size()==2&&catalyst(items)!=null&&thorn(items)!=null;}
+        private TrinketCatalyst catalyst(ArrayList<Item> items){for(Item i:items)if(i instanceof TrinketCatalyst)return (TrinketCatalyst)i;return null;}
+        private Item thorn(ArrayList<Item> items){for(Item i:items)if(i instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldGifts.GoldenThorn)return i;return null;}
+        @Override public Item brew(ArrayList<Item> items){TrinketCatalyst c=catalyst(items);Item t=thorn(items);if(c==null||t==null)return null;c.choiceCount=16;t.quantity(t.quantity()-1);ArrayList<Item> one=new ArrayList<>();one.add(c);return super.brew(one);}
+    }
+    public static class RandomTrinket extends Item {
 
 		{
 			image = ItemSpriteSheet.SOMETHING;
@@ -161,11 +170,12 @@ public class TrinketCatalyst extends Item {
 		private static final int BTN_GAP	= 4;
 		private static final int GAP		= 2;
 
-		private static final int NUM_TRINKETS = 4;
+		private final int NUM_TRINKETS;
         private final TrinketCatalyst chosenCatalyst;
 
 		public WndTrinket( TrinketCatalyst cata ){
             chosenCatalyst = cata;
+            NUM_TRINKETS=cata.choiceCount;
 
 			IconTitle titlebar = new IconTitle();
 			titlebar.icon(new ItemSprite(cata));
@@ -179,7 +189,15 @@ public class TrinketCatalyst extends Item {
 			add( message );
 
 			//roll new trinkets if trinkets were not already rolled
-			while (cata.rolledTrinkets.size() < NUM_TRINKETS){
+			if(NUM_TRINKETS==16){
+                // Native pool contains 17 distinct types. Preserve any previously rolled options.
+                java.util.HashSet<Class<?>> used=new java.util.HashSet<>();cata.rolledTrinkets.removeIf(t->!used.add(t.getClass()));
+                ArrayList<Class<?>> pool=new ArrayList<>(java.util.Arrays.asList(Generator.Category.TRINKET.classes));
+                for(Trinket t:cata.rolledTrinkets)pool.remove(t.getClass());
+                com.watabou.utils.Random.shuffle(pool);
+                for(Class<?> c:pool){if(cata.rolledTrinkets.size()>=16)break;Trinket next=(Trinket)com.watabou.utils.Reflection.newInstance(c);if(next!=null)cata.rolledTrinkets.add(next);}
+            }
+            while (cata.rolledTrinkets.size() < NUM_TRINKETS){
                 Trinket next = (Trinket) Generator.random(Generator.Category.TRINKET);
                 // Custom pool draws are not part of SPD's native deck, so they may repeat.
                 boolean duplicate = false;
@@ -197,12 +215,12 @@ public class TrinketCatalyst extends Item {
 					}
 				};
 				btnReward.item(cata.rolledTrinkets.get(i));
-				btnReward.setRect( (i+1)*(WIDTH - BTN_GAP) / NUM_TRINKETS - BTN_SIZE, message.top() + message.height() + BTN_GAP, BTN_SIZE, BTN_SIZE );
+				btnReward.setRect( (i%4+1)*(WIDTH - BTN_GAP) / 4 - BTN_SIZE, message.top() + message.height() + BTN_GAP + (i/4)*(BTN_SIZE+BTN_GAP), BTN_SIZE, BTN_SIZE );
 				add( btnReward );
 
 			}
 
-			resize(WIDTH, (int)(message.top() + message.height() + 2*BTN_GAP + BTN_SIZE));
+			resize(WIDTH, (int)(message.top() + message.height() + 2*BTN_GAP + BTN_SIZE + ((NUM_TRINKETS-1)/4)*(BTN_SIZE+BTN_GAP)));
 
 		}
 

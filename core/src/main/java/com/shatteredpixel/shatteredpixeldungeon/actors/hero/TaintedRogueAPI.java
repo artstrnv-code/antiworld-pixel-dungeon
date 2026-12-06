@@ -34,7 +34,7 @@ public final class TaintedRogueAPI {
     public static boolean canInteract(Hero h){return !ghost(h)||possible(h);}
     public static boolean canAttack(Char c){return !ghost(c)||possible((Hero)c);}
     public static boolean canEat(Hero h){return !ghost(h)||rider(h);}
-    public static boolean allowed(Hero h,Item item){return !ghost(h)||item instanceof PoundOfFlesh||rider(h)&&item instanceof Food||rogue(h)&&(item instanceof KingsCrown || item instanceof ClassArmor && item.isEquipped(h) && h.armorAbility instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32);}
+    public static boolean allowed(Hero h,Item item){return item instanceof com.shatteredpixel.shatteredpixeldungeon.items.PortableJDollarTerminal||!ghost(h)||item instanceof PoundOfFlesh||rider(h)&&item instanceof Food||rogue(h)&&(item instanceof KingsCrown || item instanceof ClassArmor && item.isEquipped(h) && h.armorAbility instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32);}
     public static void hungerCost(Hero h,int cost){if(ghost(h)&&possible(h))Buff.affect(h,Hunger.class).affectHunger(-cost,true);}
     public static float hungerFactor(Char c){return c instanceof Hero&&possible((Hero)c)?TaintedRogueRules.hungerFactor(((Hero)c).pointsInTalent(Talent.DEVOURER)):1f;}
     public static float foodFactor(Hero h,Food f){return possible(h)&&(f instanceof MysteryMeat||f instanceof ChargrilledMeat||f instanceof FrozenCarpaccio||f instanceof StewedMeat||f instanceof MeatPie||f instanceof PhantomMeat)?TaintedRogueRules.meatFactor(h.pointsInTalent(Talent.MEAT_LOVER)):1f;}

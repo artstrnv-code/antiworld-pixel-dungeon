@@ -65,6 +65,7 @@ public class CellSelector extends ScrollArea {
 	
 	@Override
 	protected void onScroll( ScrollEvent event ) {
+        if(GameScene.showingWindow())return;
 		float diff = event.amount/10f;
 		
 		//scale zoom difference so zooming is consistent
@@ -78,7 +79,7 @@ public class CellSelector extends ScrollArea {
 	@Override
 	protected void onClick( PointerEvent event ) {
 		if (dragging) {
-			
+            resetHazardTaps();
 			dragging = false;
 			
 		} else {
@@ -92,7 +93,7 @@ public class CellSelector extends ScrollArea {
 			if (Dungeon.hero.sprite != null && Dungeon.hero.sprite.overlapsPoint( p.x, p.y )){
 				PointF c = DungeonTilemap.tileCenterToWorld(Dungeon.hero.pos);
 				if (Math.abs(p.x - c.x) <= 12 && Math.abs(p.y - c.y) <= 12) {
-					select(Dungeon.hero.pos, event.button);
+					selectPointer(Dungeon.hero.pos, event.button);
 					return;
 				}
 			}
@@ -102,7 +103,7 @@ public class CellSelector extends ScrollArea {
 				if (mob.sprite != null && mob.sprite.overlapsPoint( p.x, p.y )){
 					PointF c = DungeonTilemap.tileCenterToWorld(mob.pos);
 					if (Math.abs(p.x - c.x) <= 12 && Math.abs(p.y - c.y) <= 12) {
-						select(mob.pos, event.button);
+						selectPointer(mob.pos, event.button);
 						return;
 					}
 				}
@@ -113,13 +114,13 @@ public class CellSelector extends ScrollArea {
 				if (heap.sprite != null && heap.sprite.overlapsPoint( p.x, p.y)){
 					PointF c = DungeonTilemap.tileCenterToWorld(heap.pos);
 					if (Math.abs(p.x - c.x) <= 12 && Math.abs(p.y - c.y) <= 12) {
-						select(heap.pos, event.button);
+						selectPointer(heap.pos, event.button);
 						return;
 					}
 				}
 			}
 			
-			select( ((DungeonTilemap)target).screenToTile(
+			selectPointer( ((DungeonTilemap)target).screenToTile(
 				(int) event.current.x,
 				(int) event.current.y,
 					true ), event.button );
@@ -149,13 +150,76 @@ public class CellSelector extends ScrollArea {
 		return value;
 	}
 	
+    private final HazardTapTracker hazardTaps = new HazardTapTracker();
+    private int pendingHazardCell = -1;
+    private long pendingHazardTime;
+    private int pendingHazardStart;
+
+    public void resetHazardTaps() {
+        hazardTaps.reset();
+        pendingHazardCell = -1;
+    }
+
+    private boolean hazardInputAllowed() {
+        return listener != null && listener.supportsHazardOverride()
+                && Dungeon.hero != null && Dungeon.hero.isAlive()
+                && !GameScene.interfaceBlockingHero()
+                && com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed();
+    }
+
+    private void selectPointer(int cell, int button) {
+        if ((button != PointerEvent.LEFT && button != PointerEvent.NONE)
+                || cell < 0 || cell >= Dungeon.level.length() || !hazardInputAllowed()) {
+            select(cell, button);
+            return;
+        }
+        long now = System.nanoTime();
+        boolean canStart = enabled && Dungeon.hero.ready;
+        boolean repeat = hazardTaps.tap(cell, now, canStart);
+        pendingHazardCell = -1;
+        if (!repeat || canStart) {
+            dispatchSelection(cell, button, repeat);
+        } else {
+            boolean confirmed = Dungeon.hero.confirmHazardRoute(cell);
+            // A safe search may already be in progress with the old flag. If it
+            // stops without a step, retry the explicit second tap once on ready.
+            if ((confirmed || Dungeon.hero.curAction == null)
+                    && Dungeon.hero.pos != cell && !Dungeon.level.adjacent(Dungeon.hero.pos, cell)) {
+                pendingHazardCell = cell;
+                pendingHazardTime = now;
+                pendingHazardStart = Dungeon.hero.pos;
+            }
+        }
+        // A repeat during movement is not the usual "cancel current action" click.
+    }
+
+    private void processPendingHazardTap() {
+        if (pendingHazardCell == -1) return;
+        if (!hazardInputAllowed() || System.nanoTime() - pendingHazardTime > 1_000_000_000L) {
+            resetHazardTaps();
+        } else if (Dungeon.hero.pos != pendingHazardStart) {
+            pendingHazardCell = -1;
+        } else if (enabled && Dungeon.hero.ready && Dungeon.hero.curAction == null) {
+            int cell = pendingHazardCell;
+            pendingHazardCell = -1;
+            dispatchSelection(cell, PointerEvent.LEFT, true);
+        }
+    }
+
 	public void select( int cell, int button ) {
+        // Programmatic selectors, inventory targeting and controller input never arm a double tap.
+        resetHazardTaps();
+        dispatchSelection(cell, button, false);
+    }
+
+    private void dispatchSelection(int cell, int button, boolean forced) {
+        if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed() && button!=PointerEvent.RIGHT && !GameScene.jdollarExamining())return;
 		if (enabled && Dungeon.hero.ready && !GameScene.interfaceBlockingHero()
 				&& listener != null && cell != -1) {
 
 			switch (button){
 				default:
-					listener.onSelect( cell );
+					listener.onSelect(cell, forced);
 					break;
 				case PointerEvent.RIGHT:
 					listener.onRightClick( cell );
@@ -186,6 +250,7 @@ public class CellSelector extends ScrollArea {
 				return;
 			}
 			
+            resetHazardTaps();
 			pinching = true;
 			
 			another = event;
@@ -235,6 +300,7 @@ public class CellSelector extends ScrollArea {
 		
 			if (!dragging && PointF.distance( event.current, event.start ) > dragThreshold) {
 				
+                resetHazardTaps();
 				dragging = true;
 				lastPos.set( event.current );
 				
@@ -355,6 +421,8 @@ public class CellSelector extends ScrollArea {
 	@Override
 	public void update() {
 		super.update();
+        processPendingHazardTap();
+        if (!hazardInputAllowed()) resetHazardTaps();
 
 		GameAction newLeftStick = actionFromStick(ControllerHandler.leftStickPosition.x,
 				ControllerHandler.leftStickPosition.y);
@@ -411,6 +479,7 @@ public class CellSelector extends ScrollArea {
 		cell += GameMath.gate(-1, direction.y, +1) * Dungeon.level.width();
 
 		if (cell != Dungeon.hero.pos && cell != lastCellMoved){
+            resetHazardTaps();
 			lastCellMoved = cell;
 			if (Dungeon.hero.handle( cell )) {
 				Dungeon.hero.next();
@@ -484,6 +553,7 @@ public class CellSelector extends ScrollArea {
 	}
 	
 	public void cancel() {
+        resetHazardTaps();
 		
 		if (listener != null) {
 			listener.onSelect( null );
@@ -517,6 +587,10 @@ public class CellSelector extends ScrollArea {
 	
 	public static abstract class Listener {
 		public abstract void onSelect( Integer cell );
+
+        public boolean supportsHazardOverride() { return false; }
+
+        public void onSelect(Integer cell, boolean forced) { onSelect(cell); }
 
 		public void onRightClick( Integer cell ){} //do nothing by default
 

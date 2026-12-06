@@ -1211,6 +1211,55 @@ public class AlchemyScene extends PixelScene {
 		}
 	}
 
+    // Headless alchemy uses the same recipe registry, costs and crafting hooks as the UI.
+    private static int jdollarPot(){
+        if(Dungeon.hero==null||Dungeon.level==null||com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.ghost(Dungeon.hero))return -1;
+        AlchemistsToolkit.kitEnergy kit=Dungeon.hero.buff(AlchemistsToolkit.kitEnergy.class);
+        if(kit!=null&&kit.isCursed())return -1;
+        for(int c=0;c<Dungeon.level.length();c++)if(Dungeon.level.map[c]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.ALCHEMY&&Dungeon.level.heroFOV[c]&&Dungeon.level.distance(c,Dungeon.hero.pos)<=1)return c;
+        return -1;
+    }
+    public static boolean jdollarAvailable(){return com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.authorized()&&jdollarPot()>=0;}
+    private static <T> T jdollarContext(java.util.function.Supplier<T> operation){
+        int pot=jdollarPot();if(!jdollarAvailable()||pot<0)throw new IllegalArgumentException("no accessible alchemy pot");
+        boolean oldGreat=greatCauldron;AlchemistsToolkit oldToolkit=toolkit;
+        try{toolkit=null;greatCauldron=com.shatteredpixel.shatteredpixeldungeon.content.Alpha81.greatCauldron(Dungeon.level,pot);return operation.get();}
+        finally{greatCauldron=oldGreat;toolkit=oldToolkit;}
+    }
+    public static boolean jdollarUsable(Item item){return jdollarContext(()->!(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.PortableJDollarTerminal)&&usable(item));}
+    private static Recipe jdollarRecipe(ArrayList<Item> ingredients,int index){
+        if(ingredients.isEmpty()||ingredients.size()>(great()?6:3))throw new IllegalArgumentException("invalid ingredient count");
+        ArrayList<Recipe> found=recipes(ingredients);if(index<0||index>=found.size())return null;return found.get(index);
+    }
+    public static Object jdollarPreview(ArrayList<Item> ingredients,int index,boolean cost){return jdollarContext(()->{
+        if(ingredients.isEmpty())return null;Recipe r=jdollarRecipe(ingredients,index);if(r==null)return null;
+        Item sample=r.sampleOutput(ingredients);return cost?(Object)(long)com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.potionCost(Dungeon.hero,r.cost(ingredients),sample):sample==null?null:sample.name();
+    });}
+    public static String jdollarBrew(ArrayList<Item> preview,ArrayList<Item> originals,int[] quantities,int index){return jdollarContext(()->{
+        Recipe r=jdollarRecipe(preview,index);if(r==null)throw new IllegalArgumentException("no matching recipe");
+        int cost=com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.potionCost(Dungeon.hero,r.cost(preview),r.sampleOutput(preview));
+        if(cost<0||cost>Dungeon.energy)throw new IllegalArgumentException("insufficient alchemy energy");
+        ArrayList<Item> detached=new ArrayList<>();Item result=null;
+        try{
+            for(int i=0;i<originals.size();i++){
+                Item item=originals.get(i);int n=quantities[i];
+                if(!Dungeon.hero.belongings.contains(item)||item.isEquipped(Dungeon.hero)||!usable(item)||n<=0||n>item.quantity())throw new IllegalArgumentException("ingredient unavailable");
+                Item part=n==item.quantity()?item.detachAll(Dungeon.hero.belongings.backpack):item.split(n);
+                if(part==null)throw new IllegalArgumentException("cannot detach ingredient");detached.add(part);
+            }
+            Catalog.countUses(EnergyCrystal.class,cost);Dungeon.energy-=cost;
+            result=r.brew(detached);
+            if(result==null)throw new IllegalArgumentException("recipe produced no result");
+            com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.crafted(Dungeon.hero,cost);
+            if(!result.collect())Dungeon.level.drop(result,Dungeon.hero.pos);else if(result instanceof com.shatteredpixel.shatteredpixeldungeon.items.Amulet)Statistics.amuletObtained=true;
+            Statistics.itemsCrafted++;Badges.validateItemsCrafted();
+            return result.name();
+        }finally{
+            for(Item i:detached)if(i!=result&&i.quantity()>0&&!i.collect())Dungeon.level.drop(i,Dungeon.hero.pos);
+            Item.updateQuickslot();
+        }
+    });}
+
 	private static AlchemistsToolkit toolkit;
 
 	public static void assignToolkit( AlchemistsToolkit toolkit ){

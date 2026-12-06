@@ -11,8 +11,14 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.watabou.utils.Random;
 public class CityOfTearsLevel extends TearsBranchLevel {
     @Override protected boolean garden(){return false;}
-    @Override protected boolean build(){super.build();for(int c=0;c<length();c++)if(map[c]==Terrain.EMPTY||map[c]==Terrain.EMPTY_DECO)map[c]=Terrain.WATER;if(!arena()){
-        for(int y=7;y<=31;y+=12)for(int x=7;x<=31;x+=12)for(int dy=0;dy<=1;dy++)for(int dx=0;dx<=1;dx++)surface(p(x+dx,y+dy),TearsSurface.COLUMN,false);
+    @Override protected boolean build(){super.build();for(int c=0;c<length();c++)if(!isRegionalSpecial(c)&&(map[c]==Terrain.EMPTY||map[c]==Terrain.EMPTY_DECO))map[c]=Terrain.WATER;if(!arena()){
+        // Air coverage follows the actual street network and optional rooms, not a fixed grid.
+        boolean[] walk=new boolean[length()],eligible=new boolean[length()];
+        for(int c=0;c<length();c++){
+            int t=map[c];walk[c]=(Terrain.flags[t]&Terrain.PASSABLE)!=0||t==Terrain.LOCKED_DOOR||t==Terrain.SECRET_DOOR;
+            eligible[c]=walk[c]&&(t==Terrain.WATER||t==Terrain.EMPTY||t==Terrain.EMPTY_DECO||t==Terrain.EMPTY_SP)&&heaps.get(c)==null&&traps.get(c)==null&&plants.get(c)==null;
+        }
+        for(int c:com.shatteredpixel.shatteredpixeldungeon.content.FloodLayout.columns(width(),height(),walk,eligible,entrance(),12))surface(c,TearsSurface.COLUMN,false);
     }return true;}
     public TearsSurface at(int c){for(CustomTilemap t:customTiles)if(t instanceof TearsSurface&&((TearsSurface)t).cell(this)==c)return (TearsSurface)t;return null;}
     public boolean breathable(int c){TearsSurface t=at(c);return t!=null&&(t.kind==TearsSurface.COLUMN||t.kind==TearsSurface.POCKET);}

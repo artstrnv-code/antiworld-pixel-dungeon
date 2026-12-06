@@ -77,6 +77,7 @@ public class ResumeIndicator extends Tag {
 
 	@Override
 	protected void onClick() {
+        if(!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed())return;
 		super.onClick();
 		if (Dungeon.hero.ready) {
 			Dungeon.hero.resume();

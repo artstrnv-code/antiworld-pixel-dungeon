@@ -45,6 +45,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRage;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRecharging;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRemoveCurse;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -163,7 +165,7 @@ public class Bomb extends Item {
 			BArray.not( Dungeon.level.solid, explodable);
 			BArray.or( Dungeon.level.flamable, explodable, explodable);
             // Only the deliberately weakened catacomb masonry is breakable by blast.
-            for(int p=0;p<explodable.length;p++)if(Dungeon.level.map[p]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CATACOMB_CRACKED)explodable[p]=true;
+            for(int p=0;p<explodable.length;p++)if(Dungeon.level.map[p]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CATACOMB_CRACKED || (Dungeon.level.map[p]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.MINE_CRYSTAL && com.shatteredpixel.shatteredpixeldungeon.levels.rooms.RegionalRooms.crystal(Dungeon.level,p)))explodable[p]=true;
 			for(int p=0;p<explodable.length;p++) if(com.shatteredpixel.shatteredpixeldungeon.content.SaucerTerrain.breakable(Dungeon.level.map[p])) explodable[p]=true;
             com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Talents.blastTerrain(cell,explosionRange());
             PathFinder.buildDistanceMap( cell, explodable, explosionRange() );
@@ -177,12 +179,21 @@ public class Bomb extends Item {
 				}
 			}
 
+            // Chain through touching regional crystals, with one hit per character.
+            java.util.HashSet<Integer> included=new java.util.HashSet<>(affectedCells);
+            for(int k=0;k<affectedCells.size();k++){
+                int p=affectedCells.get(k);
+                if(Dungeon.level.map[p]!=Terrain.MINE_CRYSTAL||!com.shatteredpixel.shatteredpixeldungeon.levels.rooms.RegionalRooms.crystal(Dungeon.level,p))continue;
+                for(int offset:PathFinder.NEIGHBOURS8){int q=p+offset;if(Dungeon.level.insideMap(q)&&explodable[q]&&included.add(q)){affectedCells.add(q);Char ch=Actor.findChar(q);if(ch!=null&&!affectedChars.contains(ch))affectedChars.add(ch);}}
+            }
 			for (int i : affectedCells){
 				if (Dungeon.level.heroFOV[i]) {
 					CellEmitter.get(i).burst(SmokeParticle.FACTORY, 4);
 				}
 
-				if (com.shatteredpixel.shatteredpixeldungeon.content.SaucerTerrain.breakAt(Dungeon.level,i,false)) {
+				if(Dungeon.level.map[i]==Terrain.MINE_CRYSTAL&&com.shatteredpixel.shatteredpixeldungeon.levels.rooms.RegionalRooms.crystal(Dungeon.level,i)){
+                    Level.set(i,Terrain.EMPTY_DECO,Dungeon.level);GameScene.updateMap(i);terrainAffected=true;
+                } else if (com.shatteredpixel.shatteredpixeldungeon.content.SaucerTerrain.breakAt(Dungeon.level,i,false)) {
                     terrainAffected=true;
                 } else if (Dungeon.level.flamable[i] || Dungeon.level.map[i]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CATACOMB_CRACKED) {
 					Dungeon.level.destroy(i);
