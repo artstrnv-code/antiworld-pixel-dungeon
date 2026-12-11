@@ -261,6 +261,7 @@ public class Dungeon {
         Level l=newLevel();switchLevel(l,l.entrance());
     }
     public static void init() {
+        completedRunDeleted=false;
         infinityCycle=0;
         tarotResets.clear();
         debugRun = com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.consumeNextRun();
@@ -268,6 +269,7 @@ public class Dungeon {
 		RouteGame.beginRun();
 		ContentGame.beginRun();
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.reset();
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulationIII.beginRun();
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.reset();
 
 		initialVersion = version = Game.versionCode;
@@ -362,10 +364,15 @@ public class Dungeon {
 		Statistics.qualifiedForBossRemainsBadge = false;
 		
 		level.create();
+        // Final desert and crypt deliberately have no incidental shops or population.
+        if (level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FinalDesertLevel) {
+            RouteGame.validateLevel(level);
+        } else {
 		RouteGame.decorate(level);
 		ContentGame.decorate(level);
 		com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.generate(level);
 		com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.decorateSpecial(level);
+        java.util.HashSet<Integer> challengeSupplies = com.shatteredpixel.shatteredpixeldungeon.levels.ChallengePopulation.supplyCells(level);
         com.shatteredpixel.shatteredpixeldungeon.levels.DungeonStructure.finishGenerated(level);
         RouteGame.validateLevel(level);
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.extraWater(level);
@@ -373,6 +380,8 @@ public class Dungeon {
         Random.pushGenerator(seedCurDepth() ^ 0x7e19fa21L);
         try {com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.generated(level);} finally {Random.popGenerator();}
 		
+        com.shatteredpixel.shatteredpixeldungeon.levels.ChallengePopulation.finish(level, challengeSupplies);
+        }
 		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();
 		Statistics.qualifiedForBossChallengeBadge = false;
 		
@@ -624,9 +633,15 @@ public class Dungeon {
 	private static final String QUESTS		= "quests";
 	private static final String BADGES		= "badges";
 	
-	public static void saveGame( int save ) {
-		try {
-			Bundle bundle = new Bundle();
+	// Once a finale deletes its run, pause/dispose callbacks must not recreate it.
+    private static volatile boolean completedRunDeleted;
+    public static void saveGame( int save ) {
+        if(completedRunDeleted)return;
+        try { writeGame(save); }
+        catch(IOException e){GamesInProgress.setUnknown(save);ShatteredPixelDungeon.reportException(e);}
+    }
+    private static void writeGame(int save) throws IOException {
+            Bundle bundle = new Bundle();
 
 			bundle.put( INIT_VER, initialVersion );
 			bundle.put( VERSION, version = Game.versionCode );
@@ -647,6 +662,7 @@ public class Dungeon {
 			bundle.put( DEPTH, depth );
 			bundle.put( BRANCH, branch );
 			RouteGame.store(bundle);
+            com.shatteredpixel.shatteredpixeldungeon.content.ReverseGravityAPI.store(bundle);
 			ContentGame.store(bundle);
             com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.store(bundle);
 
@@ -703,13 +719,10 @@ public class Dungeon {
 			
 			FileUtils.bundleToFile( GamesInProgress.gameFile(save), bundle);
 			
-		} catch (IOException e) {
-			GamesInProgress.setUnknown( save );
-			ShatteredPixelDungeon.reportException(e);
-		}
-	}
-	
-	public static void saveLevel( int save ) throws IOException {
+    }
+
+    public static void saveLevel( int save ) throws IOException {
+        if(completedRunDeleted)return;
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.snapshot();
 		Bundle bundle = new Bundle();
 		bundle.put( LEVEL, level );
@@ -719,6 +732,7 @@ public class Dungeon {
 	}
 	
 	public static void saveAll() throws IOException {
+        if(completedRunDeleted)return;
 		if (hero != null && (hero.isAlive() || WndResurrect.instance != null)) {
 			
 			Actor.fixTime();
@@ -731,6 +745,27 @@ public class Dungeon {
 		}
 	}
 	
+    /** Checked save for endings/easter eggs: never silently swallow a failed game write. */
+    public static void saveAllChecked() throws IOException {
+        if(completedRunDeleted||hero==null||!hero.isAlive())throw new IOException("No active run to save");
+        Actor.fixTime();updateLevelExplored();writeGame(GamesInProgress.curSlot);
+        saveLevel(GamesInProgress.curSlot);GamesInProgress.set(GamesInProgress.curSlot);
+    }
+    /** Tombstone the current run first, then remove its levels. Never touch another slot. */
+    public static void deleteCompletedRun() throws IOException {
+        int slot=GamesInProgress.curSlot;
+        if(slot<1||slot>GamesInProgress.MAX_SLOTS)throw new IOException("Invalid completed slot");
+        completedRunDeleted=true;
+        try {
+            FileUtils.overwriteFile(GamesInProgress.gameFile(slot),1);
+            if(GamesInProgress.gameExists(slot))throw new IOException("Completed run still exists");
+        }catch(RuntimeException|IOException e){completedRunDeleted=false;throw new IOException("Cannot delete completed run",e);}
+        String folder=GamesInProgress.gameFolder(slot);
+        try {for(String file:FileUtils.filesInDir(folder))if(file.contains("depth"))FileUtils.deleteFile(folder+"/"+file);}
+        catch(RuntimeException e){ShatteredPixelDungeon.reportException(e);}
+        GamesInProgress.delete(slot);
+    }
+
 	public static void loadGame( int save ) throws IOException {
 		loadGame( save, true );
 	}
@@ -738,6 +773,7 @@ public class Dungeon {
 	public static void loadGame( int save, boolean fullLoad ) throws IOException {
 		
 		Bundle bundle = FileUtils.bundleFromFile( GamesInProgress.gameFile( save ) );
+        if(fullLoad)completedRunDeleted=false;
 
 		initialVersion = bundle.getInt( INIT_VER );
 		version = bundle.getInt( VERSION );
@@ -846,6 +882,7 @@ public class Dungeon {
 		Notes.migrateLegacyKeys(depth, branch, bundle.contains(GENERATED_LEVELS)
 				? bundle.getIntArray(GENERATED_LEVELS) : null);
 		RouteGame.restore(bundle);
+        com.shatteredpixel.shatteredpixeldungeon.content.ReverseGravityAPI.restore(bundle);
 
 		gold = bundle.getInt( GOLD );
 		energy = bundle.getInt( ENERGY );

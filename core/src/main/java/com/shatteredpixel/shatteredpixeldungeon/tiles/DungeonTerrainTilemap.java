@@ -44,10 +44,44 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat) {
         if (tile == Terrain.ALCHEMY && com.shatteredpixel.shatteredpixeldungeon.content.Alpha81.greatCauldron(Dungeon.level,pos)) tile=Terrain.EMPTY;
+        if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FinalDesertLevel){
+            int v=Math.floorMod(pos*31+pos/7,4);
+            if(tile==Terrain.DESERT_SAND||tile==Terrain.EMPTY)return 320+v;
+            if(tile==Terrain.FROZEN_DUNE)return 324+v;
+            if(tile==Terrain.CRYPT_FLOOR)return 328+v;
+            if(tile==Terrain.CRYPT_SAND)return 332+v;
+            if(tile==Terrain.WALL||tile==Terrain.WALL_DECO)return 336+v;
+            if(tile==Terrain.FROZEN_MIRAGE)return 340+v%3;
+            if(tile==Terrain.BURIAL_SHALLOW)return 343+v;
+            if(tile==Terrain.BURIAL_DEEP)return 347+v;
+            if(tile==Terrain.BURIAL_WALL)return 351+v;
+        }
         if (tile == Terrain.DUSTY_FLOOR) return 290;
         if (tile == Terrain.ATTRACTION_RUNE) return 291;
         if (!flat && Dungeon.hero!=null && Dungeon.level.heroFOV!=null && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.fakeWall(pos))
             return DungeonTileSheet.getRaisedWallTile(Terrain.WALL,pos,Terrain.EMPTY,Terrain.EMPTY,Terrain.EMPTY);
+        if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.WalkingCityLevel){
+            if(tile==Terrain.STASIS_DOOR)return 310;
+            if(tile==Terrain.CITY_PLAZA)return 305;
+            if(tile==Terrain.CITY_COURT)return 308;
+            if(tile==Terrain.CITY_STREET)return 304;
+            if(tile==Terrain.EMPTY)return 311;
+            if(tile==Terrain.WALL)return 306;
+            if(tile==Terrain.WALL_DECO)return 307;
+            if(tile==Terrain.OPEN_DOOR)return 312;
+            if(tile==Terrain.DOOR)return 318;
+        }
+        if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ParadiseCityLevel){
+            if(tile==Terrain.EMPTY)return 313;
+            if(tile==Terrain.SKY_CLOUD)return 314;
+            if(tile==Terrain.SKY_AIR)return 315;
+            if(tile==Terrain.SKY_LILY)return 316;
+            if(tile==Terrain.SKY_SPENT_LILY)return 317;
+        }
+        if(tile==Terrain.STASIS_GRASS)return 302;
+        if(tile==Terrain.STASIS_MAGMA)return 303;
+        if(tile>=Terrain.STASIS_WATER&&tile<=Terrain.ANCIENT_WALKWAY)return 292+tile-Terrain.STASIS_WATER;
+        if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.AncientSewerLevel&&tile==Terrain.EMPTY)return pos%7==0?301:300;
         if (tile == Terrain.ICE) return 256;
         if (tile == Terrain.ICE_BLOCK) return 257;
         if (tile == Terrain.FREEZER) return 258;

@@ -51,7 +51,7 @@ public class IconTitle extends Component {
 	public IconTitle( Item item ) {
 		ItemSprite icon = new ItemSprite();
 		icon( icon );
-		label( Messages.titleCase( item.title() ) );
+		label( Messages.titleCase( com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.title(item) ) );
 		icon.view( item );
 		layout();
 	}

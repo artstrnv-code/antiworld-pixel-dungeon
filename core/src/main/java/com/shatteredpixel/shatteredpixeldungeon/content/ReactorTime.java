@@ -52,7 +52,7 @@ public final class ReactorTime {
         boolean ending=l instanceof ReactorLevel.Arena&&((ReactorLevel.Arena)l).defeated()&&!((ReactorLevel.Arena)l).endingDone();
         if(ending&&glitch>0){glitch+=Math.min(dt,.25f);if(glitch>=6f)finish((ReactorLevel.Arena)l);return;}
         if(ending&&Dungeon.hero.ready&&Actor.isCurrentOrIdle(Dungeon.hero)){
-            if(!victorySaved){try{Dungeon.saveAll();com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.flush();victorySaved=true;}catch(IOException e){ShatteredPixelDungeon.reportException(e);return;}}
+            if(!victorySaved){try{Dungeon.saveAllChecked();com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.migrateAlienVictories();com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.flushChecked();victorySaved=true;}catch(IOException e){ShatteredPixelDungeon.reportException(e);return;}}
             if(glitchRequested){glitch=.01f;return;}
         }
         if(observed!=generation){observed=generation;remaining=interval(l);}
@@ -62,10 +62,19 @@ public final class ReactorTime {
         if(remaining<=0){remaining=interval(l);Dungeon.hero.rest(false);}
     }
     private static void finish(ReactorLevel.Arena arena){
-        closing=true;arena.markEndingDone();
-        try{Dungeon.saveAll();com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.flush();}catch(IOException e){arena.retryEnding();closing=false;glitch=0;ShatteredPixelDungeon.reportException(e);return;}
+        closing=true;
+        try {
+            // RouteGame already recorded the boss victory. Commit global rewards before deletion.
+            if(!com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.context().event("boss.last_survivor")
+                    && !com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.bossDefeated("last_survivor"))
+                throw new IOException("Reactor victory was not recorded");
+            com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.migrateAlienVictories();
+            com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.flushChecked();
+            Badges.saveGlobalChecked(false);com.shatteredpixel.shatteredpixeldungeon.journal.Journal.saveGlobalChecked(false);
+            Dungeon.deleteCompletedRun();arena.markEndingDone();
+        }catch(IOException e){arena.retryEnding();closing=false;glitch=0;glitchRequested=true;ShatteredPixelDungeon.reportException(e);return;}
         if(DeviceCompat.isDesktop()&&System.getProperty("os.name","").toLowerCase(java.util.Locale.ROOT).contains("win")){
-            // No file deletion, no shell interpolation of user input. Console process survives the game.
+            // The completed slot is already deleted; the original console finale survives the game.
             try{
                 java.nio.file.Path script=java.nio.file.Files.createTempFile("APD-ending-",".cmd");
                 String text="@echo off\r\nchcp 65001 >nul\r\ncls\r\necho(Привет\r\necho(похоже, что-то пошло не так\r\necho(мир ускорился настолько, что все сбросилось\r\necho(ваши сохранения потеряны, сорян((\r\n";

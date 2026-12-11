@@ -70,6 +70,13 @@ public class Shopkeeper extends NPC {
 	public static int MAX_BUYBACK_HISTORY = 3;
 	public ArrayList<Item> buybackItems = new ArrayList<>();
 
+    private boolean challengeMerchant,challengeHostile;
+    /** Roll once on generation; the two flags travel with the merchant in saves. */
+    public void markChallengeMerchant(){
+        challengeMerchant=true;
+        challengeHostile=com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.huntress(Dungeon.hero)&&com.shatteredpixel.shatteredpixeldungeon.challenge.ChallengeShopRules.hostile(Dungeon.depth,com.watabou.utils.Random.Float());
+    }
+    public boolean hostileForHuntress(){return !challengeMerchant||challengeHostile;}
 	private int turnsSinceHarmed = -1;
 
 	@Override
@@ -161,6 +168,22 @@ public class Shopkeeper extends NPC {
 		}
 	}
 	
+    /** Resolve after debiting gold, before any item is delivered. */
+    public static boolean challengeFraud(int cell) {
+        if (!Dungeon.isChallenged(com.shatteredpixel.shatteredpixeldungeon.Challenges.CROOKED_SHOPS)) return false;
+        Shopkeeper closest=ownerOf(cell);
+        if(closest==null||!com.shatteredpixel.shatteredpixeldungeon.challenge.ChallengeRules.fraud(com.watabou.utils.Random.Int(2)))return false;
+        closest.flee();return true;
+    }
+
+    private static Shopkeeper ownerOf(int cell) {
+        Shopkeeper closest=null;
+        for(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m:Dungeon.level.mobs)if(m instanceof Shopkeeper) {
+            if(closest==null||Dungeon.level.distance(cell,m.pos)<Dungeon.level.distance(cell,closest.pos))closest=(Shopkeeper)m;
+        }
+        return closest;
+    }
+
 	public void flee() {
 		destroy();
 
@@ -178,8 +201,11 @@ public class Shopkeeper extends NPC {
 
 	@Override
 	public void destroy() {
-		super.destroy();
-		for (Heap heap: Dungeon.level.heaps.valueList()) {
+        boolean crooked=Dungeon.isChallenged(com.shatteredpixel.shatteredpixeldungeon.Challenges.CROOKED_SHOPS);
+        ArrayList<Heap> own=new ArrayList<>();
+        for(Heap h:Dungeon.level.heaps.valueList())if(h.type==Heap.Type.FOR_SALE&&(!crooked||ownerOf(h.pos)==this))own.add(h);
+        super.destroy();
+		for (Heap heap: own) {
 			if (heap.type == Heap.Type.FOR_SALE) {
 				if (ShatteredPixelDungeon.scene() instanceof GameScene) {
 					CellEmitter.get(heap.pos).burst(ElmoParticle.FACTORY, 4);
@@ -254,7 +280,7 @@ public class Shopkeeper extends NPC {
 				options[i++] = Messages.get(Shopkeeper.this, "sell");
 				options[i++] = Messages.get(Shopkeeper.this, "talk");
 				for (Item item : buybackItems){
-					options[i] = Messages.get(Heap.class, "for_sale", item.value(), Messages.titleCase(item.title()));
+					options[i] = Messages.get(Heap.class, "for_sale", item.value(), Messages.titleCase(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.title(item)));
 					if (options[i].length() > maxLen) options[i] = options[i].substring(0, maxLen-3) + "...";
 					i++;
 				}
@@ -272,6 +298,7 @@ public class Shopkeeper extends NPC {
 							Item returned = buybackItems.remove(index-2);
 							Dungeon.gold -= returned.value();
 							Statistics.goldCollected -= returned.value();
+							if (challengeFraud(pos)) return;
 							if (returned instanceof MissileWeapon && returned.isUpgradable()){
 								Buff.affect(Dungeon.hero, MissileWeapon.UpgradedSetTracker.class).levelThresholds.put(((MissileWeapon) returned).setID, returned.level());
 							}
@@ -337,6 +364,8 @@ public class Shopkeeper extends NPC {
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
+        bundle.put("challenge_merchant",challengeMerchant);
+        bundle.put("challenge_hostile",challengeHostile);
 		bundle.put(BUYBACK_ITEMS, buybackItems);
 		bundle.put(TURNS_SINCE_HARMED, turnsSinceHarmed);
 	}
@@ -344,6 +373,8 @@ public class Shopkeeper extends NPC {
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
+        challengeMerchant=bundle.getBoolean("challenge_merchant");
+        challengeHostile=bundle.getBoolean("challenge_hostile");
 		buybackItems.clear();
 		if (bundle.contains(BUYBACK_ITEMS)){
 			for (Bundlable i : bundle.getCollection(BUYBACK_ITEMS)){

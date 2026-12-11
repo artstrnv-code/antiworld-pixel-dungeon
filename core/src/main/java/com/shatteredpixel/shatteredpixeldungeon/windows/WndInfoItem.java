@@ -98,9 +98,9 @@ public class WndInfoItem extends Window {
 	private void fillFields( Item item ) {
 		
 		int color = TITLE_COLOR;
-		if (item.levelKnown && item.level() > 0) {
+		if (!com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.hidden(item) && item.levelKnown && item.level() > 0) {
 			color = ItemSlot.UPGRADED;
-		} else if (item.levelKnown && item.level() < 0) {
+		} else if (!com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.hidden(item) && item.levelKnown && item.level() < 0) {
 			color = ItemSlot.DEGRADED;
 		}
 
@@ -113,6 +113,7 @@ public class WndInfoItem extends Window {
 	}
 
     protected static String itemDescription(Item item){
+        if(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.hidden(item))return com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.info(item);
         return item.info()+com.shatteredpixel.shatteredpixeldungeon.actors.hero.HereticAPI.effectInfo(item)
             +(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact
                 ? com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ArtifactAPI.description((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact)item) : "");

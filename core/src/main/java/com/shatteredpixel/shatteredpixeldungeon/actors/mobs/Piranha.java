@@ -115,8 +115,7 @@ public class Piranha extends Mob {
 	public void die( Object cause ) {
 		super.die( cause );
 		
-		Statistics.piranhasKilled++;
-		Badges.validatePiranhasKilled();
+		if(!(cause instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityMember)){Statistics.piranhasKilled++;Badges.validatePiranhasKilled();}
 	}
 
 	@Override

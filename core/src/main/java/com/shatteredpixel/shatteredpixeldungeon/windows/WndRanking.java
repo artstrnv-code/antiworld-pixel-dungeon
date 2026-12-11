@@ -472,7 +472,10 @@ public class WndRanking extends WndTabbed {
 
 			camera = WndRanking.this.camera;
 
-			float pos = 0;
+			Component content = new Component();
+            com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane pane = new com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane(content);
+            add(pane);
+            float pos = 0;
 
 			for (int i=0; i < Challenges.NAME_IDS.length; i++) {
 
@@ -487,7 +490,7 @@ public class WndRanking extends WndTabbed {
 				}
 				cb.setRect( 0, pos, WIDTH-16, 15 );
 
-				add( cb );
+				content.add( cb );
 
 				IconButton info = new IconButton(Icons.get(Icons.INFO)){
 					@Override
@@ -499,10 +502,12 @@ public class WndRanking extends WndTabbed {
 					}
 				};
 				info.setRect(cb.right(), pos, 16, 15);
-				add(info);
+				content.add(info);
 
 				pos = cb.bottom();
 			}
+            content.setSize(WIDTH, pos);
+            pane.setRect(0, 0, WIDTH, HEIGHT);
 		}
 
 	}

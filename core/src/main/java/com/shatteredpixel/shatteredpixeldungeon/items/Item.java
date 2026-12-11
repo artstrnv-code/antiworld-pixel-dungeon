@@ -74,6 +74,8 @@ public class Item implements Bundlable {
 	public boolean usesTargeting;
 
 	//TODO should these be private and accessed through methods?
+	public int appearanceRevealUntil = -1;
+    public int appearanceSeed;
 	public int image = 0;
 	public int icon = -1; //used as an identifier for items with randomized images
 	
@@ -143,6 +145,7 @@ public class Item implements Bundlable {
 	public boolean doPickUp(Hero hero, int pos) {
         if(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.canInteract(hero))return false;
 		if (collect( hero.belongings.backpack )) {
+            com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.picked(this,pos);
 			
 			GameScene.pickUp( this, pos );
 			Sample.INSTANCE.play( Assets.Sounds.ITEM );
@@ -608,6 +611,8 @@ public class Item implements Bundlable {
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		bundle.put( QUANTITY, quantity );
+        if(appearanceRevealUntil>=0)bundle.put("appearance_reveal_until",appearanceRevealUntil);
+        if(appearanceSeed!=0)bundle.put("appearance_seed",appearanceSeed);
 		bundle.put( LEVEL, level );
 		bundle.put( LEVEL_KNOWN, levelKnown );
 		bundle.put( CURSED, cursed );
@@ -624,6 +629,8 @@ public class Item implements Bundlable {
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		quantity	= bundle.getInt( QUANTITY );
+        appearanceRevealUntil=bundle.contains("appearance_reveal_until")?bundle.getInt("appearance_reveal_until"):-1;
+        appearanceSeed=bundle.getInt("appearance_seed");
 		levelKnown	= bundle.getBoolean( LEVEL_KNOWN );
 		cursedKnown	= bundle.getBoolean( CURSED_KNOWN );
 		
@@ -686,7 +693,7 @@ public class Item implements Bundlable {
 						public void call() {
 							curUser = user;
 							Item i = Item.this.detach(user.belongings.backpack);
-							if (i != null){i.onThrow(cell);com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.thrown(user,i,cell);com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroAPI.thrown(user,enemy);}
+							if (i != null){com.shatteredpixel.shatteredpixeldungeon.levels.TemporalStasisAPI.touch(Dungeon.level,cell);i.onThrow(cell);com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.thrown(user,i,cell);com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroAPI.thrown(user,enemy);}
 							if (curUser.hasTalent(Talent.IMPROVISED_PROJECTILES)
 									&& !(Item.this instanceof MissileWeapon)
 									&& curUser.buff(Talent.ImprovisedProjectileCooldown.class) == null){
@@ -715,7 +722,7 @@ public class Item implements Bundlable {
 							curUser = user;
 							Item i = Item.this.detach(user.belongings.backpack);
 							user.spend(delay);
-							if (i != null){i.onThrow(cell);com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.thrown(user,i,cell);}
+							if (i != null){com.shatteredpixel.shatteredpixeldungeon.levels.TemporalStasisAPI.touch(Dungeon.level,cell);i.onThrow(cell);com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.thrown(user,i,cell);}
 							user.next();
 						}
 					});

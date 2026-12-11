@@ -67,11 +67,12 @@ public class Heap implements Bundlable {
 		CRYSTAL_CHEST,
 		TOMB,
 		SKELETON,
-		REMAINS, FROZEN_SKULL, IRON_MAIDEN, IMPOSSIBLE_CHEST
+		REMAINS, FROZEN_SKULL, IRON_MAIDEN, IMPOSSIBLE_CHEST, STASIS_CHEST
 	}
 	public Type type = Type.HEAP;
 	
 	public int pos = 0;
+    public int challengeLockId;
 	
 	public ItemSprite sprite;
 	public boolean seen = false;
@@ -81,8 +82,21 @@ public class Heap implements Bundlable {
 	
 	public LinkedList<Item> items = new LinkedList<>();
 	
+    /** Build the exact journal key for native and challenge locks. */
+    public com.shatteredpixel.shatteredpixeldungeon.items.keys.Key requiredKey(){
+        com.shatteredpixel.shatteredpixeldungeon.items.keys.Key key;
+        if(type==Type.LOCKED_CHEST)key=new com.shatteredpixel.shatteredpixeldungeon.items.keys.GoldenKey(Dungeon.depth,Dungeon.branch);
+        else if(type==Type.CRYSTAL_CHEST)key=new com.shatteredpixel.shatteredpixeldungeon.items.keys.CrystalKey(Dungeon.depth,Dungeon.branch);
+        else return null;
+        key.challengeLockId=challengeLockId;return key;
+    }
+    public boolean containsChallengeKey(){
+        for(Item i:items)if(i instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.Key&&((com.shatteredpixel.shatteredpixeldungeon.items.keys.Key)i).challengeLockId>0)return true;
+        return false;
+    }
+
 	public void open( Hero hero ) {
-		if(type==Type.IMPOSSIBLE_CHEST)return; // reserved future reward, not obtainable in this release
+		if(type==Type.STASIS_CHEST||type==Type.IMPOSSIBLE_CHEST)return; // reserved future reward, not obtainable in this release
         if(type==Type.IRON_MAIDEN && com.watabou.utils.Random.Int(2)==0){
             for(int o:com.watabou.utils.PathFinder.NEIGHBOURS9){int p=pos+o;if(Dungeon.level.insideMap(p)&&Dungeon.level.passable[p]&&com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(p)==null){com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Skeleton s=new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Skeleton();s.pos=p;com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.add(s);destroy();return;}}
         }
@@ -112,6 +126,7 @@ public class Heap implements Bundlable {
 
 		com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.chest(this);
 		type = Type.HEAP;
+        challengeLockId=0;
 		ArrayList<Item> bonus = RingOfWealth.tryForBonusDrop(hero, 1);
 		if (bonus != null && !bonus.isEmpty()) {
 			items.addAll(0, bonus);
@@ -379,27 +394,28 @@ public class Heap implements Bundlable {
 			case FOR_SALE:
 				Item i = peek();
 				if (size() == 1) {
-					return Messages.get(this, "for_sale", Shopkeeper.sellPrice(i), i.title());
+					return Messages.get(this, "for_sale", Shopkeeper.sellPrice(i), ItemAppearanceAPI.title(i));
 				} else {
-					return i.title();
+					return ItemAppearanceAPI.title(i);
 				}
 			case CHEST:
 				return Messages.get(this, "chest");
 			case LOCKED_CHEST:
-				return Messages.get(this, "locked_chest");
+				return Messages.get(this, "locked_chest")+(challengeLockId==0?"":" #"+challengeLockId);
 			case CRYSTAL_CHEST:
-				return Messages.get(this, "crystal_chest");
+				return Messages.get(this, "crystal_chest")+(challengeLockId==0?"":" #"+challengeLockId);
 			case TOMB:
 				return Messages.get(this, "tomb");
 			case SKELETON:
 				return Messages.get(this, "skeleton");
 			case IRON_MAIDEN: return Messages.get(this,"iron_maiden");
+            case STASIS_CHEST: return Messages.get(this,"stasis_chest");
             case IMPOSSIBLE_CHEST: return Messages.get(this,"impossible_chest");
             case FROZEN_SKULL: return Messages.get(this,"frozen_skull");
             case REMAINS:
                 return Messages.get(this, "remains");
 			default:
-				return peek().title();
+				return ItemAppearanceAPI.title(peek());
 		}
 	}
 
@@ -410,6 +426,7 @@ public class Heap implements Bundlable {
 			case LOCKED_CHEST:
 				return Messages.get(this, "locked_chest_desc");
 			case CRYSTAL_CHEST:
+                if(challengeLockId!=0)return Messages.get(com.shatteredpixel.shatteredpixeldungeon.Challenges.class,"chest_madness_crystal");
 				if (peek() instanceof Artifact)
 					return Messages.get(this, "crystal_chest_desc", Messages.get(this, "artifact") );
 				else if (peek() instanceof Wand)
@@ -421,12 +438,13 @@ public class Heap implements Bundlable {
 			case SKELETON:
 				return Messages.get(this, "skeleton_desc");
 			case IRON_MAIDEN: return Messages.get(this,"iron_maiden_desc");
+            case STASIS_CHEST: return Messages.get(this,"stasis_chest_desc");
             case IMPOSSIBLE_CHEST: return Messages.get(this,"impossible_chest_desc");
             case FROZEN_SKULL: return Messages.get(this,"frozen_skull_desc");
             case REMAINS:
                 return Messages.get(this, "remains_desc");
 			default:
-				return peek().info();
+				return ItemAppearanceAPI.hidden(peek())?ItemAppearanceAPI.info(peek()):peek().info();
 		}
 	}
 
@@ -442,6 +460,7 @@ public class Heap implements Bundlable {
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		pos = bundle.getInt( POS );
+        challengeLockId=bundle.getInt("challenge_lock_id");
 		seen = bundle.getBoolean( SEEN );
 		type = Type.valueOf( bundle.getString( TYPE ) );
 		
@@ -468,6 +487,7 @@ public class Heap implements Bundlable {
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		bundle.put( POS, pos );
+        if(challengeLockId!=0)bundle.put("challenge_lock_id",challengeLockId);
 		bundle.put( SEEN, seen );
 		bundle.put( TYPE, type );
 		bundle.put( ITEMS, items );

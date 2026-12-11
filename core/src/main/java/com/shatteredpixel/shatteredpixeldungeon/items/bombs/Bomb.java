@@ -143,6 +143,8 @@ public class Bomb extends Item {
 	}
 
 	public void explode(int cell){
+        // Wake after destructive processing, so the initiating bomb does not break the sealed container.
+        com.shatteredpixel.shatteredpixeldungeon.levels.Level cityEventLevel=Dungeon.level;
 		//We're blowing up, so no need for a fuse anymore.
 		if (fuse != null) {
 			fuse.snuff();
@@ -173,7 +175,7 @@ public class Bomb extends Item {
 				if (PathFinder.distance[i] != Integer.MAX_VALUE) {
 					affectedCells.add(i);
 					Char ch = Actor.findChar(i);
-					if (ch != null) {
+					if (ch != null && !affectedChars.contains(ch)) {
 						affectedChars.add(ch);
 					}
 				}
@@ -187,6 +189,7 @@ public class Bomb extends Item {
                 for(int offset:PathFinder.NEIGHBOURS8){int q=p+offset;if(Dungeon.level.insideMap(q)&&explodable[q]&&included.add(q)){affectedCells.add(q);Char ch=Actor.findChar(q);if(ch!=null&&!affectedChars.contains(ch))affectedChars.add(ch);}}
             }
 			for (int i : affectedCells){
+                com.shatteredpixel.shatteredpixeldungeon.levels.TemporalStasisAPI.touch(Dungeon.level,i);
 				if (Dungeon.level.heroFOV[i]) {
 					CellEmitter.get(i).burst(SmokeParticle.FACTORY, 4);
 				}
@@ -235,7 +238,9 @@ public class Bomb extends Item {
 				Dungeon.observe();
 			}
 		}
-	}
+	
+        com.shatteredpixel.shatteredpixeldungeon.levels.AncientCityEventAPI.wake(cityEventLevel,cell,com.shatteredpixel.shatteredpixeldungeon.levels.AncientCityEventAPI.Reason.BOMB);
+    }
 	
 	@Override
 	public boolean isUpgradable() {

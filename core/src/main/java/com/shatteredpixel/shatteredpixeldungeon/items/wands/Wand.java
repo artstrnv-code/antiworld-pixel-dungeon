@@ -141,7 +141,7 @@ public abstract class Wand extends Item {
         final Hero old=curUser;final Item oldItem=curItem;curUser=hero;curItem=this;
         final Ballistica bolt=new Ballistica(hero.pos,target,collisionProperties(target));
         if(bolt.collisionPos==hero.pos){curUser=old;curItem=oldItem;done.call();return;}
-        fx(bolt,()->{try{onZap(bolt);}finally{curUser=old;curItem=oldItem;done.call();}});
+        fx(bolt,()->{try{com.shatteredpixel.shatteredpixeldungeon.levels.TemporalStasisAPI.touch(Dungeon.level,bolt.collisionPos);onZap(bolt);}finally{curUser=old;curItem=oldItem;done.call();}});
     }
     public abstract void onZap(Ballistica attack);
 
@@ -762,7 +762,8 @@ public abstract class Wand extends Item {
 						if (curWand.cursed && !curWand.cursedKnown){
 							GLog.n(Messages.get(Wand.class, "curse_discover", curWand.name()));
 						}
-						CursedWand.cursedZap(curWand,
+						com.shatteredpixel.shatteredpixeldungeon.levels.TemporalStasisAPI.touch(Dungeon.level,new Ballistica(curUser.pos,target,Ballistica.MAGIC_BOLT).collisionPos);
+                        CursedWand.cursedZap(curWand,
 								curUser,
 								new Ballistica(curUser.pos, target, Ballistica.MAGIC_BOLT),
 								new Callback() {
@@ -774,7 +775,7 @@ public abstract class Wand extends Item {
 					} else {
 						curWand.fx(shot, new Callback() {
 							public void call() {
-								curWand.onZap(shot);
+								com.shatteredpixel.shatteredpixeldungeon.levels.TemporalStasisAPI.touch(Dungeon.level,shot.collisionPos);curWand.onZap(shot);
 								if (Random.Float() < WondrousResin.extraCurseEffectChance()){
 									WondrousResin.forcePositive = true;
 									CursedWand.cursedZap(curWand,

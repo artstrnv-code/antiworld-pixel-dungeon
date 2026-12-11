@@ -37,11 +37,12 @@ public class TargetedCell extends Image implements Bundlable {
 
 	private float alpha;
     public int markerColor=0xFF0000;
+    private String hazardTexture; private float hazardAngle;
 
 	public static SparseArray<TargetedCell> cells = new SparseArray<>();
 
 	public void reset( int pos, float time ){
-		copy(Icons.get(Icons.TARGET));
+		if(hazardTexture==null||hazardTexture.isEmpty()){copy(Icons.get(Icons.TARGET));angle=0;}else{texture("effects/"+hazardTexture+".png");frame(0,0,16,16);angle=hazardAngle;}
 		origin.set( width/2f );
 		camera = null;
 
@@ -61,8 +62,11 @@ public class TargetedCell extends Image implements Bundlable {
 		}
 	}
 
-	@Override
-	public void update() {
+	public void clearHazard(){hazardTexture=null;hazardAngle=0;}
+    public void hazard(String texture,int dx,int dy){hazardTexture=texture;hazardAngle=texture==null?0:(float)Math.toDegrees(Math.atan2(dy,dx));reset(pos,time);}
+    @Override
+    public void update() {
+        if(hazardTexture!=null&&!hazardTexture.isEmpty())frame((int)(Game.timeTotal*4)%2*16,0,16,16);
 		alpha -= Game.elapsed;
 		if (time >= Actor.now()){
 			alpha = Math.max(alpha, 0.6f);
@@ -94,13 +98,13 @@ public class TargetedCell extends Image implements Bundlable {
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		bundle.put(POS, pos);bundle.put(COLOR,markerColor);
-		bundle.put(TIME, time);
+		bundle.put(TIME, time);if(hazardTexture!=null){bundle.put("hazard_texture",hazardTexture);bundle.put("hazard_angle",hazardAngle);}
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		pos = bundle.getInt(POS);markerColor=bundle.contains(COLOR)?bundle.getInt(COLOR):0xFF0000;
-		time = bundle.getFloat(TIME);
+		time = bundle.getFloat(TIME);hazardTexture=bundle.contains("hazard_texture")?bundle.getString("hazard_texture"):null;hazardAngle=bundle.getFloat("hazard_angle");
 	}
 
 }

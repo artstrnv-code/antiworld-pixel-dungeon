@@ -43,7 +43,10 @@ public final class BonusMobs {
         @Override public void aggro(Char ch){if(Dungeon.hero.buff(BonusBuffs.Marked.class)!=null)super.aggro(ch);}
         @Override public void beckon(int c){if(Dungeon.hero.buff(BonusBuffs.Marked.class)!=null)super.beckon(c);}
     }
-    public static class RedCell extends HardMobs.Base {{spriteClass=BonusMobSprite.RedCell.class;stats(85,13,24,27,17,6,11,28);baseSpeed=.65f;}}
+    public static class RedCell extends HardMobs.Base {
+        {spriteClass=BonusMobSprite.RedCell.class;stats(85,13,24,27,17,6,11,28);baseSpeed=.65f;}
+        @Override public void rollToDropLoot(){super.rollToDropLoot();if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.PulsatingPlaceLevel&&Random.Int(4)==0)drop(new com.shatteredpixel.shatteredpixeldungeon.items.SealedBubble());}
+    }
     public static class ATP extends HardMobs.Base {
         {spriteClass=BonusMobSprite.ATP.class;stats(32,4,9,27,18,2,8,28);}
         @Override public int attackProc(Char c,int d){switch(Random.Int(5)){case 0:Buff.affect(c,Weakness.class,5f);break;case 1:Buff.affect(c,Vulnerable.class,5f);break;default:Buff.affect(c,BonusBuffs.Marked.class,8f);}return super.attackProc(c,d);}

@@ -169,6 +169,8 @@ public class Ring extends KindofMisc {
 		}
 	}
 	
+	public String chaosName(){return Messages.get(Ring.class, com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.label(this,gems));}
+	public int chaosImage(){return com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.icon(this,gems);}
 	@Override
 	public String name() {
 		return isKnown() ? super.name() : Messages.get(Ring.class, gem);

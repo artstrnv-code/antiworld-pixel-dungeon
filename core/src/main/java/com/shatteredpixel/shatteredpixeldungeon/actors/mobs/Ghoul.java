@@ -105,7 +105,7 @@ public class Ghoul extends Mob {
 	@Override
 	protected boolean act() {
 		//create a child
-		if (partnerID == -1){
+		if (canLifeLink() && partnerID == -1){
 			
 			ArrayList<Integer> candidates = new ArrayList<>();
 			
@@ -149,6 +149,7 @@ public class Ghoul extends Mob {
 	}
 
 	private boolean beingLifeLinked = false;
+    protected boolean canLifeLink(){return true;}
 
     private static void crumpleSprite(Ghoul ghoul){
         if(ghoul.sprite instanceof GhoulSprite)((GhoulSprite)ghoul.sprite).crumple();
@@ -158,7 +159,7 @@ public class Ghoul extends Mob {
 
 	@Override
 	public void die(Object cause) {
-		if (cause != Chasm.class && cause != GhoulLifeLink.class && !Dungeon.level.pit[pos]){
+		if (canLifeLink() && cause != Chasm.class && cause != GhoulLifeLink.class && !Dungeon.level.pit[pos]){
 			Ghoul nearby = GhoulLifeLink.searchForHost(this);
 			if (nearby != null){
 				beingLifeLinked = true;
@@ -366,7 +367,7 @@ public class Ghoul extends Mob {
 
 			for (Char ch : Actor.chars()){
 				//don't count hero ally ghouls or duel frozen ghouls
-				if (ch != dieing && ch instanceof Ghoul
+				if (ch != dieing && ch instanceof Ghoul && ((Ghoul)ch).canLifeLink()
 						&& ch.alignment == dieing.alignment
 						&& ch.buff(Challenge.SpectatorFreeze.class) == null){
 					if (ch.fieldOfView == null){

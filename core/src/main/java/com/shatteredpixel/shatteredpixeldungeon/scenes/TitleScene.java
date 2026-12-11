@@ -200,7 +200,7 @@ public class TitleScene extends PixelScene {
 		btnJournal.icon(Icons.get(Icons.JOURNAL));
 		add(btnJournal);
 
-		btnNews = new StyledButton(GREY_TR,"APD"){ @Override protected void onClick(){ShatteredPixelDungeon.scene().add(new com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage("Antiworld Pixel Dungeon — Shattered Pixel Dungeon fork"));}};
+		btnNews = new StyledButton(GREY_TR, Messages.lang().code().equals("ru")?"Языки":"Languages",6){ @Override protected void onClick(){com.shatteredpixel.shatteredpixeldungeon.windows.WndLanguageLab.open();}};
 		btnNews.icon(Icons.get(Icons.NEWS));
 		add(btnNews);
 
@@ -329,8 +329,16 @@ public class TitleScene extends PixelScene {
 			// APD: no upstream support prompt.
 		}
 
-		fadeIn();
-	}
+        fadeIn();
+        if (SPDSettings.apdPlayerName().isEmpty()) promptAPDName();
+    }
+    private void promptAPDName(){
+        add(new com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput("Имя героя / Hero name",null,"",32,false,"OK",null){
+            @Override public void onSelect(boolean positive,String value){
+                if(positive&&!value.trim().isEmpty())SPDSettings.apdPlayerName(value.trim());else promptAPDName();
+            }
+        });
+    }
 
 	private float uiAlpha;
 

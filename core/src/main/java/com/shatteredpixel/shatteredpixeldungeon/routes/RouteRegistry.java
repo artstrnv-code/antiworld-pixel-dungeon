@@ -7,7 +7,10 @@ import java.util.function.Supplier;
 /** GPL-3.0-or-later. Engine-independent definitions for the dungeon graph. */
 public final class RouteRegistry<F> {
     // SPD uses depth as a scaling/visual coordinate. Branches 0 and 1 are native.
-    public static final int MAX_DEPTH = 26, MAX_BRANCH = 1000000;
+    public static final int MAX_NATIVE_DEPTH=26, MAX_DEPTH=40, MAX_BRANCH=1000000;
+    public static boolean validAddress(int depth,int branch){
+        return branch>=0&&branch<=MAX_BRANCH&&depth>=1&&depth<=(branch<2?MAX_NATIVE_DEPTH:branch==66?MAX_DEPTH:29);
+    }
     public static String id(String value) {
         if (value == null || !value.matches("[A-Za-z0-9_.-]+"))
             throw new IllegalArgumentException("Invalid stable ID: " + value);
@@ -16,7 +19,7 @@ public final class RouteRegistry<F> {
     public static final class Address {
         public final int depth, branch;
         public Address(int depth, int branch) {
-            if (depth < 1 || depth > MAX_DEPTH || branch < 0 || branch > MAX_BRANCH)
+            if (!validAddress(depth,branch))
                 throw new IllegalArgumentException("Unsupported floor coordinates: " + depth + "/" + branch);
             this.depth = depth; this.branch = branch;
         }

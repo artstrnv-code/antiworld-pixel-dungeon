@@ -811,6 +811,7 @@ public class Hero extends Char {
         if(buff(Alpha25Buffs.Shiny.class)!=null)speed*=1.15f;
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.injected(this))speed*=2f;
 		
+		if(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FinalDesertLevel && pos>=0 && pos<Dungeon.level.length() && Dungeon.level.map[pos]==Terrain.BURIAL_DEEP)speed*=0.5f;
 		return speed * com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.speed(this);
 		
 	}
@@ -929,6 +930,7 @@ public class Hero extends Char {
 	
 	@Override
 	public boolean act() {
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.warm(Dungeon.level,this);
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.weatherTick();
         TaintedRogueAPI.maintain(this);
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.ensureMageCharge(this);
@@ -1250,9 +1252,9 @@ public class Hero extends Char {
 						boolean important = item.unique && item.isIdentified() &&
 								(item instanceof Scroll || item instanceof Potion);
 						if (important) {
-							GLog.p( Messages.capitalize(Messages.get(this, "you_now_have", item.name())) );
+							GLog.p( Messages.capitalize(Messages.get(this, "you_now_have", com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.name(item))) );
 						} else {
-							GLog.i( Messages.capitalize(Messages.get(this, "you_now_have", item.name())) );
+							GLog.i( Messages.capitalize(Messages.get(this, "you_now_have", com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.name(item))) );
 						}
 					}
 					
@@ -1307,11 +1309,12 @@ public class Hero extends Char {
 			Heap heap = Dungeon.level.heaps.get( dst );
 			if (heap != null && (heap.type != Type.HEAP && heap.type != Type.FOR_SALE)) {
 
-				boolean noKey = heap.type==Type.IMPOSSIBLE_CHEST; // red-key reward is reserved
+				if(heap.type==Type.STASIS_CHEST){GLog.w(Messages.get(heap,"stasis_chest_desc"));ready();return false;}
+                boolean noKey = heap.type==Type.IMPOSSIBLE_CHEST; // red-key reward is reserved
 				if (heap.type == Type.LOCKED_CHEST){
-					noKey = Notes.keyCount(new GoldenKey(Dungeon.depth)) < 1;
+					noKey = Notes.keyCount(heap.requiredKey()) < 1;
 				} else if (heap.type == Type.CRYSTAL_CHEST){
-					noKey = Notes.keyCount(new CrystalKey(Dungeon.depth)) < 1;
+					noKey = Notes.keyCount(heap.requiredKey()) < 1;
 				}
 
 				if (noKey){
@@ -1360,6 +1363,7 @@ public class Hero extends Char {
 	
 	private boolean actUnlock( HeroAction.Unlock action ) {
 		int doorCell = action.dst;
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.lockedDoor(Dungeon.level,doorCell)){ready();return false;}
 		if (Dungeon.level.adjacent( pos, doorCell )) {
 			path = null;
 			
@@ -1728,7 +1732,7 @@ public class Hero extends Char {
 		default:
 		}
 		
-		return damage;
+		return com.shatteredpixel.shatteredpixeldungeon.items.world.SunPendant.onHit(this,enemy,damage);
 	}
 	
 	@Override
@@ -2006,6 +2010,9 @@ public class Hero extends Char {
             step=com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GuardianMind.reverseStep(pos,step);
             if(step<0){interrupt();spend(1f);return true;}
         }
+        // A J$ safe script cannot accidentally step onto a discovered trap,
+        // even when a native action or reversed movement selected the final cell.
+        if (step != -1 && com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.avoidsKnownTrap(this,step)) return false;
         if (step != -1 && com.shatteredpixel.shatteredpixeldungeon.actors.mobs.JasgMobs.targetAt(step)==null && com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.canMove(this,step)) {
 
 			float delay = 1;
@@ -2566,6 +2573,7 @@ public class Hero extends Char {
 			} else if (Dungeon.level.distance(pos, doorCell) <= 1) {
 				boolean hasKey = true;
 				if(door==Terrain.RED_DOOR){
+                    if(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.lockedDoor(Dungeon.level,doorCell)){ready();return;}
                     com.shatteredpixel.shatteredpixeldungeon.items.keys.RedKey key=belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.keys.RedKey.class);
                     hasKey=key!=null; if(hasKey){key.detach(belongings.backpack);Level.set(doorCell,Terrain.DOOR);}
                 } else if (door == Terrain.LOCKED_DOOR) {
@@ -2621,13 +2629,13 @@ public class Hero extends Char {
 				if (heap.type == Type.SKELETON || heap.type == Type.REMAINS || heap.type == Type.FROZEN_SKULL) {
 					Sample.INSTANCE.play( Assets.Sounds.BONES );
 				} else if (heap.type == Type.LOCKED_CHEST){
-					hasKey = Notes.remove(new GoldenKey(Dungeon.depth));
-					if (hasKey && keyUseTrack != null){
+					hasKey = Notes.remove(heap.requiredKey());
+					if (hasKey && keyUseTrack != null && heap.challengeLockId==0){
 						keyUseTrack.processGoldLockOpened();
 					}
 				} else if (heap.type == Type.CRYSTAL_CHEST){
-					hasKey = Notes.remove(new CrystalKey(Dungeon.depth));
-					if (hasKey && keyUseTrack != null){
+					hasKey = Notes.remove(heap.requiredKey());
+					if (hasKey && keyUseTrack != null && heap.challengeLockId==0){
 						keyUseTrack.processCrystalLockOpened();
 					}
 				}

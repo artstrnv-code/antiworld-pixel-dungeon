@@ -1006,6 +1006,8 @@ public abstract class Mob extends Char {
 	}
 	
 	
+    private boolean communityKill;
+
 	@Override
 	public void destroy() {
 		
@@ -1018,7 +1020,7 @@ public abstract class Mob extends Char {
 			GameScene.updateFog(pos, 2);
 		}
 
-		if (Dungeon.hero.isAlive()) {
+		if (Dungeon.hero.isAlive() && !communityKill) {
 			
 			if (alignment == Alignment.ENEMY) {
 				Statistics.enemiesSlain++;
@@ -1064,6 +1066,7 @@ public abstract class Mob extends Char {
 	
 	@Override
 	public void die( Object cause ) {
+        communityKill=cause instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityMember;
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.joeDeath(this,cause);
         
 

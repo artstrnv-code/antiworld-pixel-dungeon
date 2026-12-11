@@ -41,7 +41,9 @@ public abstract class TarotCard extends Item {
  @Override public ArrayList<String> actions(Hero h){ArrayList<String> a=super.actions(h);a.add("READ");return a;}
  @Override public void execute(Hero h,String action){super.execute(h,action);if(!"READ".equals(action)||!h.belongings.contains(this))return;if(this instanceof Chariot){((Chariot)this).choose(h);return;} if(this instanceof Empress){((Empress)this).choose(h);return;} consume(h);apply(h);if(h.isAlive() && !(this instanceof Death) && !(this instanceof ReversedHangedMan) && (!(this instanceof ReversedDeath) || h.HP>0))h.spendAndNext(1);}
  protected abstract void apply(Hero h);
- protected final void consume(Hero h){detach(h.belongings.backpack);Catalog.countUse(getClass());}
+ /** Upright and reversed arcana are explicit classes, not a property of the item's stack. */
+ public final boolean upright(){return !getClass().getSimpleName().startsWith("Reversed");}
+ protected final void consume(Hero h){detach(h.belongings.backpack);Catalog.countUse(getClass());AncientCityEventAPI.wake(Dungeon.level,h.pos,AncientCityEventAPI.Reason.ARCANA);com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.RoomItemEvents.used(h,this,h.pos);}
  private static void give(Hero h,Item i){if(!i.collect())Dungeon.level.drop(i,h.pos);}
  public static class NextFloor extends Buff {
   public int chances,penalty,source=-1;
@@ -69,7 +71,7 @@ public abstract class TarotCard extends Item {
  public static class ReversedMagician extends TarotCard {{image=ItemSpriteSheet.lastSurvivorTarot(3);} protected void apply(Hero h){give(h,new PhantomMagicMissile());}}
  public static class Chariot extends TarotCard {{image=ItemSpriteSheet.lastSurvivorTarot(4);} protected void apply(Hero h){} void choose(Hero h){GameScene.selectCell(new CellSelector.Listener(){
   public void onSelect(Integer c){Level l=Dungeon.level;if(c==null||!h.belongings.contains(Chariot.this)||c<0||c>=l.length()||!(l.visited[c]||l.mapped[c])||!l.passable[c]||l.pit[c]||Actor.findChar(c)!=null)return;
-   ScrollOfTeleportation.appear(h,c);l.occupyCell(h);Dungeon.observe();GameScene.updateFog();consume(h);h.spendAndNext(1);}
+   consume(h);ScrollOfTeleportation.appear(h,c);l.occupyCell(h);Dungeon.observe();GameScene.updateFog();h.spendAndNext(1);}
   public String prompt(){return Messages.get(Chariot.this,"prompt");}
  });}}
  public static class ReversedChariot extends TarotCard {{image=ItemSpriteSheet.lastSurvivorTarot(5);} protected void apply(Hero h){Buff.affect(h,ChariotCycle.class).start();}}

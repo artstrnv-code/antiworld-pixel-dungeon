@@ -226,7 +226,11 @@ public abstract class Scroll extends Item {
     public abstract void doRead();
 
 	public void readAnimation() {
-        if(!anonymous)com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.scroll(curUser,worldReadOrigin>=0?worldReadOrigin:curUser.pos);
+        if(!anonymous){
+            int origin=worldReadOrigin>=0?worldReadOrigin:curUser.pos;
+            com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.scroll(curUser,origin);
+            com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.RoomItemEvents.used(curUser,this,origin);
+        }
         worldReadOrigin=-1;
 		Invisibility.dispel();
 		curUser.spend( TIME_TO_READ );
@@ -270,6 +274,8 @@ public abstract class Scroll extends Item {
 		return this;
 	}
 	
+	public String chaosName(){return Messages.get(this, com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.label(this,labelImages()));}
+	public int chaosImage(){return com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.icon(this,labelImages());}
 	@Override
 	public String name() {
 		return isKnown() ? super.name() : Messages.get(this, rune);

@@ -92,6 +92,7 @@ public class Freezing extends Blob {
 		
 		Heap heap = Dungeon.level.heaps.get( cell );
 		if (heap != null) heap.freeze();
+        com.shatteredpixel.shatteredpixeldungeon.levels.FrozenEnvironment.freezeWater(cell);
 	}
 	
 	@Override

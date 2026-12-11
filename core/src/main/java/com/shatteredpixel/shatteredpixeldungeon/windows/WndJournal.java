@@ -520,7 +520,7 @@ public class WndJournal extends WndTabbed {
 						public boolean onClick(float x, float y) {
 							if (inside(x, y)) {
 								Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.7f, 0.7f, 1.2f );
-								GameScene.show(new CustomNoteButton.CustomNoteWindow(rec, WndJournal.INSTANCE));
+								if(rec.title().startsWith("APD inscription "))GameScene.show(new WndAncientInscription(rec.title(),rec.desc()));else GameScene.show(new CustomNoteButton.CustomNoteWindow(rec, WndJournal.INSTANCE));
 								return true;
 							} else {
 								return false;

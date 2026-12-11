@@ -118,7 +118,15 @@ public class Assets {
 	}
 
 	public static class Music {
-		public static final String THEME_1              = "music/theme_1.ogg";
+		public static final String WALKING_CITY = "music/apd_walking_city.ogg";
+        public static final String WALKING_CASTLE = "music/apd_walking_castle.ogg";
+        public static final String PARADISE_CITY = "music/apd_paradise_city.ogg";
+        public static final String BETRAYER = "music/apd_betrayer.ogg";
+        public static final String ENCHANTED_DESERT = "music/apd_enchanted_desert.ogg";
+        public static final String ANCIENT_CRYPT = "music/apd_ancient_crypt.ogg";
+        public static final String ANCIENT_DJINN = "music/apd_ancient_djinn.ogg";
+
+        public static final String THEME_1              = "music/theme_1.ogg";
 		public static final String THEME_2              = "music/theme_2.ogg";
 		public static final String THEME_FINALE         = "music/theme_finale.ogg";
 

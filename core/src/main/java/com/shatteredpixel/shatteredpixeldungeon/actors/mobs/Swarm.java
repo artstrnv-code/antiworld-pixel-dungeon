@@ -124,8 +124,9 @@ public class Swarm extends Mob {
 		return 10;
 	}
 	
+	protected Swarm newClone(){return new Swarm();}
 	private Swarm split() {
-		Swarm clone = new Swarm();
+		Swarm clone = newClone();
 		clone.generation = generation + 1;
 		clone.EXP = 0;
 		if (buff( Burning.class ) != null) {

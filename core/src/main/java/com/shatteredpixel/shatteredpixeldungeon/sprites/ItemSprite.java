@@ -198,8 +198,11 @@ public class ItemSprite extends MovieClip {
 		}
 	}
 
+	private Item appearanceItem;
+	private int appearanceTurn = -1;
 	public ItemSprite view( Item item ){
-		view(item.image(), item.glowing());
+		view(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.image(item), com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.glow(item));
+        appearanceItem=item;appearanceTurn=com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.turn();
 		Emitter emitter = item.emitter();
 		if (emitter != null && parent != null) {
 			emitter.pos( this );
@@ -228,6 +231,7 @@ public class ItemSprite extends MovieClip {
 			case SKELETON:
 				view( ItemSpriteSheet.BONES, null ); break;
 			case IRON_MAIDEN: view(ItemSpriteSheet.IRON_MAIDEN,null);break;
+            case STASIS_CHEST: view(ItemSpriteSheet.STASIS_CHEST,null);break;
             case IMPOSSIBLE_CHEST: view(ItemSpriteSheet.IMPOSSIBLE_CHEST,null);break;
             case FROZEN_SKULL: view(ItemSpriteSheet.FROZEN_SKULL,null);break;
             case REMAINS:
@@ -242,6 +246,7 @@ public class ItemSprite extends MovieClip {
 	}
 	
 	public ItemSprite view( int image, Glowing glowing ) {
+        appearanceItem=null;
 		if (this.emitter != null) this.emitter.killAndErase();
 		emitter = null;
 		frame( image );
@@ -325,6 +330,11 @@ public class ItemSprite extends MovieClip {
 	@Override
 	public synchronized void update() {
 		super.update();
+        if(appearanceItem!=null&&Dungeon.isChallenged(com.shatteredpixel.shatteredpixeldungeon.Challenges.COLOR_CHAOS)&&appearanceTurn!=com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.turn()){
+            appearanceTurn=com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.turn();
+            frame(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.image(appearanceItem));
+            glow(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.glow(appearanceItem));
+        }
 
 		visible = (heap == null || heap.seen);
 

@@ -30,6 +30,12 @@ public final class RegionIntroAPI {
         register("jasg", JasgLevel.class,JasgBossLevel.class);
         register("alien", AlienLevel.class, AlienLevel.Arena.class);
         register("reactor",ReactorLevel.class,ReactorLevel.Arena.class);
+        register("ancient_sewers",AncientSewerLevel.class,AncientSewerBossLevel.class);
+        register("ancient_prison",AncientPrisonLevel.class,AncientPrisonLevel.Arena.class);
+        register("great_mines",GreatMinesLevel.class,GreatMinesLevel.Arena.class);
+        register("walking_city",WalkingCityLevel.class,WalkingCastleLevel.class);
+        register("paradise_city",ParadiseCityLevel.class);
+        register("enchanted_desert",FinalDesertLevel.class);
     }
     private RegionIntroAPI() {}
     @SafeVarargs

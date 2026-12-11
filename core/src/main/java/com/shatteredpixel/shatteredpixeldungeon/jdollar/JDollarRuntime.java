@@ -9,6 +9,9 @@ import java.util.function.Consumer;
  * object heap, capability table and shared computation budget across all nested blocks. */
 public final class JDollarRuntime {
     private JDollarRuntime(){}
+    // A large observed floor and inventory can require more than the original
+    // 10k primitive VM operations to select one turn. Keep a finite J$-only cap.
+    public static final int MAX_STEPS_WITHOUT_ACTION=100_000;
     static final class Abort extends JpmInterpreter.ControlFlow {Abort(String message){super(message);}}
     static final class ReturnSignal extends JpmInterpreter.ControlFlow {final Object value;ReturnSignal(Object value){super("return");this.value=value;}}
     public static JpmInterpreter.Result run(String source,Runnable open,Consumer<String> markdown,Consumer<String> plain){
@@ -43,7 +46,7 @@ public final class JDollarRuntime {
             if(Thread.currentThread().isInterrupted())throw new Abort("execution stopped");
             if(epoch!=environment.actionEpoch()){epoch=environment.actionEpoch();sinceAction=0;}
             if(steps<Integer.MAX_VALUE)steps++;
-            if(++sinceAction>JpmInterpreter.MAX_STEPS)throw new Abort("instruction budget exceeded without a game turn");
+            if(++sinceAction>MAX_STEPS_WITHOUT_ACTION)throw new Abort("instruction budget exceeded without a game turn");
         }
         Object block(String code){
             tick();if(++depth>JpmInterpreter.MAX_DEPTH){depth--;throw new Abort("call depth limit");}

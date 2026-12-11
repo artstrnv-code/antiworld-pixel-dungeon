@@ -139,12 +139,15 @@ public class NoosaScript extends Script {
 
 		buffer.bind();
 
-		aXY.vertexBuffer( 2, 4, 0 );
-		aUV.vertexBuffer( 2, 4, 2 );
-
-		buffer.release();
-		
-		Gdx.gl20.glDrawElements( Gdx.gl20.GL_TRIANGLES, Quad.SIZE * length, Gdx.gl20.GL_UNSIGNED_SHORT, Quad.SIZE * Short.SIZE/8 * offset );
+        // GL_UNSIGNED_SHORT addresses at most 16,384 quads. Rebase for each batch.
+        for (int done=0; done<length;) {
+            int count=Math.min(16384,length-done), base=(offset+done)*16;
+            aXY.vertexBuffer(2,4,base);
+            aUV.vertexBuffer(2,4,base+2);
+            Gdx.gl20.glDrawElements(Gdx.gl20.GL_TRIANGLES,Quad.SIZE*count,Gdx.gl20.GL_UNSIGNED_SHORT,0);
+            done+=count;
+        }
+        buffer.release();
 	}
 
 	//a static brightness multiplier that is applied to all color math

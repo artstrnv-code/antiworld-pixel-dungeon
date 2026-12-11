@@ -91,7 +91,9 @@ public class InventorySlot extends ItemSlot {
 
 			bg.texture( TextureCache.createSolid( equipped ? EQUIPPED : NORMAL ) );
 			bg.resetColor();
-			if (item.cursed && item.cursedKnown) {
+			if(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.hidden(item)) {
+                applyChaosColor(item);
+            } else if (item.cursed && item.cursedKnown) {
 				bg.ra = +0.3f;
 				bg.ga = -0.15f;
 				bg.ba = -0.15f;
@@ -116,6 +118,24 @@ public class InventorySlot extends ItemSlot {
 			bg.resetColor();
 		}
 	}
+
+    private void applyChaosColor(Item item){
+        bg.resetColor();
+        switch(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.index(item,3)){
+            case 0:bg.ra=.3f;bg.ga=-.15f;bg.ba=-.15f;break;
+            case 1:bg.ba=.3f;bg.ra=-.1f;break;
+            default:break;
+        }
+    }
+    private int lastChaosTurn=-1;
+    @Override public void update(){
+        super.update();
+        if(item!=null&&Dungeon.hero!=null&&Dungeon.isChallenged(com.shatteredpixel.shatteredpixeldungeon.Challenges.COLOR_CHAOS)&&lastChaosTurn!=com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.turn()){
+            lastChaosTurn=com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.turn();
+            // Reapply slot presentation, including the real color during the reveal turn.
+            item(item);
+        }
+    }
 
 	public Item item(){
 		return item;

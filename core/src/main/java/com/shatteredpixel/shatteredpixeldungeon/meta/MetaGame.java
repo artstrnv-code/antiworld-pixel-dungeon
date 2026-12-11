@@ -153,11 +153,15 @@ public final class MetaGame {
     public static synchronized void onBadge(Badges.Badge badge) { event("badge." + badge.name()); }
     public static synchronized void flush() {
         if (!loaded || !dirty) return;
-        try {
-            Bundle data = new Bundle(); data.put("schema", 1);
-            data.put("hard_boss_wins", hardBossWins.toArray(new String[0])); data.put("dwarf_wins", dwarfWins); data.put("gnome_wins",gnomeWins); data.put("marks", profile.exportMarks()); data.put("unlocks", profile.exportUnlocks());
-            FileUtils.bundleToFile(FILE, data); dirty = false;
-        } catch (IOException e) { ShatteredPixelDungeon.reportException(e); }
+        try {flushChecked();} catch (IOException e) { ShatteredPixelDungeon.reportException(e); }
+    }
+    /** A destructive finale must know whether rewards are durably written. */
+    public static synchronized void flushChecked() throws IOException {
+        if(!loaded&&!load())throw new IOException("Cannot load meta profile");
+        if(!dirty)return;
+        Bundle data = new Bundle(); data.put("schema", 1);
+        data.put("hard_boss_wins", hardBossWins.toArray(new String[0])); data.put("dwarf_wins", dwarfWins); data.put("gnome_wins",gnomeWins); data.put("marks", profile.exportMarks()); data.put("unlocks", profile.exportUnlocks());
+        FileUtils.bundleToFile(FILE, data); dirty = false;
     }
     /** Fail closed on damaged/newer profiles rather than overwriting them. */
     private static boolean load() {

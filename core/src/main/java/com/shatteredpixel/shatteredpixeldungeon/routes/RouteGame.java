@@ -110,7 +110,7 @@ public final class RouteGame {
     public static void registerBoss(String id, String floorId) { graph.registerBoss(id, floorId); }
     public static void registerEnding(RouteRegistry.Ending ending) { graph.registerEnding(ending); }
     public static RouteRegistry.Floor<Level> floor(int depth, int branch) {
-        if (depth < 1 || depth > RouteRegistry.MAX_DEPTH || branch < 0 || branch > RouteRegistry.MAX_BRANCH) return null;
+        if (!RouteRegistry.validAddress(depth,branch)) return null;
         return graph.floor(new RouteRegistry.Address(depth, branch));
     }
     public static RouteRegistry.Floor<Level> floor(String id) { return graph.floor(id); }
@@ -138,7 +138,7 @@ public final class RouteGame {
         return RouteRegistry.alternateSeed(seed, new RouteRegistry.Address(depth, branch));
     }
     public static String ending() { return run.ending(); }
-    public static void beginRun() { run.reset(); }
+    public static void beginRun() { run.reset(); com.shatteredpixel.shatteredpixeldungeon.content.ReverseGravityAPI.reset(); }
     public static void recordEvent(String id) { run.record(id); }
     public static RouteRegistry.Context context() { return run; }
     public static List<RouteRegistry.Route> routesFrom(String floorId) { return graph.routesFrom(floorId); }
@@ -233,6 +233,7 @@ public final class RouteGame {
         transition.forkAnchor = RouteRegistry.id(id); return transition;
     }
     public static boolean allowed(LevelTransition t) {
+        if(Dungeon.level instanceof FinalDesertLevel&&((FinalDesertLevel)Dungeon.level).terminal())return false;
         if(t.forkReserved!=null)return false;
         if(Dungeon.level instanceof SaucerLevel.Arena&&!((SaucerLevel.Arena)Dungeon.level).defeated())return false;
         if(Dungeon.level instanceof ReactorLevel.Arena){ReactorLevel.Arena arena=(ReactorLevel.Arena)Dungeon.level;if(!arena.defeated()||!arena.endingDone())return false;}
@@ -256,6 +257,17 @@ public final class RouteGame {
         if(Dungeon.level instanceof TearKingLevel && com.shatteredpixel.shatteredpixeldungeon.content.TearsContent.down(20).equals(t.forkRoute) && !((TearKingLevel)Dungeon.level).transporting())return Dungeon.level.activateTransition(hero,t);
         if (com.shatteredpixel.shatteredpixeldungeon.content.MirrorContent.ENTRY.equals(t.forkRoute))
             return com.shatteredpixel.shatteredpixeldungeon.content.MirrorContent.prompt(hero,t,()->activateDirect(t));
+        return activateDirect(t);
+    }
+    /** Item-driven traversal does not create a permanent staircase under the hero. */
+    public static boolean activateItemRoute(Hero hero,String routeId){
+        if(Dungeon.level instanceof FinalDesertLevel&&((FinalDesertLevel)Dungeon.level).terminal())return false;
+        RouteRegistry.Route r=graph.route(routeId);
+        RouteRegistry.Floor<Level> from=currentFloor();
+        if(r==null||from==null||!r.from.equals(from.id)||!r.allowed(run)||hero==null||!hero.isAlive()||Dungeon.level.locked)return false;
+        RouteRegistry.Floor<Level> to=graph.floor(r.to);
+        LevelTransition t=new LevelTransition(Dungeon.level,hero.pos,LevelTransition.Type.BRANCH_EXIT,to.address.depth,to.address.branch,LevelTransition.Type.REGULAR_ENTRANCE);
+        t.forkRoute=r.id;
         return activateDirect(t);
     }
     private static boolean activateDirect(LevelTransition t){

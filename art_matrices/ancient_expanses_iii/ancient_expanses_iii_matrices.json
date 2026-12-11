@@ -1,0 +1,4593 @@
+{
+  "format": "APD matrix pack v1",
+  "transparent": ".",
+  "assets": {
+    "walking_house_gnome": {
+      "label": "Гном в доме",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/walking_house_gnome.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "r": [
+          95,
+          47,
+          50,
+          255
+        ],
+        "R": [
+          179,
+          107,
+          87,
+          255
+        ],
+        "w": [
+          169,
+          158,
+          135,
+          255
+        ],
+        "W": [
+          211,
+          199,
+          174,
+          255
+        ],
+        "s": [
+          91,
+          81,
+          73,
+          255
+        ],
+        "d": [
+          76,
+          52,
+          40,
+          255
+        ],
+        "D": [
+          123,
+          90,
+          69,
+          255
+        ],
+        "t": [
+          107,
+          75,
+          54,
+          255
+        ],
+        "T": [
+          138,
+          101,
+          72,
+          255
+        ],
+        "p": [
+          125,
+          122,
+          130,
+          255
+        ],
+        "P": [
+          190,
+          187,
+          195,
+          255
+        ],
+        "g": [
+          67,
+          82,
+          57,
+          255
+        ],
+        "h": [
+          199,
+          212,
+          217,
+          255
+        ],
+        "u": [
+          79,
+          113,
+          130,
+          255
+        ],
+        "b": [
+          134,
+          200,
+          232,
+          255
+        ],
+        "c": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "C": [
+          213,
+          247,
+          255,
+          255
+        ],
+        "y": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "Y": [
+          255,
+          226,
+          154,
+          255
+        ],
+        "l": [
+          229,
+          211,
+          158,
+          255
+        ],
+        "L": [
+          255,
+          240,
+          185,
+          255
+        ],
+        "x": [
+          104,
+          138,
+          82,
+          255
+        ],
+        "X": [
+          142,
+          176,
+          111,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          ".....oooooo.....",
+          "....orRRRroo....",
+          "...orRRRRRRro...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....orRRRroo....",
+          "...orRRRRRRro...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "....t......to...",
+          "..ott......ot...",
+          ".tt..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....orRRRroo....",
+          "...orRRRRRRro...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......t....",
+          "...to......tto..",
+          "..t..........tt.",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....orRRRroo....",
+          "...orRRRRRRro..x",
+          "...owwLLLLwwo.X.",
+          "..owwllllllwwoX.",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "....oooooo......",
+          "...orRRRroo.....",
+          "..orRRRRRRro....",
+          ".owwwwwwwwwwo...",
+          ".owwllllllwwo...",
+          ".owlwlxxwlwwo...",
+          ".owwwwwwwwwwo...",
+          ".owwssddsswwo...",
+          ".ooswwwwwwsoo...",
+          "..tttooottt.....",
+          "...t....t.......",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "walking_house_warlock": {
+      "label": "Чернокнижник в доме",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/walking_house_warlock.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "r": [
+          95,
+          47,
+          50,
+          255
+        ],
+        "R": [
+          179,
+          107,
+          87,
+          255
+        ],
+        "w": [
+          169,
+          158,
+          135,
+          255
+        ],
+        "W": [
+          211,
+          199,
+          174,
+          255
+        ],
+        "s": [
+          91,
+          81,
+          73,
+          255
+        ],
+        "d": [
+          76,
+          52,
+          40,
+          255
+        ],
+        "D": [
+          123,
+          90,
+          69,
+          255
+        ],
+        "t": [
+          107,
+          75,
+          54,
+          255
+        ],
+        "T": [
+          138,
+          101,
+          72,
+          255
+        ],
+        "p": [
+          125,
+          122,
+          130,
+          255
+        ],
+        "P": [
+          190,
+          187,
+          195,
+          255
+        ],
+        "g": [
+          67,
+          82,
+          57,
+          255
+        ],
+        "h": [
+          199,
+          212,
+          217,
+          255
+        ],
+        "u": [
+          79,
+          113,
+          130,
+          255
+        ],
+        "b": [
+          134,
+          200,
+          232,
+          255
+        ],
+        "c": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "C": [
+          213,
+          247,
+          255,
+          255
+        ],
+        "y": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "Y": [
+          255,
+          226,
+          154,
+          255
+        ],
+        "l": [
+          176,
+          138,
+          224,
+          255
+        ],
+        "L": [
+          229,
+          212,
+          255,
+          255
+        ],
+        "x": [
+          95,
+          64,
+          109,
+          255
+        ],
+        "X": [
+          143,
+          102,
+          176,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          ".....oooooo.....",
+          "....oopppooo....",
+          "...ooppppppoo...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....oopppooo....",
+          "...ooppppppoo...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "....t......to...",
+          "..ott......ot...",
+          ".tt..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....oopppooo....",
+          "...ooppppppoo...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......t....",
+          "...to......tto..",
+          "..t..........tt.",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....ooppppoo....",
+          "...ooppppppoo.x.",
+          "...owwLLLLwwo.X.",
+          "..owwllllllwwoX.",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "....oooooo......",
+          "...oopppooo.....",
+          "..ooppppppoo....",
+          ".owwwwwwwwwwo...",
+          ".owwllllllwwo...",
+          ".owlwlxxwlwwo...",
+          ".owwwwwwwwwwo...",
+          ".owwssddsswwo...",
+          ".ooswwwwwwsoo...",
+          "..tttooottt.....",
+          "...t....t.......",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "walking_house_fire_elemental": {
+      "label": "Огненный элементаль в доме",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/walking_house_fire_elemental.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "r": [
+          95,
+          47,
+          50,
+          255
+        ],
+        "R": [
+          179,
+          107,
+          87,
+          255
+        ],
+        "w": [
+          169,
+          158,
+          135,
+          255
+        ],
+        "W": [
+          211,
+          199,
+          174,
+          255
+        ],
+        "s": [
+          91,
+          81,
+          73,
+          255
+        ],
+        "d": [
+          76,
+          52,
+          40,
+          255
+        ],
+        "D": [
+          123,
+          90,
+          69,
+          255
+        ],
+        "t": [
+          107,
+          75,
+          54,
+          255
+        ],
+        "T": [
+          138,
+          101,
+          72,
+          255
+        ],
+        "p": [
+          125,
+          122,
+          130,
+          255
+        ],
+        "P": [
+          190,
+          187,
+          195,
+          255
+        ],
+        "g": [
+          67,
+          82,
+          57,
+          255
+        ],
+        "h": [
+          199,
+          212,
+          217,
+          255
+        ],
+        "u": [
+          79,
+          113,
+          130,
+          255
+        ],
+        "b": [
+          134,
+          200,
+          232,
+          255
+        ],
+        "c": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "C": [
+          213,
+          247,
+          255,
+          255
+        ],
+        "y": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "Y": [
+          255,
+          226,
+          154,
+          255
+        ],
+        "l": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "L": [
+          255,
+          226,
+          154,
+          255
+        ],
+        "x": [
+          199,
+          76,
+          64,
+          255
+        ],
+        "X": [
+          237,
+          110,
+          37,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          ".....oooooo.....",
+          "....oxXXXxoo....",
+          "...oxXXXXXXxo...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....oxXXXxoo....",
+          "...oxXXXXXXxo...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "....t......to...",
+          "..ott......ot...",
+          ".tt..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....oxXXXxoo....",
+          "...oxXXXXXXxo...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......t....",
+          "...to......tto..",
+          "..t..........tt.",
+          "................"
+        ],
+        [
+          ".......xX.......",
+          "......xXXx......",
+          "....oxXXXxoo....",
+          "...oxXXXXXXxo..x",
+          "...owwLLLLwwo.X.",
+          "..owwllllllwwoX.",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "....oooooo......",
+          "...oxXXXxoo.....",
+          "..oxXXXXXXxo....",
+          ".owwwwwwwwwwo...",
+          ".owwllllllwwo...",
+          ".owlwlxxwlwwo...",
+          ".owwwwwwwwwwo...",
+          ".owwssddsswwo...",
+          ".ooswwwwwwsoo...",
+          "..tttooottt.....",
+          "...t....t.......",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "walking_house_frost_elemental": {
+      "label": "Морозный элементаль в доме",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/walking_house_frost_elemental.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "r": [
+          95,
+          47,
+          50,
+          255
+        ],
+        "R": [
+          179,
+          107,
+          87,
+          255
+        ],
+        "w": [
+          169,
+          158,
+          135,
+          255
+        ],
+        "W": [
+          211,
+          199,
+          174,
+          255
+        ],
+        "s": [
+          91,
+          81,
+          73,
+          255
+        ],
+        "d": [
+          76,
+          52,
+          40,
+          255
+        ],
+        "D": [
+          123,
+          90,
+          69,
+          255
+        ],
+        "t": [
+          107,
+          75,
+          54,
+          255
+        ],
+        "T": [
+          138,
+          101,
+          72,
+          255
+        ],
+        "p": [
+          125,
+          122,
+          130,
+          255
+        ],
+        "P": [
+          190,
+          187,
+          195,
+          255
+        ],
+        "g": [
+          67,
+          82,
+          57,
+          255
+        ],
+        "h": [
+          199,
+          212,
+          217,
+          255
+        ],
+        "u": [
+          79,
+          113,
+          130,
+          255
+        ],
+        "b": [
+          134,
+          200,
+          232,
+          255
+        ],
+        "c": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "C": [
+          213,
+          247,
+          255,
+          255
+        ],
+        "y": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "Y": [
+          255,
+          226,
+          154,
+          255
+        ],
+        "l": [
+          134,
+          200,
+          232,
+          255
+        ],
+        "L": [
+          213,
+          247,
+          255,
+          255
+        ],
+        "x": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "X": [
+          154,
+          230,
+          255,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          ".....oooooo.....",
+          "....oubbbuoo....",
+          "...oubbbbbbuo...",
+          "...ohhhhhhhho...",
+          "..ohhllllllhho..",
+          "..ohlhlxxhlhho..",
+          "..ohhhhhhhhhho..",
+          "..ohhsshhsshho..",
+          "..ohhhhhhhhhho..",
+          "...ohhsddshho...",
+          "....oosshhoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....oubbbuoo....",
+          "...oubbbbbbuo...",
+          "...ohhhhhhhho...",
+          "..ohhllllllhho..",
+          "..ohlhlxxhlhho..",
+          "..ohhhhhhhhhho..",
+          "..ohhsshhsshho..",
+          "..ohhhhhhhhhho..",
+          "...ohhsddshho...",
+          "....oosshhoo....",
+          "....t......to...",
+          "..ott......ot...",
+          ".tt..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....oubbbuoo....",
+          "...oubbbbbbuo...",
+          "...ohhhhhhhho...",
+          "..ohhllllllhho..",
+          "..ohlhlxxhlhho..",
+          "..ohhhhhhhhhho..",
+          "..ohhsshhsshho..",
+          "..ohhhhhhhhhho..",
+          "...ohhsddshho...",
+          "....oosshhoo....",
+          "...ot......t....",
+          "...to......tto..",
+          "..t..........tt.",
+          "................"
+        ],
+        [
+          "......C..C......",
+          ".....C....C.....",
+          "....oubbbuoo....",
+          "...oubbbbbbuo.C.",
+          "...ohhLLLLhho.X.",
+          "..ohhllllllhhoX.",
+          "..ohlhlxxhlhho..",
+          "..ohhhhhhhhhho..",
+          "..ohhsshhsshho..",
+          "..ohhhhhhhhhho..",
+          "...ohhsddshho...",
+          "....oosshhoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "....oooooo......",
+          "...oubbbuoo.....",
+          "..oubbbbbbuo....",
+          ".ohhhhhhhhhho...",
+          ".ohhllllllhho...",
+          ".ohlhlxxhlhho...",
+          ".ohhhhhhhhhho...",
+          ".ohhssddsshho...",
+          ".ooshhhhhhsoo...",
+          "..tttooottt.....",
+          "...t....t.......",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "walking_house_storm_elemental": {
+      "label": "Электрический элементаль в доме",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/walking_house_storm_elemental.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "r": [
+          95,
+          47,
+          50,
+          255
+        ],
+        "R": [
+          179,
+          107,
+          87,
+          255
+        ],
+        "w": [
+          169,
+          158,
+          135,
+          255
+        ],
+        "W": [
+          211,
+          199,
+          174,
+          255
+        ],
+        "s": [
+          91,
+          81,
+          73,
+          255
+        ],
+        "d": [
+          76,
+          52,
+          40,
+          255
+        ],
+        "D": [
+          123,
+          90,
+          69,
+          255
+        ],
+        "t": [
+          107,
+          75,
+          54,
+          255
+        ],
+        "T": [
+          138,
+          101,
+          72,
+          255
+        ],
+        "p": [
+          125,
+          122,
+          130,
+          255
+        ],
+        "P": [
+          190,
+          187,
+          195,
+          255
+        ],
+        "g": [
+          67,
+          82,
+          57,
+          255
+        ],
+        "h": [
+          199,
+          212,
+          217,
+          255
+        ],
+        "u": [
+          79,
+          113,
+          130,
+          255
+        ],
+        "b": [
+          134,
+          200,
+          232,
+          255
+        ],
+        "c": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "C": [
+          213,
+          247,
+          255,
+          255
+        ],
+        "y": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "Y": [
+          255,
+          226,
+          154,
+          255
+        ],
+        "l": [
+          255,
+          226,
+          154,
+          255
+        ],
+        "L": [
+          255,
+          247,
+          209,
+          255
+        ],
+        "x": [
+          183,
+          226,
+          247,
+          255
+        ],
+        "X": [
+          255,
+          241,
+          164,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          ".....oooooo.....",
+          "....oopppooo....",
+          "...ooppppppoo...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....oopppooo....",
+          "...ooppppppoo...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "....t......to...",
+          "..ott......ot...",
+          ".tt..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....oopppooo....",
+          "...ooppppppoo...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......t....",
+          "...to......tto..",
+          "..t..........tt.",
+          "................"
+        ],
+        [
+          ".......X........",
+          "......XxX.......",
+          ".....xX.X.......",
+          "...ooppppppoo..x",
+          "...owwLLLLwwo.X.",
+          "..owwllllllwwoX.",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "....oooooo......",
+          "...oopppooo.....",
+          "..ooppppppoo....",
+          ".owwwwwwwwwwo...",
+          ".owwllllllwwo...",
+          ".owlwlxxwlwwo...",
+          ".owwwwwwwwwwo...",
+          ".owwssddsswwo...",
+          ".ooswwwwwwsoo...",
+          "..tttooottt.....",
+          "...t....t.......",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "walking_house_monk": {
+      "label": "Монах в доме",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/walking_house_monk.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "r": [
+          95,
+          47,
+          50,
+          255
+        ],
+        "R": [
+          179,
+          107,
+          87,
+          255
+        ],
+        "w": [
+          169,
+          158,
+          135,
+          255
+        ],
+        "W": [
+          211,
+          199,
+          174,
+          255
+        ],
+        "s": [
+          91,
+          81,
+          73,
+          255
+        ],
+        "d": [
+          76,
+          52,
+          40,
+          255
+        ],
+        "D": [
+          123,
+          90,
+          69,
+          255
+        ],
+        "t": [
+          107,
+          75,
+          54,
+          255
+        ],
+        "T": [
+          138,
+          101,
+          72,
+          255
+        ],
+        "p": [
+          125,
+          122,
+          130,
+          255
+        ],
+        "P": [
+          190,
+          187,
+          195,
+          255
+        ],
+        "g": [
+          67,
+          82,
+          57,
+          255
+        ],
+        "h": [
+          199,
+          212,
+          217,
+          255
+        ],
+        "u": [
+          79,
+          113,
+          130,
+          255
+        ],
+        "b": [
+          134,
+          200,
+          232,
+          255
+        ],
+        "c": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "C": [
+          213,
+          247,
+          255,
+          255
+        ],
+        "y": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "Y": [
+          255,
+          226,
+          154,
+          255
+        ],
+        "l": [
+          215,
+          180,
+          106,
+          255
+        ],
+        "L": [
+          255,
+          240,
+          194,
+          255
+        ],
+        "x": [
+          162,
+          104,
+          97,
+          255
+        ],
+        "X": [
+          228,
+          178,
+          118,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          ".....oooooo.....",
+          "....otTTTtoo....",
+          "...otTTTTTTto...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....otTTTtoo....",
+          "...otTTTTTTto...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "....t......to...",
+          "..ott......ot...",
+          ".tt..........t..",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooo.....",
+          "....otTTTtoo....",
+          "...otTTTTTTto...",
+          "...owwwwwwwwo...",
+          "..owwllllllwwo..",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......t....",
+          "...to......tto..",
+          "..t..........tt.",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooLooo....",
+          "....otTTTtoo....",
+          "...otTTTTTTto..x",
+          "...owwLLLLwwo.X.",
+          "..owwllllllwwoX.",
+          "..owlwlxxwlwwo..",
+          "..owwwwwwwwwwo..",
+          "..owwsswwsswwo..",
+          "..owwwwwwwwwwo..",
+          "...owwsddswwo...",
+          "....oosswwoo....",
+          "...ot......to...",
+          "..ott......ott..",
+          "..t..........t..",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "....oooooo......",
+          "...otTTTtoo.....",
+          "..otTTTTTTto....",
+          ".owwwwwwwwwwo...",
+          ".owwllllllwwo...",
+          ".owlwlxxwlwwo...",
+          ".owwwwwwwwwwo...",
+          ".owwssddsswwo...",
+          ".ooswwwwwwsoo...",
+          "..tttooottt.....",
+          "...t....t.......",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "walking_city_architecture": {
+      "label": "Ходячий город: архитектура",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/environment/walking_city_architecture.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 6,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "s": [
+          72,
+          67,
+          74,
+          255
+        ],
+        "m": [
+          115,
+          115,
+          122,
+          255
+        ],
+        "h": [
+          170,
+          168,
+          167,
+          255
+        ],
+        "l": [
+          218,
+          213,
+          197,
+          255
+        ],
+        "r": [
+          107,
+          48,
+          52,
+          255
+        ],
+        "R": [
+          175,
+          96,
+          84,
+          255
+        ],
+        "p": [
+          123,
+          116,
+          104,
+          255
+        ],
+        "P": [
+          183,
+          172,
+          155,
+          255
+        ],
+        "g": [
+          83,
+          98,
+          77,
+          255
+        ],
+        "G": [
+          123,
+          141,
+          116,
+          255
+        ],
+        "b": [
+          109,
+          130,
+          144,
+          255
+        ],
+        "B": [
+          163,
+          192,
+          209,
+          255
+        ],
+        "q": [
+          88,
+          91,
+          108,
+          255
+        ],
+        "w": [
+          169,
+          158,
+          135,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "ssssssssssssssss",
+          "spppspspppspspps",
+          "spspppspspppspps",
+          "sspspspppspsppps",
+          "spppspsppspsppps",
+          "spspppspspppspps",
+          "sspspspppspsppps",
+          "sppppppspppspsps",
+          "sspspspppspsppps",
+          "spspppspspppspps",
+          "spppspspppspspps",
+          "sspspspppspsppps",
+          "spspppspspppspps",
+          "spppspspppspspps",
+          "ssssssssssssssss",
+          "oooooooooooooooo"
+        ],
+        [
+          "PPPPPPPPPPPPPPPP",
+          "PllPlPllPlPllPlP",
+          "PlPllPllPllPllPP",
+          "PllPllPllPllPllP",
+          "PlPllPllPllPlPll",
+          "PllPllPllPllPllP",
+          "PlPllPllPllPllPP",
+          "PllPllPllPllPllP",
+          "PlPllPllPllPlPll",
+          "PllPllPllPllPllP",
+          "PlPllPllPllPllPP",
+          "PllPllPllPllPllP",
+          "PlPllPllPllPlPll",
+          "PllPllPllPllPllP",
+          "PPPPPPPPPPPPPPPP",
+          "oooooooooooooooo"
+        ],
+        [
+          "rrrrrrrrrrrrrrrr",
+          "rRRrRRrRRrRRrRRr",
+          "rrRRrrRRrrRRrrRR",
+          "rRRrrrrRRrrrrRRr",
+          "rRRrRRrRRrRRrRRr",
+          "rrrrrrrrrrrrrrrr",
+          "owwwwwwwwwwwwwwo",
+          "owwllwwwwwwllwwo",
+          "owwwwwwwwwwwwwwo",
+          "owwwllwwwwllwwwo",
+          "owwwwwwwwwwwwwwo",
+          "owwllwwwwwwllwwo",
+          "owwwwwwwwwwwwwwo",
+          "osssssssssssssso",
+          "osmmmmmmmmmmmmso",
+          "oooooooooooooooo"
+        ],
+        [
+          ".......oo.......",
+          "......oroo......",
+          ".....orRRoo.....",
+          "....orRRRRo.....",
+          "...orRRRRRRo....",
+          "..orRRRRRRRRo...",
+          ".orRRRRRRRRRRo..",
+          ".oRRRRRRRRRRRRo.",
+          ".orRRRRRRRRRRo..",
+          "..orRRRRRRRRo...",
+          "...orRRRRRRo....",
+          "....orRRRRo.....",
+          ".....orRRo......",
+          "......oooo......",
+          ".......oo.......",
+          "................"
+        ],
+        [
+          "gggggggggggggggg",
+          "gGGgGGggGGgGGggg",
+          "ggGGgggGGgggGGgg",
+          "gGGggggGGggggGGg",
+          "gggPPPPPPPPggggg",
+          "ggPlPllPllPPlggg",
+          "ggPllPllPllPgggg",
+          "ggPlPllPllPPlggg",
+          "ggPllPllPllPgggg",
+          "ggPlPllPllPPlggg",
+          "ggPllPllPllPgggg",
+          "gggPPPPPPPPggggg",
+          "gGGggggGGggggGGg",
+          "ggGGgggGGgggGGgg",
+          "gGGgGGggGGgGGggg",
+          "oooooooooooooooo"
+        ],
+        [
+          "....oooooooo....",
+          "...orRRRRRRo....",
+          "..orRRRRRRRRo...",
+          ".owwwwwwwwwwwwo.",
+          ".owwllwwwwllwwo.",
+          ".owwwwwwwwwwwwo.",
+          ".owwww....wwwwo.",
+          ".owww......wwwo.",
+          ".owww......wwwo.",
+          ".owwww....wwwwo.",
+          ".owwwwwwwwwwwwo.",
+          ".owwllwwwwllwwo.",
+          ".owwwwwwwwwwwwo.",
+          ".ossssssssssssso",
+          ".osmmmmmmmmmmmso",
+          ".oooooooooooooo."
+        ]
+      ],
+      "animations": {
+        "tile_names": [
+          "street",
+          "plaza",
+          "wall",
+          "roof",
+          "courtyard",
+          "arch"
+        ]
+      }
+    },
+    "walking_city_stasis_door": {
+      "label": "Ходячий город: законсервированная дверь",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/environment/walking_city_stasis_door.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 2,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "s": [
+          72,
+          67,
+          74,
+          255
+        ],
+        "m": [
+          115,
+          115,
+          122,
+          255
+        ],
+        "h": [
+          170,
+          168,
+          167,
+          255
+        ],
+        "l": [
+          218,
+          213,
+          197,
+          255
+        ],
+        "q": [
+          88,
+          91,
+          108,
+          255
+        ],
+        "u": [
+          79,
+          113,
+          130,
+          255
+        ],
+        "c": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "C": [
+          194,
+          245,
+          222,
+          255
+        ],
+        "d": [
+          107,
+          75,
+          54,
+          255
+        ],
+        "D": [
+          142,
+          106,
+          75,
+          255
+        ],
+        "y": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "Y": [
+          255,
+          226,
+          154,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "....qqqqqq......",
+          "...quuuuuuqq....",
+          "..qucCCCCcuq....",
+          "..quCCCCCCuq....",
+          "..quCCCCCCuq....",
+          "..quCCCCCCuq....",
+          "..quCCCCCCuq....",
+          "..quCCCCCCuq....",
+          "..quCCCCCCuq....",
+          "..quCCCCCCuq....",
+          "..quCCCCCCuq....",
+          "..quCCCCCCuq....",
+          "..qucCCCCcuq....",
+          "...quuuuuuqq....",
+          "....qqqqqq......",
+          "................"
+        ],
+        [
+          "....oooooooo....",
+          "...odDDDDddo....",
+          "..odDlllllDdo...",
+          "..odlllllllDo...",
+          "..odlllllllDo...",
+          "..odlllllllDo...",
+          "..odlllllllDo...",
+          "..odlllllllDo...",
+          "..odlllllllDo...",
+          "..odlllllllDo...",
+          "..odlllllllDo...",
+          "..odlllllllDo...",
+          "..odDlllllDdo...",
+          "...odddddddo....",
+          "....oooooooo....",
+          "................"
+        ]
+      ],
+      "animations": {
+        "tile_names": [
+          "sealed",
+          "awake"
+        ]
+      }
+    },
+    "walking_city_stasis_chest": {
+      "label": "Ходячий город: законсервированный сундук",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/environment/walking_city_stasis_chest.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 3,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "s": [
+          72,
+          67,
+          74,
+          255
+        ],
+        "m": [
+          115,
+          115,
+          122,
+          255
+        ],
+        "h": [
+          170,
+          168,
+          167,
+          255
+        ],
+        "l": [
+          218,
+          213,
+          197,
+          255
+        ],
+        "q": [
+          88,
+          91,
+          108,
+          255
+        ],
+        "u": [
+          79,
+          113,
+          130,
+          255
+        ],
+        "c": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "C": [
+          194,
+          245,
+          222,
+          255
+        ],
+        "d": [
+          107,
+          75,
+          54,
+          255
+        ],
+        "D": [
+          142,
+          106,
+          75,
+          255
+        ],
+        "y": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "Y": [
+          255,
+          226,
+          154,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "................",
+          "....qqqqqqqq....",
+          "...quuCCCCuuq...",
+          "..qucCCCCCCcuq..",
+          "..quCCCCCCCCuq..",
+          "..quCCCCCCCCuq..",
+          "..quCCCCCCCCuq..",
+          "..quCCCCCCCCuq..",
+          "..quCCCCCCCCuq..",
+          "..qucCCCCCCcuq..",
+          "...quuuuuuuuq...",
+          "....qqqqqqqq....",
+          "................",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "....oooooooo....",
+          "...oddddddddo...",
+          "..odDllllllDdo..",
+          "..odlllllllldo..",
+          "..odlllllllldo..",
+          "..odDDDDDDDDdo..",
+          "..oddllllllldo..",
+          "..odlllllllldo..",
+          "..odDllllllDdo..",
+          "...oddddddddo...",
+          "....oooooooo....",
+          "................",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          "....oddddddo....",
+          "...odDDDDDDdo...",
+          "..odlllllllldo..",
+          "..odlllllllldo..",
+          "..oooddddddooo..",
+          "....oooooooo....",
+          "..odDllllllDdo..",
+          "..odlllllllldo..",
+          "..odlllllllldo..",
+          "..odDllllllDdo..",
+          "...oddddddddo...",
+          "....oooooooo....",
+          "................",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "tile_names": [
+          "sealed",
+          "awake_closed",
+          "awake_open"
+        ]
+      }
+    },
+    "walking_city_fx": {
+      "label": "Ходячий город: эффекты пробуждения",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/environment/walking_city_fx.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 2,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          32,
+          29,
+          37,
+          255
+        ],
+        "s": [
+          72,
+          67,
+          74,
+          255
+        ],
+        "m": [
+          115,
+          115,
+          122,
+          255
+        ],
+        "h": [
+          170,
+          168,
+          167,
+          255
+        ],
+        "l": [
+          218,
+          213,
+          197,
+          255
+        ],
+        "q": [
+          88,
+          91,
+          108,
+          255
+        ],
+        "u": [
+          79,
+          113,
+          130,
+          255
+        ],
+        "c": [
+          99,
+          181,
+          179,
+          255
+        ],
+        "C": [
+          194,
+          245,
+          222,
+          255
+        ],
+        "d": [
+          107,
+          75,
+          54,
+          255
+        ],
+        "D": [
+          142,
+          106,
+          75,
+          255
+        ],
+        "y": [
+          247,
+          168,
+          78,
+          255
+        ],
+        "Y": [
+          255,
+          226,
+          154,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          ".......C........",
+          "....C..C..C.....",
+          ".....C.C.C......",
+          "...C..CCC..C....",
+          "....C.CCC.C.....",
+          "..C..CCCCC..C...",
+          "...C.CCCCC.C....",
+          "..C..CCCCC..C...",
+          "....C.CCC.C.....",
+          "...C..CCC..C....",
+          ".....C.C.C......",
+          "....C..C..C.....",
+          ".......C........",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "................",
+          "......yyyy......",
+          ".....yYYYYy.....",
+          "....yYyyyyYy....",
+          "....yYyYYyYy....",
+          "....yYyYYyYy....",
+          "....yYyyyyYy....",
+          ".....yYYYYy.....",
+          "......yyyy......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "tile_names": [
+          "seal_wave",
+          "wake_flash"
+        ]
+      }
+    },
+    "paradise_spirit": {
+      "label": "Облачный дух",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/paradise_spirit.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "C": [
+          166,
+          219,
+          223,
+          255
+        ],
+        "E": [
+          226,
+          248,
+          243,
+          255
+        ],
+        "V": [
+          130,
+          157,
+          192,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "......CCC.......",
+          "....CCEEECC.....",
+          "...CEECCCCEC....",
+          "..CECCCVCCCEC...",
+          ".CECCoCCoCCCEC..",
+          ".CECCECCECCCEC..",
+          ".CCCCCEECCCCVC..",
+          "..VCCCCCCCCVVC..",
+          "...VCCCCCCV.....",
+          "....VCCVCV......",
+          ".....VCV........",
+          "......V....C....",
+          "............C...",
+          "................",
+          "................"
+        ],
+        [
+          "......CCC.......",
+          "....CCEEECC.....",
+          "...CEECCCCEC....",
+          "..CECCCVCCCEC...",
+          ".CECCoCCoCCCEC..",
+          ".CECCECCECCCEC..",
+          ".CCCCCEECCCCVC..",
+          "..VCCCCCCCCVVC..",
+          "...VCCCCCCV.....",
+          "....VCCVCV......",
+          ".....VCV........",
+          "......V....C....",
+          "............C...",
+          "................",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          ".......CCC......",
+          ".....CCEEECC....",
+          "....CEECCCCEC...",
+          "...CECCCVCCCEC..",
+          "..CECCoCCoCCCEC.",
+          "..CECCECCECCCEC.",
+          "..CCCCCEECCCCVC.",
+          "...VCCCCCCCCVVC.",
+          "....VCCCCCCV....",
+          ".....VCCVCV.....",
+          "......VCV.......",
+          ".......V....C...",
+          ".............C..",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          "......CCC.......",
+          "..E.CCEEECC.E...",
+          ".C.CEECCCCEC.C..",
+          "..CECCCVCCCEC...",
+          ".CECCoCCoCCCEC..",
+          ".CECCECCECCCEC..",
+          ".CCCCCEECCCCVC..",
+          "..VCCCCCCCCVVC..",
+          "...VCCCCCCV.....",
+          "....VCCVCV......",
+          ".....VCV........",
+          "......V....C....",
+          "............C...",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "....ooossoo.....",
+          "...osmmmmso.....",
+          "..oossoossooo...",
+          "...oooooooo.....",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "paradise_guard": {
+      "label": "Страж города",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/paradise_guard.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "g": [
+          188,
+          149,
+          83,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ]
+      },
+      "frames": [
+        [
+          ".............G..",
+          "......oo....GWo.",
+          ".....ogGo....Go.",
+          "....ogWWGo...do.",
+          "....ogooGo...do.",
+          ".....odgo....do.",
+          "...oogGgooo..do.",
+          "..ogGGGGGgogodo.",
+          "..ogdGGgdgoGGdo.",
+          "...oodddgooo.do.",
+          "....oggGgo...do.",
+          "....odggdo...do.",
+          "....odoodo...do.",
+          "...ogdo.odo..do.",
+          "...ooo..ooo..oo.",
+          "................"
+        ],
+        [
+          "......oo....GWo.",
+          ".....ogGo....Go.",
+          "....ogWWGo...do.",
+          "....ogooGo...do.",
+          ".....odgo....do.",
+          "...oogGgooo..do.",
+          "..ogGGGGGgogodo.",
+          "..ogdGGgdgoGGdo.",
+          "...oodddgooo.do.",
+          "....oggGgo...do.",
+          "....odggdo...do.",
+          "....odoodo...do.",
+          "...ogdo.odo..do.",
+          "...ooo..ooo..oo.",
+          "................",
+          "................"
+        ],
+        [
+          "..............G.",
+          ".......oo....GWo",
+          "......ogGo....Go",
+          ".....ogWWGo...do",
+          ".....ogooGo...do",
+          "......odgo....do",
+          "....oogGgooo..do",
+          "...ogGGGGGgogodo",
+          "...ogdGGgdgoGGdo",
+          "....oodddgooo.do",
+          ".....oggGgo...do",
+          ".....odggdo...do",
+          ".....odoodo...do",
+          "....ogdo.odo..do",
+          "....ooo..ooo..oo",
+          "................"
+        ],
+        [
+          ".............G..",
+          "......oo....GWo.",
+          ".....ogGo....Go.",
+          "....ogWWGo...do.",
+          "....ogooGo...GGW",
+          ".....odgo....doG",
+          "...oogGgooo..do.",
+          "..ogGGGGGgogodo.",
+          "..ogdGGgdgoGGdo.",
+          "...oodddgooo.do.",
+          "....oggGgo...do.",
+          "....odggdo...do.",
+          "....odoodo...do.",
+          "...ogdo.odo..do.",
+          "...ooo..ooo..oo.",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "....ooossoo.....",
+          "...osmmmmso.....",
+          "..oossoossooo...",
+          "...oooooooo.....",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "paradise_snomancer": {
+      "label": "Сномант",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/paradise_snomancer.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "C": [
+          166,
+          219,
+          223,
+          255
+        ],
+        "E": [
+          226,
+          248,
+          243,
+          255
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "g": [
+          188,
+          149,
+          83,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          ".......o........",
+          "......ogo.......",
+          ".....ogGgo......",
+          "....ogCCCgo.....",
+          "....ogCoCgo.....",
+          "....ogCCogo.....",
+          "...odgggGgdo....",
+          "..odgGgGgggdo...",
+          "..odggCgCggdo...",
+          "...odgCgCggdo...",
+          "...odggggggdo...",
+          "..odggggggggdo..",
+          "..odGgggggggdo..",
+          "..oooooooooooo..",
+          "................"
+        ],
+        [
+          ".......o........",
+          "......ogo.......",
+          ".....ogGgo......",
+          "....ogCCCgo.....",
+          "....ogCoCgo.....",
+          "....ogCCogo.....",
+          "...odgggGgdo....",
+          "..odgGgGgggdo...",
+          "..odggCgCggdo...",
+          "...odgCgCggdo...",
+          "...odggggggdo...",
+          "..odggggggggdo..",
+          "..odGgggggggdo..",
+          "..oooooooooooo..",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          "........o.......",
+          ".......ogo......",
+          "......ogGgo.....",
+          ".....ogCCCgo....",
+          ".....ogCoCgo....",
+          ".....ogCCogo....",
+          "....odgggGgdo...",
+          "...odgGgGgggdo..",
+          "...odggCgCggdo..",
+          "....odgCgCggdo..",
+          "....odggggggdo..",
+          "...odggggggggdo.",
+          "...odGgggggggdo.",
+          "...oooooooooooo.",
+          "................"
+        ],
+        [
+          "................",
+          ".......o........",
+          "......ogo.......",
+          ".C...ogGgo......",
+          "..E.ogCCCgo...E.",
+          "...CogCoCgo..C..",
+          "....ogCCogo.....",
+          "...odgggGgdo....",
+          "..odgGgGgggdo...",
+          "..odggCgCggdo...",
+          "...odgCgCggdo...",
+          "...odggggggdo...",
+          "..odggggggggdo..",
+          "..odGgggggggdo..",
+          "..oooooooooooo..",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "....ooossoo.....",
+          "...osmmmmso.....",
+          "..oossoossooo...",
+          "...oooooooo.....",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "paradise_jumper": {
+      "label": "Прыгайчик",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/paradise_jumper.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "g": [
+          188,
+          149,
+          83,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "....o....o......",
+          "...ogo..ogo.....",
+          "...oGo..oGo.....",
+          "....ogooGo......",
+          "....ogWWgo......",
+          "...ogWGWGgo.....",
+          "...ogogoggo.....",
+          "...ogGGGGgo.....",
+          "....ogGggo......",
+          ".....oggo.......",
+          "....ogdgo.......",
+          "...ogdooGdo.....",
+          "..ogdo..ogdo....",
+          "..ooo....ooo....",
+          "................"
+        ],
+        [
+          "....o....o......",
+          "...ogo..ogo.....",
+          "...oGo..oGo.....",
+          "....ogooGo......",
+          "....ogWWgo......",
+          "...ogWGWGgo.....",
+          "...ogogoggo.....",
+          "...ogGGGGgo.....",
+          "....ogGggo......",
+          ".....oggo.......",
+          "....ogdgo.......",
+          "...ogdooGdo.....",
+          "..ogdo..ogdo....",
+          "..ooo....ooo....",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          ".....o....o.....",
+          "....ogo..ogo....",
+          "....oGo..oGo....",
+          ".....ogooGo.....",
+          ".....ogWWgo.....",
+          "....ogWGWGgo....",
+          "....ogogoggo....",
+          "....ogGGGGgo....",
+          ".....ogGggo.....",
+          "......oggo......",
+          ".....ogdgo......",
+          "....ogdooGdo....",
+          "...ogdo..ogdo...",
+          "...ooo....ooo...",
+          "................"
+        ],
+        [
+          "................",
+          "....o....o......",
+          "...ogo..ogo.....",
+          "...oGo..oGo.....",
+          "....ogooGo......",
+          "....ogWWgo......",
+          "...ogWGWGgo.....",
+          "...ogogoggo.....",
+          "...ogGGGGgo.....",
+          "....ogGggo......",
+          ".W...oggo....W..",
+          "..G.ogdgo...G...",
+          "...ogdooGdo.....",
+          "..ogdo..ogdo....",
+          "..ooo....ooo....",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "....ooossoo.....",
+          "...osmmmmso.....",
+          "..oossoossooo...",
+          "...oooooooo.....",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "paradise_ghost": {
+      "label": "Призрак монаха",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/paradise_ghost.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "C": [
+          166,
+          219,
+          223,
+          255
+        ],
+        "E": [
+          226,
+          248,
+          243,
+          255
+        ],
+        "V": [
+          130,
+          157,
+          192,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "......ooo.......",
+          ".....oCCCo......",
+          "....oCEEECo.....",
+          "....oEoEoCo.....",
+          ".....oCCCoo.....",
+          "....oVCCCVo.....",
+          "...oCCVVVCCo....",
+          "..oCCCVVVCCCo...",
+          "..oCCVCCCVCCo...",
+          "...oVCCCCCVCo...",
+          "....oCCVCCCo....",
+          "...oCVVCCCVo....",
+          "....oVCVVo......",
+          ".....oVo........",
+          "................"
+        ],
+        [
+          "......ooo.......",
+          ".....oCCCo......",
+          "....oCEEECo.....",
+          "....oEoEoCo.....",
+          ".....oCCCoo.....",
+          "....oVCCCVo.....",
+          "...oCCVVVCCo....",
+          "..oCCCVVVCCCo...",
+          "..oCCVCCCVCCo...",
+          "...oVCCCCCVCo...",
+          "....oCCVCCCo....",
+          "...oCVVCCCVo....",
+          "....oVCVVo......",
+          ".....oVo........",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          ".......ooo......",
+          "......oCCCo.....",
+          ".....oCEEECo....",
+          ".....oEoEoCo....",
+          "......oCCCoo....",
+          ".....oVCCCVo....",
+          "....oCCVVVCCo...",
+          "...oCCCVVVCCCo..",
+          "...oCCVCCCVCCo..",
+          "....oVCCCCCVCo..",
+          ".....oCCVCCCo...",
+          "....oCVVCCCVo...",
+          ".....oVCVVo.....",
+          "......oVo.......",
+          "................"
+        ],
+        [
+          "................",
+          "......ooo.......",
+          ".....oCCCo......",
+          "....oCEEECo.....",
+          "....oEoEoCo.....",
+          ".....oCCCoo.....",
+          ".CE.oVCCCVo..EC.",
+          "...oCCVVVCCo....",
+          "..oCCCVVVCCCo...",
+          "..oCCVCCCVCCo...",
+          "...oVCCCCCVCo...",
+          "....oCCVCCCo....",
+          "...oCVVCCCVo....",
+          "....oVCVVo......",
+          ".....oVo........",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "....ooossoo.....",
+          "...osmmmmso.....",
+          "..oossoossooo...",
+          "...oooooooo.....",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "castle_dispenser": {
+      "label": "Раздатчик боли",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/castle_dispenser.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 5,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "h": [
+          146,
+          150,
+          160,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "....oooooooo....",
+          "...ohmmmmmmso...",
+          "..ohmGGGGGmso...",
+          "..ohmGdGdGmso...",
+          "..ohmGGGGGmso...",
+          "..ohmdGdGdmso...",
+          "..ohmGGGGGmso...",
+          "..ohmmmmmmmso...",
+          "..ohmooooomso...",
+          "..ohmoGGoomso...",
+          "..ohmoGGoomso...",
+          "..ohmooooomso...",
+          "..ohmmmmmmmso...",
+          "...oooooooooo...",
+          "................"
+        ],
+        [
+          "....oooooooo....",
+          "...ohmmmmmmso...",
+          "..ohmGGGGGmso...",
+          "..ohmGdGdGmso...",
+          "..ohmGGGGGmso...",
+          "..ohmdGdGdmso...",
+          "..ohmGGGGGmso...",
+          "..ohmmmmmmmso...",
+          "..ohmooooomso...",
+          "..ohmoGGoomso...",
+          "..ohmoGGoomso...",
+          "..ohmooooomso...",
+          "..ohmmmmmmmso...",
+          "...oooooooooo...",
+          "................",
+          "................"
+        ],
+        [
+          "................",
+          ".....oooooooo...",
+          "....ohmmmmmmso..",
+          "...ohmGGGGGmso..",
+          "...ohmGdGdGmso..",
+          "...ohmGGGGGmso..",
+          "...ohmdGdGdmso..",
+          "...ohmGGGGGmso..",
+          "...ohmmmmmmmso..",
+          "...ohmooooomso..",
+          "...ohmoGGoomso..",
+          "...ohmoGGoomso..",
+          "...ohmooooomso..",
+          "...ohmmmmmmmso..",
+          "....oooooooooo..",
+          "................"
+        ],
+        [
+          "................",
+          "....oooooooo....",
+          "...ohmmmmmmso...",
+          "..ohmGGGGGmso...",
+          "..ohmGdGdGmso...",
+          "..ohmGGGGGmso...",
+          "..ohmdGdGdmso...",
+          "..ohmGGGGGmso...",
+          "..ohmmmmmmmso...",
+          "..ohmooooomso...",
+          "..ohmoGWWomso...",
+          "..ohmoGGoomso...",
+          "..ohmooooomso...",
+          "..ohmmmmmmmso...",
+          "...oooooooooo...",
+          "................"
+        ],
+        [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "....ooossoo.....",
+          "...osmmmmso.....",
+          "..oossoossooo...",
+          "...oooooooo.....",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "run": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "attack": [
+          3
+        ],
+        "die": [
+          4
+        ]
+      }
+    },
+    "castle_weapon_0": {
+      "label": "Оружейный модуль 0",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/castle_weapon_0.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 2,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "F": [
+          255,
+          208,
+          130,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "f": [
+          239,
+          128,
+          68,
+          255
+        ],
+        "g": [
+          188,
+          149,
+          83,
+          255
+        ],
+        "h": [
+          146,
+          150,
+          160,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "....oooooooo....",
+          "...ohhhmmmso....",
+          "...ohmssssoo....",
+          "...ohmssmmso....",
+          "...ohmssmmso....",
+          "..oohmssmmsoo...",
+          "..ohmmmhmmsso...",
+          ".ohmggggggmsso..",
+          ".ohmgddddgmsso..",
+          ".ohmggggggmsso..",
+          "..ommmmmmmmso...",
+          "...ooooooooo....",
+          "................",
+          "................",
+          "................"
+        ],
+        [
+          ".......F........",
+          "....oofWFooo....",
+          "...ohhhmmmso....",
+          "...ohmssssoo....",
+          "...ohmssmmso....",
+          "...ohmssmmso....",
+          "..oohmssmmsoo...",
+          "..ohmmmhmmsso...",
+          ".ohmggggggmsso..",
+          ".ohmgddddgmsso..",
+          ".ohmggggggmsso..",
+          "..ommmmmmmmso...",
+          "...ooooooooo....",
+          "................",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "fire": [
+          1,
+          0
+        ]
+      }
+    },
+    "castle_weapon_1": {
+      "label": "Оружейный модуль 1",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/castle_weapon_1.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 2,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "F": [
+          255,
+          208,
+          130,
+          255
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "R": [
+          183,
+          109,
+          86,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "f": [
+          239,
+          128,
+          68,
+          255
+        ],
+        "g": [
+          188,
+          149,
+          83,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "r": [
+          129,
+          80,
+          74,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          ".....oooooo.....",
+          "....orrRRroo....",
+          "....oroooroo....",
+          "....orRRRroo....",
+          "....orRRRroo....",
+          "...odgGGgdoo....",
+          "..odgGGGGgdoo...",
+          "..odgGFFGgdoo...",
+          "..odgGGGGgdoo...",
+          "...odggggdoo....",
+          "....ooooooo.....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        [
+          ".......F........",
+          ".....ofWFoo.....",
+          "....orrRRroo....",
+          "....oroooroo....",
+          "....orRRRroo....",
+          "....orRRRroo....",
+          "...odgGGgdoo....",
+          "..odgGGGGgdoo...",
+          "..odgGFFGgdoo...",
+          "..odgGGGGgdoo...",
+          "...odggggdoo....",
+          "....ooooooo.....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "fire": [
+          1,
+          0
+        ]
+      }
+    },
+    "castle_weapon_2": {
+      "label": "Оружейный модуль 2",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/castle_weapon_2.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 2,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "F": [
+          255,
+          208,
+          130,
+          255
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "f": [
+          239,
+          128,
+          68,
+          255
+        ],
+        "g": [
+          188,
+          149,
+          83,
+          255
+        ],
+        "h": [
+          146,
+          150,
+          160,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "...oooo.oooo....",
+          "...ohso.ohso....",
+          "...ohso.ohso....",
+          "...ohso.ohso....",
+          "...ohso.ohso....",
+          "..oohso.ohsoo...",
+          "..ommmmmmmmso...",
+          "..omgGGGGgmso...",
+          "..omgddddgmso...",
+          "..omgGGGGgmso...",
+          "...ooooooooo....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        [
+          ".......F........",
+          "...ooofWFooo....",
+          "...ohso.ohso....",
+          "...ohso.ohso....",
+          "...ohso.ohso....",
+          "...ohso.ohso....",
+          "..oohso.ohsoo...",
+          "..ommmmmmmmso...",
+          "..omgGGGGgmso...",
+          "..omgddddgmso...",
+          "..omgGGGGgmso...",
+          "...ooooooooo....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "fire": [
+          1,
+          0
+        ]
+      }
+    },
+    "castle_weapon_3": {
+      "label": "Оружейный модуль 3",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/castle_weapon_3.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 2,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "F": [
+          255,
+          208,
+          130,
+          255
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "f": [
+          239,
+          128,
+          68,
+          255
+        ],
+        "g": [
+          188,
+          149,
+          83,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "..oooo....oooo..",
+          "..oggo....oggo..",
+          "...oggo..oggo...",
+          "....oggooggo....",
+          ".....ogGGgo.....",
+          ".....ogGGgo.....",
+          ".....ogGGgo.....",
+          "....odgGGgdo....",
+          "...odgGGGGgdo...",
+          "...odggggggdo...",
+          "....oooooooo....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        [
+          ".......F........",
+          "..oooofWF.oooo..",
+          "..oggo....oggo..",
+          "...oggo..oggo...",
+          "....oggooggo....",
+          ".....ogGGgo.....",
+          ".....ogGGgo.....",
+          ".....ogGGgo.....",
+          "....odgGGgdo....",
+          "...odgGGGGgdo...",
+          "...odggggggdo...",
+          "....oooooooo....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "fire": [
+          1,
+          0
+        ]
+      }
+    },
+    "castle_weapon_4": {
+      "label": "Оружейный модуль 4",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/castle_weapon_4.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 2,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "F": [
+          255,
+          208,
+          130,
+          255
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "f": [
+          239,
+          128,
+          68,
+          255
+        ],
+        "g": [
+          188,
+          149,
+          83,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "..oo........oo..",
+          "..ogo......ogo..",
+          "...ogoooooogo...",
+          "....ogGGGGgo....",
+          ".....ogWggo.....",
+          "......oWo.......",
+          ".....ogWgo......",
+          "....odgWgdo.....",
+          "...odgGGGgdo....",
+          "...odgggggdo....",
+          "....oooooooo....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        [
+          ".......F........",
+          "..oo..fWF...oo..",
+          "..ogo......ogo..",
+          "...ogoooooogo...",
+          "....ogGGGGgo....",
+          ".....ogWggo.....",
+          "......oWo.......",
+          ".....ogWgo......",
+          "....odgWgdo.....",
+          "...odgGGGgdo....",
+          "...odgggggdo....",
+          "....oooooooo....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ],
+        "fire": [
+          1,
+          0
+        ]
+      }
+    },
+    "castle_body": {
+      "label": "Корпус 13 × 13",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/castle_body.png",
+      "size": [
+        208,
+        208
+      ],
+      "columns": 1,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "R": [
+          183,
+          109,
+          86,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "b": [
+          85,
+          64,
+          59,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "g": [
+          188,
+          149,
+          83,
+          255
+        ],
+        "h": [
+          146,
+          150,
+          160,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "r": [
+          129,
+          80,
+          74,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+          "hhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmms",
+          "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "hmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmss",
+          "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "hmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmms",
+          "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrroshmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrroshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGGGGGGGGGGGGgoogGGGGGGGGGGGGgorrrrrrrrrrrrrrroshmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGGGGGGGGGGGGgoogGGGGGGGGGGGGgorrrrrrrrrrrrrrroshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGddddddddddGgoogGddddddddddGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGddddddddddGgoogGddddddddddGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmsrRRRRRRrRRRRRRroogGdGGGGGGGGdGgoogGdGGGGGGGGdGgorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmsrRRRRRRrRRRRRRroogGdGGGGGGGGdGgoogGdGGGGGGGGdGgorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGggggggGdGgoogGdGggggggGdGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGggggggGdGgoogGdGggggggGdGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGdGgWWWWgGdGgoogGdGgWWWWgGdGgorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGdGgWWWWgGdGgoogGdGgWWWWgGdGgorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmsrrrrrrrrrrrrrrroogGdGgWWWWgGdGgoogGdGgWWWWgGdGgorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsrrrrrrrrrrrrrrroogGdGgWWWWgGdGgoogGdGgWWWWgGdGgorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGggggggGdGgoogGdGggggggGdGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGggggggGdGgoogGdGggggggGdGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGGGGGGGGdGgoogGdGGGGGGGGdGgorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGGGGGGGGdGgoogGdGGGGGGGGdGgorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGddddddddddGgoogGddddddddddGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGddddddddddGgoogGddddddddddGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGGGGGGGGGGGGgoogGGGGGGGGGGGGgorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGGGGGGGGGGGGgoogGGGGGGGGGGGGgorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbooggggggggggggggooggggggggggggggobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbooggggggggggggggooggggggggggggggobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrroshmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrroshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsogGGGGGGGGGGGGgoogGGGGGGGGGGGGgoogGGGGGGGGGGGGgoshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGddddddddddGgoogGddddddddddGgoogGddddddddddGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmsogGdGGGGGGGGdGgoogGdGGGGGGGGdGgoogGdGGGGGGGGdGgosmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGggggggGdGgoogGdGggggggGdGgoogGdGggggggGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGgWWWWgGdGgoogGdGgWWWWgGdGgoogGdGgWWWWgGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmsogGdGgWGGWgGdGgoogGdGgWGGWgGdGgoogGdGgWGGWgGdGgosmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGgWGGWgGdGgoogGdGgWGGWgGdGgoogGdGgWGGWgGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGgWGGWgGdGgoogGdGgWGGWgGdGgoogGdGgWGGWgGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmsogGdGgWWWWgGdGgoogGdGgWWWWgGdGgoogGdGgWWWWgGdGgosmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGggggggGdGgoogGdGggggggGdGgoogGdGggggggGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmsogGdGGGGGGGGdGgoogGdGGGGGGGGdGgoogGdGGGGGGGGdGgosmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGddddddddddGgoogGddddddddddGgoogGddddddddddGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGGGGGGGGGGGGgoogGGGGGGGGGGGGgoogGGGGGGGGGGGGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmsoggggggggggggggooggggggggggggggooggggggggggggggosmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsogGGGGGGGGGGGGgoogGGGGGGGGGGGGgoogGGGGGGGGGGGGgoshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGddddddddddGgoogGddddddddddGgoogGddddddddddGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmsogGdGGGGGGGGdGgoogGdGGGGGGGGdGgoogGdGGGGGGGGdGgosmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGggggggGdGgoogGdGggggggGdGgoogGdGggggggGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGgWWWWgGdGgoogGdGgWWWWgGdGgoogGdGgWWWWgGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmsogGdGgWGGWgGdGgoogGdGgWGGWgGdGgoogGdGgWGGWgGdGgosmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGgWGGWgGdGgoogGdGgWGGWgGdGgoogGdGgWGGWgGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGgWGGWgGdGgoogGdGgWGGWgGdGgoogGdGgWGGWgGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmsogGdGgWWWWgGdGgoogGdGgWWWWgGdGgoogGdGgWWWWgGdGgosmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGdGggggggGdGgoogGdGggggggGdGgoogGdGggggggGdGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmsogGdGGGGGGGGdGgoogGdGGGGGGGGdGgoogGdGGGGGGGGdGgosmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGddddddddddGgoogGddddddddddGgoogGddddddddddGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsogGGGGGGGGGGGGgoogGGGGGGGGGGGGgoogGGGGGGGGGGGGgosmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmsoggggggggggggggooggggggggggggggooggggggggggggggosmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrroshmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrroshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGGGGGGGGGGGGgoogGGGGGGGGGGGGgorrrrrrrrrrrrrrroshmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGGGGGGGGGGGGgoogGGGGGGGGGGGGgorrrrrrrrrrrrrrroshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGddddddddddGgoogGddddddddddGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGddddddddddGgoogGddddddddddGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmsrRRRRRRrRRRRRRroogGdGGGGGGGGdGgoogGdGGGGGGGGdGgorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmsrRRRRRRrRRRRRRroogGdGGGGGGGGdGgoogGdGGGGGGGGdGgorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGggggggGdGgoogGdGggggggGdGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGggggggGdGgoogGdGggggggGdGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGdGgWWWWgGdGgoogGdGgWWWWgGdGgorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGdGgWWWWgGdGgoogGdGgWWWWgGdGgorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRroogGdGgWGGWgGdGgoogGdGgWGGWgGdGgorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmsrrrrrrrrrrrrrrroogGdGgWWWWgGdGgoogGdGgWWWWgGdGgorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsrrrrrrrrrrrrrrroogGdGgWWWWgGdGgoogGdGgWWWWgGdGgorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGggggggGdGgoogGdGggggggGdGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGggggggGdGgoogGdGggggggGdGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGGGGGGGGdGgoogGdGGGGGGGGdGgorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmsrRRRRRRrRRRRRRroogGdGGGGGGGGdGgoogGdGGGGGGGGdGgorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGddddddddddGgoogGddddddddddGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRroogGddddddddddGgoogGddddddddddGgorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGGGGGGGGGGGGgoogGGGGGGGGGGGGgorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrroogGGGGGGGGGGGGgoogGGGGGGGGGGGGgorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbooggggggggggggggooggggggggggggggobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbooggggggggggggggooggggggggggggggobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrroshmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrroshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmsrRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrorRRrRRRRRRrRRRrosmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmsrRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrorRRRRRRrRRRRRRrosmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrorrrrrrrrrrrrrrrosmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbobbbbbbbbbbbbbbbosmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooossssssssssssssssoooooooooooooooo",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "hhhhhhhhhhhhhhhsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmsshmmmmmmmmmmmmmshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmssmmhmmmmmmhmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmsmmmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "hmmmmsmmmmmmmmsssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmssmmmmhmmmmmmmmmshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmsmmmmmmmmss",
+          "sssssssssssssssssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmssmmmmmmmmhmmmmmsssssssssssssssss",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmssmmhmmmmmmmmmmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmshmmmmmmmmmsmmmms",
+          "sssssssssssssssssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmssmmmmmmmmmmmmmmsssssssssssssssss",
+          "bbbbbbbbbbbbbbbbsmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmssmmmmmmmmmmmmhmsbbbbbbbbbbbbbbbb",
+          "oooooooooooooooossssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooooooooooooo",
+          "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+          "hhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhshhhhhhhhhhhhhhhs",
+          "hmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmms",
+          "hmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmmshmhmmmmmsmmmmmms",
+          "hmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmmshmmmmmmmsmmmmmms",
+          "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "hmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmss",
+          "hmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmsshmmmmsmmhmmmmmss",
+          "hmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmsshmmmmsmmmmmmmmss",
+          "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "hmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmms",
+          "hmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmmshmmmmmmmmmsmhmms",
+          "hmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmmshmmmmmmmmmsmmmms",
+          "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ]
+      }
+    },
+    "city_surfaces_v2": {
+      "label": "Мостовая и внутренний пол, Райский город",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/environment/city_surfaces_v2.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 11,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "C": [
+          166,
+          219,
+          223,
+          255
+        ],
+        "E": [
+          226,
+          248,
+          243,
+          255
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "K": [
+          114,
+          135,
+          90,
+          255
+        ],
+        "P": [
+          194,
+          166,
+          228,
+          255
+        ],
+        "R": [
+          183,
+          109,
+          86,
+          255
+        ],
+        "V": [
+          130,
+          157,
+          192,
+          255
+        ],
+        "W": [
+          255,
+          240,
+          186,
+          255
+        ],
+        "b": [
+          85,
+          64,
+          59,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "h": [
+          146,
+          150,
+          160,
+          255
+        ],
+        "k": [
+          43,
+          71,
+          61,
+          255
+        ],
+        "l": [
+          198,
+          197,
+          181,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "r": [
+          129,
+          80,
+          74,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ],
+        "v": [
+          76,
+          102,
+          133,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "ssssssssssssssss",
+          "mmmmmmmsmmmmmmmm",
+          "mhmmmmmsmhmmmmmm",
+          "mmmmmmmsmmmmmmmm",
+          "ssssssssssssssss",
+          "mmmsmmmmmmmmsmmm",
+          "mhmsmhmmmmmmsmmm",
+          "mmmsmmmmmmmmsmmm",
+          "ssssssssssssssss",
+          "mmmmmmmsmmmmmmmm",
+          "mhmmmmmsmhmmmmmm",
+          "mmmmmmmsmmmmmmmm",
+          "ssssssssssssssss",
+          "mmmsmmmmmmmmsmmm",
+          "mmmsmmmhmmmmsmmm",
+          "mmmsmmmmmmmmsmmm"
+        ],
+        [
+          "mmmmmmmmmmmmmmmm",
+          "hhhhhhhmhhhhhhhh",
+          "hlhhhhhmhlhhhhhh",
+          "hhhhhhhmhhhhhhhh",
+          "mmmmmmmmmmmmmmmm",
+          "hhhmhhhhhhhhmhhh",
+          "hlhmhlhhhhhhmhhh",
+          "hhhmhhhhhhhhmhhh",
+          "mmmmmmmmmmmmmmmm",
+          "hhhhhhhmhhhhhhhh",
+          "hlhhhhhmhlhhhhhh",
+          "hhhhhhhmhhhhhhhh",
+          "mmmmmmmmmmmmmmmm",
+          "hhhmhhhhhhhhmhhh",
+          "hhhmhhhlhhhhmhhh",
+          "hhhmhhhhhhhhmhhh"
+        ],
+        [
+          "kkkkkkkkkkkkkkkk",
+          "KKKKKKKkKKKKKKKK",
+          "KhKKKKKkKhKKKKKK",
+          "KKKKKKKkKKKKKKKK",
+          "kkkkkkkkkkkkkkkk",
+          "KKKkKKKKKKKKkKKK",
+          "KhKkKhKKKKKKkKKK",
+          "KKKkKKKKKKKKkKKK",
+          "kkkkkkkkkkkkkkkk",
+          "KKKKKKKkKKKKKKKK",
+          "KhKKKKKkKhKKKKKK",
+          "KKKKKKKkKKKKKKKK",
+          "kkkkkkkkkkkkkkkk",
+          "KKKkKKKKKKKKkKKK",
+          "KKKkKKKhKKKKkKKK",
+          "KKKkKKKKKKKKkKKK"
+        ],
+        [
+          "bbbbbbbbbbbbbbbb",
+          "brrrrrrrbrrrrrrr",
+          "brrrrRrrbrrrrrrr",
+          "brrrrrrrbrrrrrrr",
+          "bbbbbbbbbbbbbbbb",
+          "rrrrbrrrrrrrrbrr",
+          "rrrrbrrrrRrrrbrr",
+          "rrrrbrrrrrrrrbrr",
+          "bbbbbbbbbbbbbbbb",
+          "brrrrrrrbrrrrrrr",
+          "brrrrRrrbrrrrrrr",
+          "brrrrrrrbrrrrrrr",
+          "bbbbbbbbbbbbbbbb",
+          "rrrrbrrrrrrrrbrr",
+          "rrrrbrrrrRrrrbrr",
+          "rrrrbrrrrrrrrbrr"
+        ],
+        [
+          "oobbbbbbbbbbbboo",
+          "oorrrrrrbrrrrroo",
+          "oorrrRrrbrrrrroo",
+          "oorrrrrrbrrrrroo",
+          "oobbbbbbbbbbbboo",
+          "oorrbrrrrrrrrboo",
+          "oorrbrrrrRrrrboo",
+          "oorrbrrrrrrrrboo",
+          "oobbbbbbbbbbbboo",
+          "oorrrrrrbrrrrroo",
+          "oorrrRrrbrrrrroo",
+          "oorrrrrrbrrrrroo",
+          "oobbbbbbbbbbbboo",
+          "oorrbrrrrrrrrboo",
+          "oorrbrrrrRrrrboo",
+          "oorrbrrrrrrrrboo"
+        ],
+        [
+          "dddddddddddddddd",
+          "GGGGGGGdGGGGGGGG",
+          "GWGGGGGdGWGGGGGG",
+          "GGGGGGGdGGGGGGGG",
+          "dddddddddddddddd",
+          "GGGdGGGGGGGGdGGG",
+          "GWGdGWGGGGGGdGGG",
+          "GGGdGGGGGGGGdGGG",
+          "dddddddddddddddd",
+          "GGGGGGGdGGGGGGGG",
+          "GWGGGGGdGWGGGGGG",
+          "GGGGGGGdGGGGGGGG",
+          "dddddddddddddddd",
+          "GGGdGGGGGGGGdGGG",
+          "GGGdGGGWGGGGdGGG",
+          "GGGdGGGGGGGGdGGG"
+        ],
+        [
+          "vvvvvvvvvvvvvvvv",
+          "vvvvvVVVVvvvvvvv",
+          "vvvVVCCCCVVvvvvv",
+          "vvVCCEEECCCVvvvv",
+          "vVCCEEECCEEEVCvv",
+          "vVCEEEEEECCECVvv",
+          "VCCEEEEEEEECCCVv",
+          "VCEEEEEEEECCCCVv",
+          "VCCCCCCCCCCCVVVv",
+          "vVVCCCCCCCCVVVvv",
+          "vvVVVVCCCCVVvvvv",
+          "vvvvvVVVVVvvvvvv",
+          "vvvvvvvvvvvvvvvv",
+          "vvvvvvvvvvvvvvvv",
+          "vvvvvvvvvvvvvvvv",
+          "vvvvvvvvvvvvvvvv"
+        ],
+        [
+          "dddddddddddddddd",
+          "GGGGGGGdGGGGGGGG",
+          "GWGGGGGdGWGGGGGG",
+          "GGGGCCCdGGGGGGGG",
+          "ddddEEEddddddddd",
+          "GGGdGGGGGGCCdGGG",
+          "GWGdGWGGGGEEdGGG",
+          "GGGdGGGGGGGGdGGG",
+          "dddddddCCCCddddd",
+          "GGGGGGGEEEEGGGGG",
+          "GWGGGGGdGWGGGGGG",
+          "GGGGCCCdGGGGGGGG",
+          "ddddEEEddddddddd",
+          "GGGdGGGGGGGGdGGG",
+          "GGGdGGGWGGGGdGGG",
+          "GGGdGGGGGGGGdGGG"
+        ],
+        [
+          "dddddddddddddddd",
+          "GGGGGGGdGGGGGGGG",
+          "GWGGGGGWGWGGGGGG",
+          "GGGGPGGWGGPGGGGG",
+          "dddddPWWWPPddddd",
+          "GGGPPWWWWWPPdGGG",
+          "GWGdGPWWWPPGdGGG",
+          "GGGdGGPkPGGGdGGG",
+          "dddKKKKkKKKKdddd",
+          "GGKKKKKkKKKKKGGG",
+          "GWKKKKKKKKKKKGGG",
+          "GGGKKKKKKKKKGGGG",
+          "ddddkkkkkkkddddd",
+          "GGGdGGGGGGGGdGGG",
+          "GGGdGGGWGGGGdGGG",
+          "GGGdGGGGGGGGdGGG"
+        ],
+        [
+          "dddddddddddddddd",
+          "GGGGGGGdGGGGGGGG",
+          "GWGGGGGsGWGGGGGG",
+          "GGGGmGGsGGmGGGGG",
+          "dddddmsssmmddddd",
+          "GGGmmsssssmmdGGG",
+          "GWGdGmsssmmGdGGG",
+          "GGGdGGmkmGGGdGGG",
+          "dddkkkkkkkkkdddd",
+          "GGkkkkkkkkkkkGGG",
+          "GWkkkkkkkkkkkGGG",
+          "GGGkkkkkkkkkGGGG",
+          "ddddkkkkkkkddddd",
+          "GGGdGGGGGGGGdGGG",
+          "GGGdGGGWGGGGdGGG",
+          "GGGdGGGGGGGGdGGG"
+        ],
+        [
+          "oooooooooooooooo",
+          "obrrrrrrrrrrrrbo",
+          "obrrrrrrrrrrrrbo",
+          "obrrrrbrrrrrrrbo",
+          "obrrrrbrrrrrrrbo",
+          "obrrrrbrrrrrrrbo",
+          "obrrrrbrrrrrrrbo",
+          "obrrrrbrrGrrrrbo",
+          "obrrrrbrrrrrrrbo",
+          "obrrrrbrrrrrrrbo",
+          "obrrrrbrrrrrrrbo",
+          "obrrrrbrrrrrrrbo",
+          "obrrrrrrrrrrrrbo",
+          "obbbbbbbbbbbbbbo",
+          "oooooooooooooooo",
+          "oooooooooooooooo"
+        ]
+      ],
+      "animations": {
+        "tile_names": [
+          "street",
+          "plaza",
+          "court",
+          "interior",
+          "open_door",
+          "paradise_land",
+          "cloud",
+          "air",
+          "lily",
+          "spent_lily",
+          "closed_door"
+        ]
+      }
+    },
+    "castle_bomb": {
+      "label": "Бомба артбаллисты",
+      "path": "SPD_Fork_DEV3_1/core/src/main/assets/sprites/castle_bomb.png",
+      "size": [
+        16,
+        16
+      ],
+      "columns": 1,
+      "palette": {
+        ".": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "o": [
+          35,
+          30,
+          38,
+          255
+        ],
+        "m": [
+          105,
+          105,
+          115,
+          255
+        ],
+        "h": [
+          146,
+          150,
+          160,
+          255
+        ],
+        "s": [
+          69,
+          67,
+          76,
+          255
+        ],
+        "d": [
+          139,
+          101,
+          60,
+          255
+        ],
+        "G": [
+          233,
+          199,
+          119,
+          255
+        ],
+        "f": [
+          239,
+          128,
+          68,
+          255
+        ],
+        "F": [
+          255,
+          208,
+          130,
+          255
+        ]
+      },
+      "frames": [
+        [
+          "................",
+          "..........F.....",
+          ".........fF.....",
+          "........dF......",
+          "......ooGoo.....",
+          "....oommmmoo....",
+          "...ohhmmmmsoo...",
+          "...ohmmmmmsso...",
+          "..ohmmmmmmmsoo..",
+          "..ohmmmmmmmsoo..",
+          "..ommmmmmmmsoo..",
+          "...ommmmmssoo...",
+          "....oossssoo....",
+          "......oooo......",
+          "................",
+          "................"
+        ]
+      ],
+      "animations": {
+        "idle": [
+          0
+        ]
+      }
+    }
+  }
+}

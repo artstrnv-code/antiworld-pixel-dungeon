@@ -67,6 +67,12 @@ public final class ContentGame {
     }
     public static boolean hasPendingRegionOverride() { return nextRegionOverride != null; }
     public static Map<Class<? extends Item>,String> registeredItems() { return Collections.unmodifiableMap(itemIds); }
+    /** Resolve unlock aliases to a localized item type, without constructing a randomized item. */
+    public static Class<? extends Item> itemClassForUnlock(String id){
+        for(var e:itemIds.entrySet())if(id.equals(e.getValue()))return e.getKey();
+        for(var e:items.entries())if(id.equals(e.unlock))return e.value;
+        return null;
+    }
     public static Map<Class<? extends Item>,String> editableItems(){Map<Class<? extends Item>,String> result=new LinkedHashMap<>();for(var e:itemIds.entrySet())if(items.entry(e.getValue())!=null)result.put(e.getKey(),e.getValue());return result;}
     public static boolean editorOff(String id){return run.used("editor.off."+id);}
     /** Crafted items participate in tooling but are not added to a random pool. */
@@ -234,6 +240,9 @@ public final class ContentGame {
         return true;
     }
     private static ContentRegistry.Entry<Map<String,Class<? extends Level>>,RouteRegistry.Context> regionChoice(String region) {
+        return regionChoice(region,Dungeon.depth);
+    }
+    private static ContentRegistry.Entry<Map<String,Class<? extends Level>>,RouteRegistry.Context> regionChoice(String region,int depth) {
         if (!run.enabled()) return null;
         if (Dungeon.debugRun) {
             for (var entry : regionVariants.entries()) if(entry.pool.equals(region) && run.used("debug.region."+entry.id)) return entry;
@@ -243,12 +252,24 @@ public final class ContentGame {
         var options = regionVariants.eligible(region, context, run::unlocked, e -> run.used("region.available." + e.id));
         for (var option : options) if (run.used("region.force." + option.id)) return option;
         if (options.isEmpty()) return null;
-        return ContentRegistry.choose(options, ContentRegistry.NATIVE_WEIGHT, run.fixed("region."+region, Dungeon.isChallenged(Challenges.TANGLED) ? variantDepth(region) : 0));
+        return ContentRegistry.choose(options, ContentRegistry.NATIVE_WEIGHT, run.fixed("region."+region, Dungeon.isChallenged(Challenges.TANGLED) ? variantDepth(region,depth) : 0));
     }
-    private static int variantDepth(String region){
+    private static int variantDepth(String region,int depth){
         int first=1,last=1;boolean found=false;
         for(var f:RouteGame.floors())if(f.address.branch==0&&f.region.equals(region)){if(!found){first=last=f.address.depth;found=true;}else{first=Math.min(first,f.address.depth);last=Math.max(last,f.address.depth);}}
-        return found?Math.max(first,Math.min(last,Dungeon.depth)):Dungeon.depth;
+        return found?Math.max(first,Math.min(last,depth)):depth;
+    }
+    /** The five main regions must have alternate regular floors. Native Yog is intentionally excluded. */
+    public static boolean allMainRegionsAlternative(){
+        if(!run.enabled())return false;
+        Set<String> main=new HashSet<>(Arrays.asList("sewers","prison","caves","city","halls"));
+        Set<String> checked=new HashSet<>();
+        for(var floor:RouteGame.floors())if(floor.address.branch==0&&floor.address.depth<=24&&!floor.boss&&main.contains(floor.region)){
+            var choice=regionChoice(floor.region,floor.address.depth);
+            if(choice==null||!choice.value.containsKey(floor.id))return false;
+            checked.add(floor.region);
+        }
+        return checked.containsAll(main);
     }
     public static boolean regionVariantSelected(String id) {
         var entry = regionVariants.entry(id);

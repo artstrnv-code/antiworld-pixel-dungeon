@@ -597,6 +597,7 @@ public class SkeletonKey extends Artifact {
 			if (!tracked.tracks(Dungeon.depth, Dungeon.branch) || Dungeon.level == null) return;
 			int[] needed = new int[3];
 			for (Heap h : Dungeon.level.heaps.valueList()) {
+                if(h.challengeLockId!=0)continue;
 				if (h.type == Heap.Type.LOCKED_CHEST) needed[1]++;
 				else if (h.type == Heap.Type.CRYSTAL_CHEST) needed[2]++;
 			}

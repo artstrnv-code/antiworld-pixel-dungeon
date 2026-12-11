@@ -66,6 +66,7 @@ public class TengusMask extends Item {
 
 		super.execute( hero, action );
 
+		if (action.equals(AC_WEAR) && com.shatteredpixel.shatteredpixeldungeon.content.AncientContent.tryMask(hero,this)) return;
 		if (action.equals( AC_WEAR ) && hero.subClass == HeroSubClass.NONE) {
 			
 			curUser = hero;

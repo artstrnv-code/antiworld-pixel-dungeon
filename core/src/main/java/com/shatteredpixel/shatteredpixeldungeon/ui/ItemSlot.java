@@ -217,6 +217,15 @@ public class ItemSlot extends Button {
 		}
 	}
 
+    private int appearanceTextTurn=-1;
+    @Override public void update(){
+        super.update();
+        if(item!=null&&Dungeon.hero!=null&&Dungeon.isChallenged(com.shatteredpixel.shatteredpixeldungeon.Challenges.COLOR_CHAOS)&&appearanceTextTurn!=com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.turn()){
+            appearanceTextTurn=com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.turn();
+            updateText();
+        }
+    }
+
 	public void updateText(){
 
 		if (itemIcon != null){
@@ -242,7 +251,7 @@ public class ItemSlot extends Button {
 			status.resetColor();
 		}
 
-		if (item.icon != -1 && (item.isIdentified() || (item instanceof Ring && ((Ring) item).isKnown()))){
+		if (!com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.hidden(item) && item.icon != -1 && (item.isIdentified() || (item instanceof Ring && ((Ring) item).isKnown()))){
 			extra.text( null );
 
 			itemIcon = new Image(Assets.Sprites.ITEM_ICONS);
@@ -276,8 +285,8 @@ public class ItemSlot extends Button {
 
 		}
 
-		int trueLvl = item.visiblyUpgraded();
-		int buffedLvl = item.buffedVisiblyUpgraded();
+		int trueLvl = com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.hidden(item)?0:item.visiblyUpgraded();
+		int buffedLvl = com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.hidden(item)?0:item.buffedVisiblyUpgraded();
 
 		if (trueLvl != 0 || buffedLvl != 0) {
 			level.text( Messages.format( TXT_LEVEL, buffedLvl ) );
@@ -353,7 +362,7 @@ public class ItemSlot extends Button {
 	@Override
 	protected String hoverText() {
 		if (item != null && item.name() != null) {
-			return Messages.titleCase(item.name());
+			return Messages.titleCase(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.name(item));
 		} else {
 			return super.hoverText();
 		}

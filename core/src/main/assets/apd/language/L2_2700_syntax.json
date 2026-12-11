@@ -1,0 +1,98 @@
+{
+  "case_aliases": {
+    "object": "locative"
+  },
+  "cases": {
+    "ablative": "ς𐍥",
+    "dative": "wU𐍥",
+    "directional": "𐡟𐍥",
+    "genitive": "us𐡔",
+    "instrumental": "ᛟu𐡔",
+    "locative": "𐤈U𐍥",
+    "nominative": "",
+    "object": "𐤈U𐍥"
+  },
+  "digits": [
+    "s",
+    "T",
+    "w",
+    "ᛒ",
+    "ᛟ",
+    "ς",
+    "Ω",
+    "𐍕",
+    "𐡟",
+    "F"
+  ],
+  "empty_sections": true,
+  "feelings_per_noun": 2,
+  "markers": {
+    "actions": [
+      "᛭᛬",
+      "᛬᛭"
+    ],
+    "feelings": [
+      "᛬᛫",
+      "᛫᛬"
+    ],
+    "main": [
+      "᛭᛭",
+      "᛬᛬"
+    ],
+    "nouns": [
+      "᛭᛫",
+      "᛫᛭"
+    ]
+  },
+  "mood_aliases": {},
+  "moods": {
+    "conditional": "𐡀U",
+    "imperative": "TUs",
+    "indicative": "",
+    "optative": "ΩU",
+    "probable": "𐍐𐍥"
+  },
+  "noun_order": "subject,object,other",
+  "number_aliases": {},
+  "numbers": {
+    "dual": "wu",
+    "paucal": "wu",
+    "plural": "wusT",
+    "singular": "",
+    "universal": "wus𐡔𐡟𐡔"
+  },
+  "numeric_delimiter": "᛬",
+  "orthography": "historical",
+  "prefix_limit": 1,
+  "reference_style": "reference particle with optional noun",
+  "references": {
+    "current": "Tu",
+    "first": "𐡔𐡟𐡔",
+    "next": "𐡐U",
+    "other": "𐡐w",
+    "previous": "ς𐍥",
+    "same": "ũT"
+  },
+  "sections": [
+    "nouns",
+    "actions",
+    "feelings",
+    "main"
+  ],
+  "separator": "᛫",
+  "stress": "first syllable; second if initial ϘU; provisional syllabification",
+  "suffix_limit": null,
+  "tense_aliases": {
+    "recent_past": "present"
+  },
+  "tenses": {
+    "ancient_past": "ς𐍥𐡔𐡟",
+    "future": "Tu𐡟U",
+    "near_future": "𐡔Tu",
+    "past": "ς𐍥Tu",
+    "present": "",
+    "recent_past": "",
+    "timeless": "Tu𐍐U𐍐"
+  },
+  "word_order": "SOV via sections"
+}

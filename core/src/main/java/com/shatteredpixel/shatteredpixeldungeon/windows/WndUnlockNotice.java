@@ -10,8 +10,7 @@ public class WndUnlockNotice extends Window {
     private float remaining=3f;
     public WndUnlockNotice(String id){
         int width=120;
-        String title=Messages.get(WndMetaProgress.class,"unlock_"+id);
-        if(Messages.NO_TEXT_FOUND.equals(title))title=id;
+        String title=WndMetaProgress.unlockLabel(id);
         int separator=title.indexOf(" — ");if(separator>=0)title=title.substring(0,separator);
         RenderedTextBlock name=PixelScene.renderTextBlock(title,8);name.maxWidth(width-4);name.setPos((width-name.width())/2,3);add(name);
         com.watabou.noosa.Image icon;

@@ -296,8 +296,9 @@ public class WndTradeItem extends WndInfoItem {
 		
 		int price = Shopkeeper.sellPrice( item );
 		Dungeon.gold -= price;
+        Catalog.countUses(Gold.class, price);
+        if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper.challengeFraud(heap.pos)) return;
 		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.Ankh) com.shatteredpixel.shatteredpixeldungeon.content.AlphaItems.ankhPurchased();
-		Catalog.countUses(Gold.class, price);
 		
 		if (!item.doPickUp( Dungeon.hero )) {
 			Dungeon.level.drop( item, heap.pos ).sprite.drop();

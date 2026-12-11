@@ -69,6 +69,7 @@ public class WandOfLightning extends DamageWand {
 	
 	@Override
 	public void onZap(Ballistica bolt) {
+        com.shatteredpixel.shatteredpixeldungeon.levels.AncientCityEventAPI.wake(Dungeon.level,bolt.collisionPos,com.shatteredpixel.shatteredpixeldungeon.levels.AncientCityEventAPI.Reason.LIGHTNING);
 
 		for (Char ch : affected.toArray(new Char[0])){
 			if (ch != curUser && ch.alignment == curUser.alignment && ch.pos != bolt.collisionPos){

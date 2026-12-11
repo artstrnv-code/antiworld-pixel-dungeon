@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.scrolls;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Identification;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
@@ -43,7 +44,7 @@ public class ScrollOfIdentify extends InventoryScroll {
 
 	@Override
 	protected boolean usableOnItem(Item item) {
-		return !item.isIdentified();
+		return com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.hidden(item) || !item.isIdentified();
 	}
 
 	@Override
@@ -51,7 +52,12 @@ public class ScrollOfIdentify extends InventoryScroll {
 		
 		curUser.sprite.parent.add( new Identification( curUser.sprite.center().offset( 0, -16 ) ) );
 
-		IDItem(item);
+        if (Dungeon.isChallenged(com.shatteredpixel.shatteredpixeldungeon.Challenges.COLOR_CHAOS)) {
+            item.identify();
+            com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.reveal(item);
+            GLog.i(Messages.get(ScrollOfIdentify.class,"it_is",item.title()));
+            Badges.validateItemLevelAquired(item);
+        } else IDItem(item);
 	}
 
 	public static void IDItem( Item item ){

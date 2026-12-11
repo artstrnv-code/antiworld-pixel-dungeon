@@ -14,9 +14,12 @@ public final class FrozenEnvironment {
             else if(l.map[p]==Terrain.STATUE || l.map[p]==Terrain.STATUE_SP) l.map[p]=Terrain.FREEZER;
         }
     }
+    public static void freezeWater(int p){
+        Level l=Dungeon.level;if(l!=null&&l.insideMap(p)&&l.map[p]==Terrain.WATER){Level.set(p,Terrain.ICE,l);GameScene.updateMap(p);}
+    }
     public static void melt(int p){
         Level l=Dungeon.level;
-        if(applies(l)&&l.insideMap(p)&&l.map[p]==Terrain.ICE){Level.set(p,Terrain.WATER,l);GameScene.updateMap(p);}
+        if(l!=null&&l.insideMap(p)&&l.map[p]==Terrain.ICE){Level.set(p,Terrain.WATER,l);GameScene.updateMap(p);}
     }
     public static boolean breakFreezer(Level l,int p){
         if(!applies(l)||!l.insideMap(p)||l.map[p]!=Terrain.FREEZER)return false;

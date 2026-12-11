@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.scrolls;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
@@ -62,6 +63,17 @@ public class ScrollOfUpgrade extends InventoryScroll {
 	@Override
 	protected void onItemSelected( Item item ) {
 
+        // Explicit, known-scroll selection by the portable terminal is equivalent to
+        // accepting a single native upgrade dialog; it never opens a second window.
+        if (com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.autoUpgradeSelection()) {
+            if (!isKnown() || identifiedByUse || !item.isUpgradable()) throw new IllegalArgumentException("upgrade unavailable");
+            upgrade(curUser);
+            readAnimation();
+            upgradeItem(item);
+            com.watabou.noosa.audio.Sample.INSTANCE.play(Assets.Sounds.READ);
+            detach(curUser.belongings.backpack);
+            return;
+        }
 		GameScene.show(new WndUpgrade(this, item, identifiedByUse));
 
 	}

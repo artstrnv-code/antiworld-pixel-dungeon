@@ -336,6 +336,7 @@ public class Notes {
 		}
 		
 		public int branch() { return key.branch; }
+        public int challengeLockId(){return key.challengeLockId;}
 
 		public boolean belongsTo(int depth, int branch) { return key.belongsTo(depth, branch); }
 

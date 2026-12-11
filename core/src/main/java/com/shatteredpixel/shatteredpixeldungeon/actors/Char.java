@@ -377,6 +377,7 @@ public abstract class Char extends Actor {
 
 		if (enemy == null || com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.blocked(this,enemy)) return false;
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.retaliate(enemy,this);
+        if(enemy instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityMember)com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.attacked((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityMember)enemy,this);
 		
 		boolean visibleFight = Dungeon.level.heroFOV[pos] || Dungeon.level.heroFOV[enemy.pos];
 
@@ -1147,6 +1148,7 @@ public abstract class Char extends Actor {
 			buff(DeathMark.DeathMarkTracker.class).detachOnDeath();
 		}
 		destroy();
+        com.shatteredpixel.shatteredpixeldungeon.levels.AncientCityEventAPI.wake(Dungeon.level,pos,com.shatteredpixel.shatteredpixeldungeon.levels.AncientCityEventAPI.Reason.DEATH);
 		if (src != Chasm.class) {
 			sprite.die();
 			if (!flying && Dungeon.level != null && sprite instanceof MobSprite && Dungeon.level.map[pos] == Terrain.CHASM){
@@ -1318,9 +1320,13 @@ public abstract class Char extends Actor {
 	protected int previousPos = -1;
 
 	//travelling may be false when a character is moving instantaneously, such as via teleportation
+    private boolean apdForcedMove;
+    /** Environmental force bypasses voluntary-movement restrictions only. Caller validates collisions. */
+    public void moveForced(int step){boolean previous=apdForcedMove;apdForcedMove=true;try{move(step,false);}finally{apdForcedMove=previous;}}
 	public void move( int step, boolean travelling ) {
         int apdOldPos=pos;
-        if(!com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.canMove(this,step))return;
+        if(!apdForcedMove&&this==Dungeon.hero&&com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.sealed(Dungeon.level,step))return;
+        if(!apdForcedMove&&!com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.canMove(this,step))return;
 
 		if (travelling && Dungeon.level.adjacent( step, pos ) && buff( Vertigo.class ) != null) {
 			int newPos = pos + PathFinder.NEIGHBOURS8[Random.Int( 8 )];
@@ -1341,15 +1347,18 @@ public abstract class Char extends Actor {
 		} else {
 			previousPos = -1;
 		}
-        if(!com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.canMove(this,step))return;
-		pos = step;
+        if(!apdForcedMove&&!com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.canMove(this,step))return;
+		if(!apdForcedMove&&this==Dungeon.hero&&com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.sealed(Dungeon.level,step))return;
+        pos = step;
         if(travelling && apdOldPos!=pos)com.shatteredpixel.shatteredpixeldungeon.content.VoidRouteAPI.teleport(this);
 		
 		if (this != Dungeon.hero) {
 			sprite.visible = Dungeon.level.heroFOV[pos];
 		}
 		
-		Dungeon.level.occupyCell(this );
+		com.shatteredpixel.shatteredpixeldungeon.levels.TemporalStasisAPI.leave(Dungeon.level,this,apdOldPos);
+        Dungeon.level.occupyCell(this );
+        if(apdOldPos!=pos&&this==Dungeon.hero)com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.moved(Dungeon.level,Dungeon.hero,apdOldPos);
         if(apdOldPos!=pos){
             com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.moved(this);
             com.shatteredpixel.shatteredpixeldungeon.content.ReactorLiquids.moved(this);

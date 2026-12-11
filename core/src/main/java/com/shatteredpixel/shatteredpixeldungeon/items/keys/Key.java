@@ -46,6 +46,8 @@ public abstract class Key extends Item {
 	// Keys are tied to a floor address, not merely its displayed depth.
 	public int depth;
 	public int branch = Dungeon.branch;
+    /** Zero is a native floor key. Positive IDs address only the matching challenge chest. */
+    public int challengeLockId;
 
 	public boolean belongsTo(int depth, int branch) {
 		return KeyFloor.matches(this.depth, this.branch, depth, branch);
@@ -58,8 +60,10 @@ public abstract class Key extends Item {
 	
 	@Override
 	public boolean isSimilar( Item item ) {
-		return super.isSimilar(item) && belongsTo(((Key)item).depth, ((Key)item).branch);
+		return super.isSimilar(item) && challengeLockId==((Key)item).challengeLockId && belongsTo(((Key)item).depth, ((Key)item).branch);
 	}
+
+    @Override public String title(){return super.title()+(challengeLockId==0?"":" #"+challengeLockId);}
 
 	@Override
 	public boolean doPickUp(Hero hero, int pos) {
@@ -87,6 +91,7 @@ public abstract class Key extends Item {
 		super.storeInBundle( bundle );
 		bundle.put( DEPTH, depth );
 		bundle.put( BRANCH, branch );
+        if(challengeLockId!=0)bundle.put("challenge_lock_id",challengeLockId);
 	}
 	
 	@Override
@@ -94,6 +99,7 @@ public abstract class Key extends Item {
 		super.restoreFromBundle( bundle );
 		depth = bundle.getInt( DEPTH );
 		branch = bundle.contains(BRANCH) ? bundle.getInt(BRANCH) : KeyFloor.LEGACY;
+        challengeLockId=bundle.getInt("challenge_lock_id");
 	}
 	
 	@Override

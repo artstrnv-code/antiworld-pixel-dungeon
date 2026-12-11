@@ -1,0 +1,764 @@
+{
+  "ancient_djinn": {
+    "group": "sprites",
+    "frame_size": [
+      80,
+      96
+    ],
+    "anchor": [
+      40,
+      94
+    ],
+    "animations": {
+      "idle": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 5,
+        "loop": true
+      },
+      "move": {
+        "frames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "cast": {
+        "frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "laser": {
+        "frames": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "fps": 9,
+        "loop": false
+      },
+      "hurt": {
+        "frames": [
+          16,
+          17
+        ],
+        "fps": 7,
+        "loop": false
+      },
+      "surrender": {
+        "frames": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "fps": 4,
+        "loop": false
+      }
+    },
+    "note": "5x5 proposed collision footprint; anchor is lower centre, sprite includes 16 px raised height. Surrender is not death.",
+    "path": "png/sprites/ancient_djinn.png",
+    "frame_count": 22,
+    "layout": "horizontal strip",
+    "distinct_frames": 21
+  },
+  "paradise_betrayer": {
+    "group": "sprites",
+    "frame_size": [
+      16,
+      24
+    ],
+    "anchor": [
+      8,
+      23
+    ],
+    "animations": {
+      "stone": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 3,
+        "loop": true
+      },
+      "idle": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 5,
+        "loop": true
+      },
+      "cast": {
+        "frames": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "attack": {
+        "frames": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "fps": 10,
+        "loop": false
+      },
+      "vanish": {
+        "frames": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "fps": 9,
+        "loop": false
+      },
+      "last": {
+        "frames": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "fps": 4,
+        "loop": false
+      },
+      "death": {
+        "frames": [
+          22,
+          23,
+          24
+        ],
+        "fps": 5,
+        "loop": false
+      }
+    },
+    "note": "Stone phase, released phase, summoning, vanish and last words. Death after dialogue.",
+    "path": "png/sprites/paradise_betrayer.png",
+    "frame_count": 25,
+    "layout": "horizontal strip",
+    "distinct_frames": 20
+  },
+  "desert_sand": {
+    "group": "environment",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      15
+    ],
+    "animations": {
+      "variants": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "",
+    "path": "png/environment/desert_sand.png",
+    "frame_count": 4,
+    "layout": "horizontal strip",
+    "distinct_frames": 4
+  },
+  "frozen_dune": {
+    "group": "environment",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      15
+    ],
+    "animations": {
+      "variants": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "Terrain variants, not animation. Continuous dunes are generated in world code.",
+    "path": "png/environment/frozen_dune.png",
+    "frame_count": 4,
+    "layout": "horizontal strip",
+    "distinct_frames": 4
+  },
+  "crypt_floor": {
+    "group": "environment",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      15
+    ],
+    "animations": {
+      "variants": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "",
+    "path": "png/environment/crypt_floor.png",
+    "frame_count": 4,
+    "layout": "horizontal strip",
+    "distinct_frames": 4
+  },
+  "crypt_wall": {
+    "group": "environment",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      15
+    ],
+    "animations": {
+      "variants": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "",
+    "path": "png/environment/crypt_wall.png",
+    "frame_count": 4,
+    "layout": "horizontal strip",
+    "distinct_frames": 2
+  },
+  "crypt_sand": {
+    "group": "environment",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      15
+    ],
+    "animations": {
+      "variants": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "",
+    "path": "png/environment/crypt_sand.png",
+    "frame_count": 4,
+    "layout": "horizontal strip",
+    "distinct_frames": 4
+  },
+  "crypt_entrance": {
+    "group": "environment",
+    "frame_size": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      31
+    ],
+    "animations": {
+      "static": {
+        "frames": [
+          0
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "2x2 decorative entrance; passability supplied by level logic.",
+    "path": "png/environment/crypt_entrance.png",
+    "frame_count": 1,
+    "layout": "horizontal strip",
+    "distinct_frames": 1
+  },
+  "frozen_mirages": {
+    "group": "environment",
+    "frame_size": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      29
+    ],
+    "animations": {
+      "variants": {
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "Static variants, visual only; no behavior implied.",
+    "path": "png/environment/frozen_mirages.png",
+    "frame_count": 3,
+    "layout": "horizontal strip",
+    "distinct_frames": 3
+  },
+  "desert_edible_root": {
+    "group": "items",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      15
+    ],
+    "animations": {
+      "static": {
+        "frames": [
+          0
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "",
+    "path": "png/items/desert_edible_root.png",
+    "frame_count": 1,
+    "layout": "horizontal strip",
+    "distinct_frames": 1
+  },
+  "prophecy_tablets": {
+    "group": "items",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      15
+    ],
+    "animations": {
+      "variants": {
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "Decorative scratches only, no actual text; content rendered separately.",
+    "path": "png/items/prophecy_tablets.png",
+    "frame_count": 3,
+    "layout": "horizontal strip",
+    "distinct_frames": 3
+  },
+  "prophecy_research_note": {
+    "group": "items",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      15
+    ],
+    "animations": {
+      "static": {
+        "frames": [
+          0
+        ],
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "note": "",
+    "path": "png/items/prophecy_research_note.png",
+    "frame_count": 1,
+    "layout": "horizontal strip",
+    "distinct_frames": 1
+  },
+  "warn_vortex": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    },
+    "note": "Warning only. For directional patterns default points east; transform to match forecast.",
+    "path": "png/effects/warn_vortex.png",
+    "frame_count": 2,
+    "layout": "horizontal strip",
+    "distinct_frames": 2
+  },
+  "warn_wind": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    },
+    "note": "Warning only. For directional patterns default points east; transform to match forecast.",
+    "path": "png/effects/warn_wind.png",
+    "frame_count": 2,
+    "layout": "horizontal strip",
+    "distinct_frames": 2
+  },
+  "warn_projectile": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    },
+    "note": "Warning only. For directional patterns default points east; transform to match forecast.",
+    "path": "png/effects/warn_projectile.png",
+    "frame_count": 2,
+    "layout": "horizontal strip",
+    "distinct_frames": 2
+  },
+  "warn_laser": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    },
+    "note": "Warning only. For directional patterns default points east; transform to match forecast.",
+    "path": "png/effects/warn_laser.png",
+    "frame_count": 2,
+    "layout": "horizontal strip",
+    "distinct_frames": 2
+  },
+  "warn_avalanche": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    },
+    "note": "Warning only. For directional patterns default points east; transform to match forecast.",
+    "path": "png/effects/warn_avalanche.png",
+    "frame_count": 2,
+    "layout": "horizontal strip",
+    "distinct_frames": 2
+  },
+  "djinn_sand_vortex": {
+    "group": "effects",
+    "frame_size": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 10,
+        "loop": true
+      }
+    },
+    "note": "",
+    "path": "png/effects/djinn_sand_vortex.png",
+    "frame_count": 6,
+    "layout": "horizontal strip",
+    "distinct_frames": 6
+  },
+  "djinn_wind": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 10,
+        "loop": true
+      }
+    },
+    "note": "",
+    "path": "png/effects/djinn_wind.png",
+    "frame_count": 6,
+    "layout": "horizontal strip",
+    "distinct_frames": 6
+  },
+  "djinn_magic_projectile": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 12,
+        "loop": true
+      }
+    },
+    "note": "",
+    "path": "png/effects/djinn_magic_projectile.png",
+    "frame_count": 4,
+    "layout": "horizontal strip",
+    "distinct_frames": 3
+  },
+  "djinn_laser_segment": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 12,
+        "loop": true
+      }
+    },
+    "note": "East-facing segment; tile repetition or rotation chosen by actual hit path.",
+    "path": "png/effects/djinn_laser_segment.png",
+    "frame_count": 4,
+    "layout": "horizontal strip",
+    "distinct_frames": 2
+  },
+  "djinn_laser_tip": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 12,
+        "loop": true
+      }
+    },
+    "note": "East-facing segment; tile repetition or rotation chosen by actual hit path.",
+    "path": "png/effects/djinn_laser_tip.png",
+    "frame_count": 4,
+    "layout": "horizontal strip",
+    "distinct_frames": 2
+  },
+  "desert_avalanche": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "loop": {
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 10,
+        "loop": true
+      }
+    },
+    "note": "",
+    "path": "png/effects/desert_avalanche.png",
+    "frame_count": 6,
+    "layout": "horizontal strip",
+    "distinct_frames": 6
+  },
+  "djinn_magic_impact": {
+    "group": "effects",
+    "frame_size": [
+      16,
+      16
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "animations": {
+      "impact": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fps": 12,
+        "loop": false
+      }
+    },
+    "note": "",
+    "path": "png/effects/djinn_magic_impact.png",
+    "frame_count": 4,
+    "layout": "horizontal strip",
+    "distinct_frames": 4
+  }
+}

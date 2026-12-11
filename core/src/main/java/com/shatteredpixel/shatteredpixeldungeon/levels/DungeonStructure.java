@@ -26,8 +26,8 @@ public final class DungeonStructure {
         l.regionalStructure=layout;
     }
     public static void finishGenerated(Level l){
-        if(l instanceof CityOfTearsLevel&&l.regionalStructure!=null)LootDistributor.cityLoot(l,l.regionalStructure);
         LootDistributor.packGenerated(l);
+        if(l instanceof CityOfTearsLevel&&l.regionalStructure!=null)LootDistributor.cityLoot(l,l.regionalStructure);
         if(l.regionalStructure!=null){
             DungeonValidator.requireSupplies(l,l.regionalStructure);
             l.regionalStructure=null;

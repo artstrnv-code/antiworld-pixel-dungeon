@@ -77,6 +77,13 @@ public class Terrain {
 	public static final int WATER		    = 29;
     public static final int DUSTY_FLOOR = 58;
     public static final int ATTRACTION_RUNE = 59;
+    public static final int STASIS_WATER=60, STASIS_WATER_WILD=61, STASIS_SLUDGE=62, STASIS_SLUDGE_WILD=63, ANCIENT_SLUDGE=64;
+    public static final int ANCIENT_BANK_H=65, ANCIENT_BANK_V=66, ANCIENT_WALKWAY=67;
+    public static final int STASIS_GRASS=68,STASIS_MAGMA=69;
+    public static final int STASIS_DOOR=70, CITY_PLAZA=71, CITY_COURT=72;
+    public static final int CITY_STREET=73, SKY_CLOUD=74, SKY_AIR=75, SKY_LILY=76, SKY_SPENT_LILY=77;
+    public static final int DESERT_SAND=78,FROZEN_DUNE=79,CRYPT_FLOOR=80,CRYPT_SAND=81,FROZEN_MIRAGE=82;
+    public static final int BURIAL_SHALLOW=83,BURIAL_DEEP=84,BURIAL_WALL=85;
 	
 	public static final int PASSABLE		= 0x01;
 	public static final int LOS_BLOCKING	= 0x02;
@@ -93,6 +100,11 @@ public class Terrain {
 		flags[EMPTY]		= PASSABLE;
         flags[DUSTY_FLOOR] = PASSABLE;
         flags[ATTRACTION_RUNE] = PASSABLE;
+        for(int t=STASIS_WATER;t<=ANCIENT_WALKWAY;t++)flags[t]=PASSABLE;
+        flags[ANCIENT_SLUDGE]=PASSABLE|AVOID;flags[STASIS_GRASS]=PASSABLE;flags[STASIS_MAGMA]=PASSABLE;
+        flags[STASIS_DOOR]=SOLID|LOS_BLOCKING; flags[CITY_PLAZA]=PASSABLE; flags[CITY_COURT]=PASSABLE;
+        for(int t=CITY_STREET;t<=BURIAL_DEEP;t++)flags[t]=PASSABLE;
+        flags[BURIAL_WALL]=SOLID|LOS_BLOCKING;
 		flags[GRASS]		= PASSABLE | FLAMABLE;
 		flags[EMPTY_WELL]	= PASSABLE;
 		flags[WATER]		= PASSABLE | LIQUID;

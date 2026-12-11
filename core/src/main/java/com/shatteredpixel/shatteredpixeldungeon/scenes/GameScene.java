@@ -283,6 +283,7 @@ public class GameScene extends PixelScene {
 
 		customTerrain = new Group();
 		terrain.add(customTerrain);
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityVisuals.install(customTerrain,Dungeon.level);
 
 		levelVisuals = Dungeon.level.addVisuals();
 		add(levelVisuals);
@@ -583,6 +584,7 @@ public class GameScene extends PixelScene {
 				break;
 		}
 
+        com.shatteredpixel.shatteredpixeldungeon.content.ReverseGravityAPI.arrive();
 		ArrayList<Item> dropped = Dungeon.droppedItems.get( Dungeon.droppedKey(Dungeon.depth, Dungeon.branch) );
 		if (dropped != null) {
 			for (Item item : dropped) {
@@ -1307,12 +1309,12 @@ public class GameScene extends PixelScene {
 			synchronized (TargetedCell.cells) {
 				if (TargetedCell.cells.containsKey(pos)) {
 					cell = TargetedCell.cells.get(pos);
-					cell.markerColor=0xFF0000;cell.reset(pos, Actor.now()+delay);
+					cell.markerColor=0xFF0000;cell.clearHazard();cell.reset(pos, Actor.now()+delay);
 					return cell;
 				}
 			}
 			cell = (TargetedCell) scene.targetedCells.recycle(TargetedCell.class);
-            cell.markerColor=0xFF0000;
+            cell.markerColor=0xFF0000;cell.clearHazard();
 			cell.reset(pos, Actor.now()+delay);
 			return cell;
 		} else {

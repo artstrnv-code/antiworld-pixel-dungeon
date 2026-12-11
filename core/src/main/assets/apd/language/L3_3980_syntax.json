@@ -1,0 +1,105 @@
+{
+  "case_aliases": {
+    "nominative": "instrumental"
+  },
+  "cases": {
+    "ablative": "ς𐍥",
+    "dative": "wU𐍥",
+    "directional": "𐡟𐍥U",
+    "genitive": "us𐡔",
+    "instrumental": "ᛟu𐡔",
+    "locative": "𐤈U𐍥",
+    "nominative": "ᛟu𐡔",
+    "object": "Tu𐡔"
+  },
+  "digits": [
+    "s",
+    "T",
+    "w",
+    "ᛒ",
+    "ᛟ",
+    "ς",
+    "Ω",
+    "𐍕",
+    "𐡟",
+    "F"
+  ],
+  "empty_sections": true,
+  "feelings_per_noun": 2,
+  "markers": {
+    "actions": [
+      "᛭᛬",
+      "᛬᛭"
+    ],
+    "feelings": [
+      "᛬᛫",
+      "᛫᛬"
+    ],
+    "main": [
+      "᛭᛭",
+      "᛬᛬"
+    ],
+    "modifiers": [
+      "᛭᛬",
+      "᛫᛬"
+    ],
+    "nouns": [
+      "᛭᛫",
+      "᛫᛭"
+    ]
+  },
+  "mood_aliases": {
+    "conditional": "imperative"
+  },
+  "moods": {
+    "conditional": "TUs",
+    "imperative": "TUs",
+    "indicative": "",
+    "optative": "ΩU",
+    "probable": "𐍐"
+  },
+  "noun_order": "subject,object,other",
+  "number_aliases": {},
+  "numbers": {
+    "dual": "w",
+    "paucal": "wus",
+    "plural": "wusTu",
+    "singular": "",
+    "universal": "wus𐡔𐡟𐡔"
+  },
+  "numeric_delimiter": "᛬",
+  "orthography": "historical",
+  "prefix_limit": 1,
+  "reference_style": "explicit noun reference",
+  "references": {
+    "current": "Tu",
+    "first": "𐡔𐡟𐡔",
+    "next": "𐡐U",
+    "other": "𐡐w",
+    "previous": "ς𐍥",
+    "same": "ũT"
+  },
+  "sections": [
+    "nouns",
+    "main",
+    "modifiers"
+  ],
+  "separator": "᛫",
+  "stress": "first syllable; second if initial ϘU; provisional syllabification",
+  "suffix_limit": null,
+  "tense_aliases": {
+    "ancient_past": "present",
+    "near_future": "timeless",
+    "recent_past": "near_future"
+  },
+  "tenses": {
+    "ancient_past": "",
+    "future": "Tu𐡟U",
+    "near_future": "Tu𐍐U𐍐",
+    "past": "ς𐍥Tu",
+    "present": "",
+    "recent_past": "𐡔Tu",
+    "timeless": "Tu𐍐U𐍐"
+  },
+  "word_order": "subject,main,modifiers"
+}

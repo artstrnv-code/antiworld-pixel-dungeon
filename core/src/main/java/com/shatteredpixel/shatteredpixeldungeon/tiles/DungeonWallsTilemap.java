@@ -39,7 +39,7 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat){
 
-		if (flat) return -1;
+		if (flat || Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.WalkingCityLevel) return -1;
 
 		if (DungeonTileSheet.wallStitcheable(tile)) {
 			if (pos + mapWidth < size && !DungeonTileSheet.wallStitcheable(map[pos + mapWidth])){

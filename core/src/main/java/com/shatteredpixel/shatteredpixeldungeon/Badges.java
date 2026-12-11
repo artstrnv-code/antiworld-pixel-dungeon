@@ -331,20 +331,13 @@ public class Badges {
 	}
 
 	public static void saveGlobal(boolean force) {
-		MetaGame.flush();
-		if (saveNeeded || force) {
-			
-			Bundle bundle = new Bundle();
-			store( bundle, global );
-			
-			try {
-				FileUtils.bundleToFile(BADGES_FILE, bundle);
-				saveNeeded = false;
-			} catch (IOException e) {
-				ShatteredPixelDungeon.reportException(e);
-			}
-		}
-	}
+        MetaGame.flush();
+        try {saveGlobalChecked(force);} catch(IOException e){ShatteredPixelDungeon.reportException(e);}
+    }
+    /** Destructive endings must not hide write failures. */
+    public static void saveGlobalChecked(boolean force) throws IOException {
+        if(saveNeeded||force){Bundle bundle=new Bundle();store(bundle,global);FileUtils.bundleToFile(BADGES_FILE,bundle);saveNeeded=false;}
+    }
 
 	//clears all loaded data
 	public static void unload(){

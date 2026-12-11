@@ -417,6 +417,8 @@ public class Potion extends Item {
 		return this;
 	}
 	
+	public String chaosName(){return Messages.get(this, com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.label(this,labelImages()));}
+	public int chaosImage(){return com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.icon(this,labelImages());}
 	@Override
 	public String name() {
 		return isKnown() ? super.name() : Messages.get(this, color);

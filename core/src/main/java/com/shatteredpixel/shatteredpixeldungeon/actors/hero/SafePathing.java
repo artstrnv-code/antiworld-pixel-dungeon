@@ -60,6 +60,17 @@ public final class SafePathing {
         return path;
     }
 
+    /** Publicly observable environmental risks for script navigation, without enemy memory. */
+    public static boolean[] environmentalHazards(Hero hero) {
+        Level level = Dungeon.level;
+        DangerMask mask = new DangerMask(level.width(), level.height(), hero.pos);
+        terrain(hero, level, mask);
+        effects(hero, level, mask);
+        bombs(hero, level, mask);
+        warnings(hero, mask);
+        return mask.hazards();
+    }
+
     private static boolean sees(Hero hero, int cell) {
         return cell >= 0 && cell < hero.fieldOfView.length && hero.fieldOfView[cell];
     }
@@ -114,7 +125,15 @@ public final class SafePathing {
         for (Blob blob : level.blobs.values()) {
             if (blob.cur == null || blob.volume <= 0 || !dangerousBlob(hero, blob)) continue;
             for (int p = 0; p < blob.cur.length; p++) {
-                if (blob.cur[p] > 0 && (p == hero.pos || sees(hero, p))) mask.mark(p);
+                if (blob.cur[p] > 0 && (p == hero.pos || sees(hero, p))) {
+                    mask.mark(p);
+                    // Eternal fire also burns the four adjacent cells, unlike ordinary fire.
+                    if(blob instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.MagicalFireRoom.EternalFire){
+                        int x=p%level.width(),y=p/level.width();
+                        if(x>0)mask.mark(p-1);if(x+1<level.width())mask.mark(p+1);
+                        if(y>0)mask.mark(p-level.width());if(y+1<level.height())mask.mark(p+level.width());
+                    }
+                }
             }
         }
     }
@@ -123,6 +142,7 @@ public final class SafePathing {
         if (blob instanceof GooWarn) return true;
         if(blob instanceof HydrogenSulfide)return !hero.isImmune(Poison.class);
         if(blob instanceof CrownGas.ColdGas)return !hero.isImmune(com.shatteredpixel.shatteredpixeldungeon.items.AlchemistEffects.BurningCold.class);
+        if (blob instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.MagicalFireRoom.EternalFire) return !hero.isImmune(blob.getClass());
         if (blob instanceof Fire || blob instanceof Inferno) return !hero.isImmune(Fire.class) && !hero.isImmune(Burning.class);
         if (blob instanceof Freezing || blob instanceof Blizzard) return coldDanger(hero);
         if (blob instanceof Web) return !hero.flying && !hero.isImmune(Roots.class);

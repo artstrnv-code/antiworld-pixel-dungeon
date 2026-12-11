@@ -334,7 +334,7 @@ public abstract class Level implements Bundlable {
 		createMobs();
 		createItems();
         com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.afterGeneration(this);
-        if(!(this instanceof CatacombLevel)&&!(this instanceof GardenersTowerLevel)){
+        if(!(this instanceof FinalDesertLevel)&&!(this instanceof CatacombLevel)&&!(this instanceof GardenersTowerLevel)){
             com.shatteredpixel.shatteredpixeldungeon.content.Alpha81.afterGeneration(this);
             com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.afterGeneration(this);
             com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.afterGeneration(this);
@@ -1024,7 +1024,11 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public static void set( int cell, int terrain, Level level ) {
-		Painter.set(level, cell, terrain);
+        // Only AncientCityEventAPI can release a sealed city door.
+        if(level.map[cell]==Terrain.STASIS_DOOR && terrain!=Terrain.STASIS_DOOR)return;
+		if (terrain!=Terrain.RED_DOOR && com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.lockedDoor(level,cell))return;
+        if(level==Dungeon.level&&level.map[cell]==Terrain.BOOKSHELF&&terrain==Terrain.EMBERS)com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.bookshelfBurned(level,cell);
+        Painter.set(level, cell, terrain);
 
 		if (terrain != Terrain.TRAP && terrain != Terrain.SECRET_TRAP && terrain != Terrain.INACTIVE_TRAP) {
 			level.traps.remove(cell);
@@ -1090,7 +1094,7 @@ public abstract class Level implements Bundlable {
 				GameScene.add( heap );
 			}
 			
-		} else if (heap.type == Heap.Type.LOCKED_CHEST || heap.type == Heap.Type.CRYSTAL_CHEST || heap.type == Heap.Type.IMPOSSIBLE_CHEST) {
+		} else if (heap.type == Heap.Type.LOCKED_CHEST || heap.type == Heap.Type.CRYSTAL_CHEST || heap.type == Heap.Type.IMPOSSIBLE_CHEST || heap.type == Heap.Type.STASIS_CHEST) {
 			
 			int n;
 			do {
@@ -1226,6 +1230,7 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public void occupyCell( Char ch ){
+        TemporalStasisAPI.enter(this,ch);if(!ch.isAlive())return;
         com.shatteredpixel.shatteredpixeldungeon.content.FloodAPI.occupy(this,ch);
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.ghost(ch)){if(map[ch.pos]==Terrain.DOOR)Door.enter(ch.pos);return;}
 		if (!ch.isImmune(Web.class) && Blob.volumeAt(ch.pos, Web.class) > 0){
@@ -1315,6 +1320,9 @@ public abstract class Level implements Bundlable {
 			trap = traps.get( cell );
 			break;
 			
+		case Terrain.STASIS_GRASS:
+            TemporalStasisAPI.touch(this,cell);
+            break;
 		case Terrain.HIGH_GRASS:
 		case Terrain.FURROWED_GRASS:
 			HighGrass.trample( this, cell);
@@ -1624,6 +1632,7 @@ public abstract class Level implements Bundlable {
 	//usually just if the base terrain of a cell is solid, but other cases exist too
 	//only check on base terrain, we want to ignore temporary changes from blobs (e.g. light wall)
 	public boolean invalidHeroPos( int tile ){
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.sealed(this,tile))return true;
 		int flags = Terrain.flags[map[tile]];
 		//not passable and not avoid
 		return (flags & Terrain.PASSABLE) == 0 && (flags & Terrain.AVOID) == 0;

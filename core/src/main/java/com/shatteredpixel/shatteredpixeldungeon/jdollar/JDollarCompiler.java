@@ -6,7 +6,9 @@ import java.util.regex.*;
 
 /** J$ front end. Every emitted instruction is a J+- call to a scoped runtime operation. */
 public final class JDollarCompiler {
-    public static final int MAX_SOURCE=12000;
+    // Size guards are deliberately generous; execution still has a per-turn budget.
+    public static final int MAX_SOURCE=128*1024;
+    public static final int MAX_COMPILED_SOURCE=com.shatteredpixel.shatteredpixeldungeon.jpm.JpmInterpreter.MAX_HOST_SOURCE;
     static final String ID="[A-Za-z_][A-Za-z0-9_-]{0,63}";
     static final String PREFIX="core.world.jdollar.vm.";
     static final Set<String> RESERVED=Set.of("io","read","set","create","math","tools","self","super");
@@ -32,7 +34,7 @@ public final class JDollarCompiler {
         if(lines.size()==1){String[] alias=environment.alias(lines.get(0));if(alias!=null)return call("invoke",quote(alias[0]),quote(alias[1]));}
         String result=block(false,0);
         if(result.isEmpty())throw bad("empty program");
-        if(result.length()>32768)throw bad("compiled source limit");return result;
+        if(result.length()>MAX_COMPILED_SOURCE)throw bad("compiled source limit");return result;
     }
     private String block(boolean nested,int depth){
         if(depth>12)throw bad("block nesting limit");

@@ -111,6 +111,10 @@ public abstract class RegularLevel extends Level {
 		builder = builder();
 		
 		ArrayList<Room> initRooms = initRooms();
+        if(Dungeon.isChallenged(Challenges.CROOKED_SHOPS)&&!Dungeon.bossLevel()&&!(this instanceof MiningLevel)&&!(this instanceof VaultLevel)){
+            boolean hasShop=false;for(Room r:initRooms)if(r instanceof ShopRoom){hasShop=true;break;}
+            if(!hasShop)initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.ChallengeShopRoom());
+        }
         if (Dungeon.branch==0 && Dungeon.depth==1 && com.shatteredpixel.shatteredpixeldungeon.content.MirrorContent.opened())
             initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.MirrorEntranceRoom());
         if(!Dungeon.bossLevel() && Dungeon.depth<26 && !(this instanceof MiningLevel) && !(this instanceof VaultLevel) && com.shatteredpixel.shatteredpixeldungeon.content.ContentGame.enabled()){
@@ -392,6 +396,7 @@ public abstract class RegularLevel extends Level {
 	
 	@Override
 	protected void createItems() {
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityAPI.lockRooms(this);
         if(Dungeon.hero!=null && Dungeon.hero.hasTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.AMMUNITION) && Random.Float()<com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Rules.ammunition(Dungeon.hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.AMMUNITION)))addItemToSpawn(new com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb());
         for(Room r:rooms) if(r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.HatefulHellRoom){
             int door=pointToCell(((com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.HatefulHellRoom)r).entrance());
@@ -414,6 +419,7 @@ public abstract class RegularLevel extends Level {
 		
 		nItems = com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.loot(DifficultyAPI.count(nItems));
         {Item card=com.shatteredpixel.shatteredpixeldungeon.content.CommanderRewards.randomCard();if(card!=null)addItemToSpawn(card);}
+        {Item limerick=com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulationIII.randomLimerick();if(limerick!=null)addItemToSpawn(limerick);}
         for (int i=0; i < nItems; i++) {
 
 			Item toDrop = com.shatteredpixel.shatteredpixeldungeon.items.trinkets.MeatCube.replace(Generator.random());
@@ -757,7 +763,7 @@ public abstract class RegularLevel extends Level {
 	}
 	
 	public ArrayList<Room> rooms() {
-		return new ArrayList<>(rooms);
+		return rooms==null?new ArrayList<>():new ArrayList<>(rooms);
 	}
 	
 	protected Room randomRoom( Class<?extends Room> type ) {
@@ -855,7 +861,7 @@ public abstract class RegularLevel extends Level {
 			if (h.autoExplored) continue;
 
 			//we ignore crystal chests too as not all are openable
-			if (!h.seen || (h.type != Heap.Type.HEAP && h.type != Heap.Type.FOR_SALE && h.type != Heap.Type.CRYSTAL_CHEST)){
+			if (!h.seen || (h.type != Heap.Type.HEAP && h.type != Heap.Type.FOR_SALE && (h.type != Heap.Type.CRYSTAL_CHEST || h.challengeLockId!=0))){
 				missedRooms.add(room(h.pos));
 			} else {
 				for (Item i : h.items){
@@ -913,7 +919,7 @@ public abstract class RegularLevel extends Level {
 		//There are unused crystal keys for this room (only one crystal key room can be on each floor)
 		// we ignore regular and golden keys as earlier checks would have already caught them
 		for (Notes.KeyRecord rec : Notes.getRecords(Notes.KeyRecord.class)){
-			if (rec.belongsTo(depth, Dungeon.branch) && rec.type() == CrystalKey.class){
+			if (rec.belongsTo(depth, Dungeon.branch) && rec.type() == CrystalKey.class && rec.challengeLockId()==0){
 				for (Room r : rooms()){
 					if (SpecialRoom.CRYSTAL_KEY_SPECIALS.contains(r.getClass())){
 						missedRooms.add(r);

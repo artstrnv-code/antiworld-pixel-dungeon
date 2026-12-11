@@ -63,7 +63,7 @@ public class RightClickMenu extends Component {
 		}
 		String[] options = actions.toArray(new String[0]);
 		this.item = item;
-		setup(new ItemSprite(item), Messages.titleCase(item.name()), options);
+		setup(new ItemSprite(item), Messages.titleCase(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.name(item)), options);
 	}
 
 	public RightClickMenu(Image icon, String title, String... options){

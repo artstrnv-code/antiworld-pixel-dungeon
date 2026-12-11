@@ -118,7 +118,8 @@ public class PitfallTrap extends Trap {
 					if (heap != null && !ignoreAllies
 							&& heap.type != Heap.Type.FOR_SALE
 							&& heap.type != Heap.Type.LOCKED_CHEST
-							&& heap.type != Heap.Type.CRYSTAL_CHEST) {
+							&& heap.type != Heap.Type.CRYSTAL_CHEST
+                            && !heap.containsChallengeKey()) {
 						for (Item item : heap.items) {
 							Dungeon.dropToChasm(item);
 						}

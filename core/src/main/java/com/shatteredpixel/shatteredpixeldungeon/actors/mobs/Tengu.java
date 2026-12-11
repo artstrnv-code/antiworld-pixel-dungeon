@@ -648,11 +648,13 @@ public class Tengu extends Mob {
 				FloatingText.show(p.x, p.y, bombPos, "1...", CharSprite.WARNING);
 			} else {
 				PathFinder.buildDistanceMap( bombPos, BArray.not( Dungeon.level.solid, null ), 2 );
+                java.util.HashSet<Char> hitChars=new java.util.HashSet<>();
 				for (int cell = 0; cell < PathFinder.distance.length; cell++) {
 
 					if (PathFinder.distance[cell] < Integer.MAX_VALUE) {
-						Char ch = Actor.findChar(cell);
-						if (ch != null && !(ch instanceof Tengu)) {
+						com.shatteredpixel.shatteredpixeldungeon.levels.TemporalStasisAPI.touch(Dungeon.level,cell);
+                        Char ch = Actor.findChar(cell);
+						if (ch != null && ch!=target && !(ch instanceof Tengu) && hitChars.add(ch)) {
 							int dmg = Random.NormalIntRange(5 + Dungeon.scalingDepth(), 10 + Dungeon.scalingDepth() * 2);
 							dmg -= ch.drRoll();
 
@@ -661,12 +663,8 @@ public class Tengu extends Mob {
 							}
 
 							if (ch == Dungeon.hero){
-								Statistics.qualifiedForBossChallengeBadge = false;
-								Statistics.bossScores[1] -= 100;
-
-								if (!ch.isAlive()) {
-									Dungeon.fail(Tengu.class);
-								}
+                                if(target instanceof Tengu){Statistics.qualifiedForBossChallengeBadge = false;Statistics.bossScores[1] -= 100;}
+                                if (!ch.isAlive()) Dungeon.fail(target instanceof Tengu?Tengu.class:target);
 							}
 						}
 					}

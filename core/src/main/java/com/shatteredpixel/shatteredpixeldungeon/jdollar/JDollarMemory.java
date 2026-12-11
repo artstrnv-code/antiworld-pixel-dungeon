@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 /** Typed storage for J$. References point at slots, not at copies of slot values.
  * Java objects are never reflected into: terminal capabilities and public snapshots are explicit. */
 final class JDollarMemory {
-    static final int MAX_ARRAY=2048, MAX_NAMES=256, MAX_CELLS=65536;
+    static final int MAX_ARRAY=8192, MAX_NAMES=256, MAX_CELLS=65536;
     private static final Object UNSET=new Object();
     private final JDollarRuntime.Context vm;
     private int allocations;

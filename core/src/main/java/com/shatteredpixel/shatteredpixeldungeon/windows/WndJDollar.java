@@ -64,7 +64,7 @@ public final class WndJDollar {
                 for(int i=0;i<lines.size();i++){RenderedTextBlock text=PixelScene.renderTextBlock(6);text.setHightlighting(md.get(i));text.text(lines.get(i),w-4);text.setPos(1,y);scroll.content().add(text);y=text.bottom()+3;}
                 scroll.content().setSize(w,y);scroll.setRect(0,0,w,h-20);
                 RedButton back=new RedButton("EDIT"){@Override protected void onClick(){hide();editor(t,l,source);}};back.setRect(0,h-18,w/2-1,18);add(back);
-                RedButton view=new RedButton("J+-"){@Override protected void onClick(){GameScene.show(new WndTextInput("J+- / COMPILED",com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(WndJDollar.class,"compiled"),output,32768,true,"OK","CLOSE"){{textBox.enableWheelScroll();}});}};view.setRect(w/2,h-18,w/2,18);add(view);
+                RedButton view=new RedButton("J+-"){@Override protected void onClick(){GameScene.show(new WndTextInput("J+- / COMPILED",com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(WndJDollar.class,"compiled"),output,JDollarCompiler.MAX_COMPILED_SOURCE,true,"OK","CLOSE"){{textBox.enableWheelScroll();}});}};view.setRect(w/2,h-18,w/2,18);add(view);
             }
         });
     }

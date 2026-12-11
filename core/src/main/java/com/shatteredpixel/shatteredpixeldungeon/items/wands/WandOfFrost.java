@@ -84,6 +84,7 @@ public class WandOfFrost extends DamageWand {
 			int damage = damageRoll();
 
 			if (ch.buff(Frost.class) != null){
+                com.shatteredpixel.shatteredpixeldungeon.levels.FrozenEnvironment.freezeWater(bolt.collisionPos);
 				return; //do nothing, can't affect a frozen target
 			}
 			if (ch.buff(Chill.class) != null){
@@ -107,6 +108,7 @@ public class WandOfFrost extends DamageWand {
 		} else {
 			Dungeon.level.pressCell(bolt.collisionPos);
 		}
+        com.shatteredpixel.shatteredpixeldungeon.levels.FrozenEnvironment.freezeWater(bolt.collisionPos);
 	}
 
 	@Override

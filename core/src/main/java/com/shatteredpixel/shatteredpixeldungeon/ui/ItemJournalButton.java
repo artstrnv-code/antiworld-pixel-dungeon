@@ -74,7 +74,7 @@ public class ItemJournalButton extends IconButton {
 				}
 
 				addNote(parentWnd, note, Messages.get(CustomNoteButton.class, "new_inv"),
-						Messages.get(CustomNoteButton.class, "new_item_title", Messages.titleCase(item.name())));
+						Messages.get(CustomNoteButton.class, "new_item_title", Messages.titleCase(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.name(item))));
 			}
 		} else {
 			GameScene.show(new CustomNoteButton.CustomNoteWindow(note, parentWnd));

@@ -128,7 +128,7 @@ public class Toolbar extends Component {
 
 						if (item != null && !Dungeon.quickslot.isPlaceholder(i) &&
 								(!Dungeon.hero.belongings.lostInventory() || item.keptThroughLostInventory())){
-							slotNames[i] = Messages.titleCase(item.name());
+							slotNames[i] = Messages.titleCase(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.name(item));
 							slotIcons[i] = new ItemSprite(item);
 						} else {
 							slotNames[i] = Messages.get(Toolbar.class, "quickslot_assign");

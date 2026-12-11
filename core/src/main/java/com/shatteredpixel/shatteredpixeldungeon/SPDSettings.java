@@ -37,7 +37,10 @@ public class SPDSettings extends GameSettings {
 	
 	//Version info
 	
-	public static final String KEY_VERSION      = "version";
+	public static String apdPlayerName(){return getString("apd_player_name", "");}
+    public static void apdPlayerName(String n){put("apd_player_name",n);}
+
+    public static final String KEY_VERSION      = "version";
 	
 	public static void version( int value)  {
 		put( KEY_VERSION, value );

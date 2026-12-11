@@ -23,6 +23,10 @@ import java.util.*;
 
 /** Single-floor optional challenges: connected layouts, independent loot, no native quest rooms. */
 public abstract class BonusLevel extends Level {
+    private int[] roomIds;
+    public boolean sameRoom(int a,int b){return roomIds!=null&&a>=0&&b>=0&&a<roomIds.length&&b<roomIds.length&&roomIds[a]>0&&roomIds[a]==roomIds[b];}
+    @Override public void storeInBundle(com.watabou.utils.Bundle b){super.storeInBundle(b);if(roomIds!=null)b.put("wp3_bonus_rooms",roomIds);}
+    @Override public void restoreFromBundle(com.watabou.utils.Bundle b){super.restoreFromBundle(b);roomIds=b.contains("wp3_bonus_rooms")?b.getIntArray("wp3_bonus_rooms"):null;}
     protected abstract boolean flesh();
     protected abstract String id();
     @Override public String tilesTex(){return "environment/tiles_"+id()+".png";}
@@ -30,7 +34,7 @@ public abstract class BonusLevel extends Level {
     @Override public void playLevelMusic(){Music.INSTANCE.play("music/apd_"+id()+".ogg",true);}
     @Override protected boolean build(){
         feeling=Feeling.NONE;setSize(BonusLayout.WIDTH,BonusLayout.HEIGHT);
-        int[] layout=BonusLayout.create(flesh(),Random.Long());
+        BonusLayout.Result result=BonusLayout.layout(flesh(),Random.Long());int[] layout=result.cells;roomIds=result.rooms;
         for(int cell=0;cell<layout.length;cell++){
             int tile=layout[cell];map[cell]=tile==BonusLayout.WALL?Terrain.WALL:tile==BonusLayout.SLUDGE?Terrain.CUSTOM_DECO_EMPTY:Terrain.EMPTY;
             if(tile==BonusLayout.SLUDGE||tile==BonusLayout.BRIDGE){SettlingSurface t=new SettlingSurface(tile==BonusLayout.BRIDGE);t.pos(cell,this);customTiles.add(t);}

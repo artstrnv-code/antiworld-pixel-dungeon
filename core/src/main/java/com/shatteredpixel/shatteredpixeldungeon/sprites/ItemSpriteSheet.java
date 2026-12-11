@@ -27,6 +27,7 @@ import com.watabou.noosa.TextureFilm;
 public class ItemSpriteSheet {
 
 	public static final int SIZE = 16;
+    public static final int STASIS_CHEST=976, DESERT_ROOT=977, PROPHECY_TABLET=978, PROPHECY_NOTE=979, PAIN_HASH=980;
 
 	private static final int TX_WIDTH = 256;
 	private static final int TX_HEIGHT = 1024;
@@ -854,7 +855,7 @@ public class ItemSpriteSheet {
     public static final int QUEST_DART_FROST=xy(8,34), QUEST_DART_PARALYSIS=xy(9,34), QUEST_DART_VERTIGO=xy(10,34);
     static {for(int i=FORGET_ME_NOT;i<=QUEST_DART_VERTIGO;i++)assignItemRect(i,16,16);}
     public static final int DEMON_MASK=xy(1,35),RED_KEY=xy(2,35),PUTRID_CHUNK=xy(3,35),DEVILBERRY_SEED=xy(4,35),IRON_MAIDEN=xy(5,35),IRON_MAIDEN_OPEN=xy(6,35),IMPOSSIBLE_CHEST=xy(7,35);
-    static {for(int i=DEMON_MASK;i<=IMPOSSIBLE_CHEST;i++)assignItemRect(i,16,16);}
+    static {for(int i=DEMON_MASK;i<=IMPOSSIBLE_CHEST;i++)assignItemRect(i,16,16);assignItemRect(STASIS_CHEST,16,16);for(int i=977;i<=980;i++)assignItemRect(i,16,16);}
     public static final int RAT_CHEESE=xy(4,33), RAT_FLUTE=xy(5,33), RAT_POTION=xy(6,33);
     static {assignItemRect(RAT_CHEESE,16,16);assignItemRect(RAT_FLUTE,16,16);assignItemRect(RAT_POTION,16,16);}
 
@@ -922,6 +923,8 @@ public class ItemSpriteSheet {
     public static int lastSurvivorTarot(int i){return 1000+i+(i>=8?2:0);}
     public static final int WORLD_SURFBOARD=1014,WORLD_JOE_CAP=1015,WORLD_THORN=1016,WORLD_GOLD_THORN=1017,WORLD_TELEPORT_WAND=1018;
     static {for(int i=WORLD_SURFBOARD;i<=WORLD_TELEPORT_WAND;i++)assignItemRect(i,16,16);}
+    public static final int WORLD_SUN_PENDANT=1019,WORLD_LIMERICK=1020,WORLD_PLASTIC_MAGNET=1021;
+    static {for(int i=WORLD_SUN_PENDANT;i<=WORLD_PLASTIC_MAGNET;i++)assignItemRect(i,16,16);}
     public static final int SAUCER_COSMO_SEED=1008, SAUCER_LIGHT_SEED=1009;
     static {assignItemRect(SAUCER_COSMO_SEED,16,16);assignItemRect(SAUCER_LIGHT_SEED,16,16);}
     public static class Icons {

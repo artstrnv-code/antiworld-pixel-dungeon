@@ -63,6 +63,14 @@ public final class WndMetaProgress {
         }
         show(new Rows(Messages.titleCase(hero.title()), lines, colors));
     }
+    public static String unlockLabel(String id){
+        String localized=msg("unlock_"+id);
+        if(!Messages.NO_TEXT_FOUND.equals(localized)&&!id.equals(localized))return localized;
+        Class<?> type=com.shatteredpixel.shatteredpixeldungeon.content.ContentGame.itemClassForUnlock(id);
+        if(type!=null){String name=Messages.get(type,"name");if(!Messages.NO_TEXT_FOUND.equals(name))return Messages.titleCase(name);}
+        // Unknown IDs from older saves should not leak technical localization keys.
+        return id.startsWith("item.")?Messages.titleCase(id.substring(5).replace('_',' ').replace('.',' ')):id;
+    }
     private static String label(String key, String fallback) {
         String text = msg(key); return Messages.NO_TEXT_FOUND.equals(text) ? fallback : text;
     }
@@ -70,7 +78,7 @@ public final class WndMetaProgress {
         List<String> lines = new ArrayList<>(); List<Integer> colors = new ArrayList<>();
         for (String id : MetaGame.unlockIds()) {
             boolean unlocked = MetaGame.isUnlocked(id);
-            lines.add(label("unlock_" + id, id) + ": " + msg(unlocked ? "opened" : "locked"));
+            lines.add(unlockLabel(id) + ": " + msg(unlocked ? "opened" : "locked"));
             colors.add(unlocked ? 0xffdd88 : 0x999999);
         }
         show(new Rows(msg("unlocks"), lines, colors));

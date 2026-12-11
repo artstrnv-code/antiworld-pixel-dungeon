@@ -69,7 +69,7 @@ public class WndUseItem extends WndInfoItem {
         if (com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.showingWindow()) return;
         if (!initialActions.equals(item.actions(Dungeon.hero))
                 || !initialDescription.equals(itemDescription(item))
-                || !initialTitle.equals(item.toString())
+                || !initialTitle.equals(com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.title(item))
                 || initialAllowed != com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.allowed(Dungeon.hero,item)){
             refreshItemContent(item);
             buildActionButtons();
@@ -90,7 +90,7 @@ public class WndUseItem extends WndInfoItem {
         final Item item = this.item;
         initialActions = new ArrayList<>(item.actions(Dungeon.hero));
         initialDescription = itemDescription(item);
-        initialTitle = item.toString();
+        initialTitle = com.shatteredpixel.shatteredpixeldungeon.items.ItemAppearanceAPI.title(item);
         initialAllowed = com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedRogueAPI.allowed(Dungeon.hero,item);
 
 		float y = height;

@@ -27,7 +27,9 @@ public final class ContentBootstrap {
         TearsContent.register();
         JasgContent.register();
         AlienContent.register();
+        AncientContent.register();
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroAPI.register();
+        com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulationIII.register();
         com.shatteredpixel.shatteredpixeldungeon.journal.ForkJournal.register();
         registered = true;
     }

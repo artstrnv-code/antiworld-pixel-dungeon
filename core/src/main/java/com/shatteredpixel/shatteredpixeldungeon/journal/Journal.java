@@ -70,23 +70,12 @@ public class Journal {
 	}
 
 	public static void saveGlobal(boolean force){
-		if (!force && !saveNeeded){
-			return;
-		}
-		
-		Bundle bundle = new Bundle();
-		
-		Catalog.store(bundle);
-		Bestiary.store(bundle);
-		Document.store(bundle);
-		
-		try {
-			FileUtils.bundleToFile( JOURNAL_FILE, bundle );
-			saveNeeded = false;
-		} catch (IOException e) {
-			ShatteredPixelDungeon.reportException(e);
-		}
-		
-	}
+        try {saveGlobalChecked(force);} catch(IOException e){ShatteredPixelDungeon.reportException(e);}
+    }
+    public static void saveGlobalChecked(boolean force) throws IOException {
+        if(!force&&!saveNeeded)return;
+        Bundle bundle=new Bundle();Catalog.store(bundle);Bestiary.store(bundle);Document.store(bundle);
+        FileUtils.bundleToFile(JOURNAL_FILE,bundle);saveNeeded=false;
+    }
 
 }

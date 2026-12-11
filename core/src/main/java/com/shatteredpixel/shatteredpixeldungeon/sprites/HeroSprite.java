@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.effects.EmoIcon;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -163,8 +164,31 @@ public class HeroSprite extends CharSprite {
 		 */
 	}
 
+    // Separate cosmetic icon; it must not change the native sleeping state.
+    private EmoIcon jdollarEmo;
+    private float jdollarEmoTime;
+    public void jdollarEmotion(String name){
+        clearJDollarEmotion();
+        switch(name){
+            case "SLEEP":jdollarEmo=new EmoIcon.Sleep(this);break;
+            case "QUESTION":jdollarEmo=new EmoIcon.Lost(this);break;
+            case "ALERT":jdollarEmo=new EmoIcon.Alert(this);break;
+            case "THINK":jdollarEmo=new EmoIcon.Investigate(this);break;
+            default:return;
+        }
+        jdollarEmoTime=1.5f;jdollarEmo.visible=visible;
+    }
+    private void clearJDollarEmotion(){if(jdollarEmo!=null){jdollarEmo.killAndErase();jdollarEmo=null;}}
+    @Override public void destroy(){clearJDollarEmotion();super.destroy();}
+    @Override public void kill(){clearJDollarEmotion();super.kill();}
+
 	@Override
 	public void update() {
+        if(jdollarEmo!=null){
+            jdollarEmoTime-=Game.elapsed;
+            if(jdollarEmoTime<=0||!ch.isAlive()||!com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.running())clearJDollarEmotion();
+            else jdollarEmo.visible=visible;
+        }
 		sleeping = ch.isAlive() && ((Hero)ch).resting;
 		
 		super.update();

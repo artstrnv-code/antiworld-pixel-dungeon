@@ -26,11 +26,23 @@ public final class ProgrammingChallenge {
     private static Level selectorLevel;
     private static CellSelector.Listener cellListener;
     private static Level cellLevel;
+    // Scoped native confirmation, only while an explicit script selection is being executed.
+    private static boolean autoUpgradeSelection;
+    public static boolean autoUpgradeSelection(){return authorized()&&autoUpgradeSelection;}
+    static void selectItemForScript(Item item){
+        if(!authorized())throw new IllegalArgumentException("script selection not authorized");
+        autoUpgradeSelection=true;try{selectItem(item);}finally{autoUpgradeSelection=false;}
+    }
     public static boolean enabled(){return Dungeon.isChallenged(Challenges.PROGRAMMING);}
     public static boolean authorized(){return Boolean.TRUE.equals(PERMITTED.get());}
     public static boolean manualAllowed(){return !enabled()||authorized();}
     public static boolean itemAllowed(Item item){return item instanceof PortableJDollarTerminal||manualAllowed();}
     public static boolean running(){return active!=null;}
+    /** Optional session-local protection, including the final step of native actions. */
+    public static boolean avoidsKnownTrap(Hero hero,int cell){
+        Session s=active;
+        return s!=null&&s.hero==hero&&s.avoidTraps&&JDollarGameAPI.knownActiveTrap(Dungeon.level,cell);
+    }
     public static boolean paused(){Session s=active;return s!=null&&s.paused;}
     public static void resume(){Session s=active;if(s!=null)s.resume();}
     public static void giveTerminal(Hero h){if(enabled()&&h.belongings.getItem(PortableJDollarTerminal.class)==null)new PortableJDollarTerminal().collect(h.belongings.backpack);}
@@ -85,7 +97,7 @@ public final class ProgrammingChallenge {
         final Hero hero;final String source;final JDollarEnvironment environment;
         final AtomicReference<FutureTask<?>> pending=new AtomicReference<>();
         final List<String> lines=new ArrayList<>();final List<Boolean> markdown=new ArrayList<>();
-        volatile boolean cancelled,paused;private final Object pauseLock=new Object();volatile JpmInterpreter.Result result;String compiled="";Thread worker;
+        volatile boolean cancelled,paused,avoidTraps;private final Object pauseLock=new Object();volatile JpmInterpreter.Result result;String compiled="";Thread worker;
         Session(Hero hero,String source){this.hero=hero;this.source=source;environment=new JDollarGameAPI(this).environment();}
         void checkpoint(){if(cancelled||Thread.currentThread().isInterrupted()||active!=this)throw new JDollarRuntime.Abort("execution stopped");}
         void start(){worker=new Thread(()->{

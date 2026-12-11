@@ -337,7 +337,8 @@ public class PrisonBossLevel extends Level {
 	private void clearEntities(Rect safeArea){
 		for (Heap heap : heaps.valueList()){
 			if (safeArea == null || !safeArea.inside(cellToPoint(heap.pos))){
-				for (Item item : heap.items){
+				// A disappearing challenge shop must not give away its stock at the end of the fight.
+				if (heap.type != Heap.Type.FOR_SALE) for (Item item : heap.items){
 					if (!(item instanceof Bomb) || ((Bomb)item).fuse == null){
 						storedItems.add(item);
 					}
@@ -368,6 +369,7 @@ public class PrisonBossLevel extends Level {
 	}
 	
 	private void cleanMapState(){
+        regionalSpecials.removeIf(r -> r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.ChallengeShopRoom);
 		buildFlagMaps();
 		cleanWalls();
 		

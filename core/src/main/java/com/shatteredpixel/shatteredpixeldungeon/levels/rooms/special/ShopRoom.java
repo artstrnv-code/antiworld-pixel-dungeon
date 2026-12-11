@@ -227,6 +227,8 @@ public class ShopRoom extends SpecialRoom {
 
 	}
 	
+	public ArrayList<Item> challengeStock() { return generateItems(); }
+
 	protected ArrayList<Item> generateItems() {
 
 		ArrayList<Item> itemsToSpawn = new ArrayList<>();

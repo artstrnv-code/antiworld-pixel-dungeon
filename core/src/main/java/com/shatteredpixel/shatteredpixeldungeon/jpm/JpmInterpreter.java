@@ -8,6 +8,8 @@ import java.util.function.Function;
 /** Single-line J+- VM. Each run owns fresh memory, imports, pipeline and a bounded instruction budget. */
 public final class JpmInterpreter {
     public static final int MAX_SOURCE=32768, MAX_STEPS=10000, MAX_DEPTH=32, MAX_OUTPUT=8192;
+    /** Larger trusted host programs (J$); raw J+- keeps its original input limit. */
+    public static final int MAX_HOST_SOURCE=2*1024*1024;
     private static final String COMMENT_START="#%^&*//", COMMENT_END="//*\\*&^%#";
     private final JpmLibraryRegistry registry;
     public JpmInterpreter(JpmLibraryRegistry registry){this.registry=Objects.requireNonNull(registry);}
@@ -41,7 +43,7 @@ public final class JpmInterpreter {
     public final class Deferred {
         private final String code;private final State captured;
         private Deferred(String code,State source){
-            this.code=code;compile(code);captured=new State(source.input,source.log);
+            this.code=code;compile(code,MAX_SOURCE);captured=new State(source.input,source.log);
             captured.vars.putAll(source.vars);captured.imports.addAll(source.imports);captured.value=source.value;
         }
         public Result invoke(){State next=new State(captured.input,captured.log);next.vars.putAll(captured.vars);next.imports.addAll(captured.imports);next.value=captured.value;return execute(code,next);}
@@ -49,7 +51,7 @@ public final class JpmInterpreter {
     private Result execute(String source,State s){
         int ptr=0;
         try{
-            List<Ins> instructions=compile(source);
+            List<Ins> instructions=compile(source,s.hostTick==null?MAX_SOURCE:MAX_HOST_SOURCE);
             while(ptr<instructions.size()){
                 if(ptr<0)throw bad("Jump outside program");s.tick();Ins in=instructions.get(ptr);String t=in.text;int delta=1;
                 if(t.startsWith("?")){
@@ -66,8 +68,8 @@ public final class JpmInterpreter {
     private static int jump(String t){t=t.trim();if(t.matches("\\|>+"))return t.length()-1;if(t.matches("\\|<+"))return 1-t.length();throw bad("Invalid relative jump");}
     private static void append(List<Ins> out,StringBuilder b,boolean pipe){String t=b.toString().trim();if(!t.isEmpty())out.add(new Ins(t,pipe));b.setLength(0);}
     /** Delimiters inside strings, comments, arguments and logic blocks are not instructions. */
-    private static List<Ins> compile(String source){
-        if(source==null||source.length()>MAX_SOURCE)throw bad("Source limit exceeded");
+    private static List<Ins> compile(String source,int limit){
+        if(source==null||source.length()>limit)throw bad("Source limit exceeded");
         if(source.indexOf('\n')>=0||source.indexOf('\r')>=0)throw bad("J+- requires one physical line");
         List<Ins> out=new ArrayList<>();StringBuilder b=new StringBuilder();Deque<Character> nesting=new ArrayDeque<>();boolean quote=false,escaped=false;
         for(int i=0;i<source.length();i++){
