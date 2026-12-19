@@ -41,7 +41,8 @@ public class RingOfEnergy extends Ring {
 	}
 
 	public static float rechargeSpeedMultiplier( Char target ){
-		return rechargeSpeedMultiplier(getBuffedBonus(target, Energy.class));
+		float result = rechargeSpeedMultiplier(getBuffedBonus(target, Energy.class));
+		return result * com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.rechargeMultiplier(target);
 	}
 
 	@Override

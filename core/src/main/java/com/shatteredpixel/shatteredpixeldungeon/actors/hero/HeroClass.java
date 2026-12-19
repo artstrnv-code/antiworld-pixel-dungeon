@@ -95,7 +95,10 @@ public enum HeroClass {
     TAINTED_MAGE(HeroSubClass.JEWELER, HeroSubClass.ALCHEMIST),
     TAINTED_ROGUE(HeroSubClass.BLOODIED, HeroSubClass.POSSIBLE),
     TAINTED_HUNTRESS(HeroSubClass.MYCELIUM_MOTHER, HeroSubClass.BLIGHTED_QUEEN),
-    TAINTED_DUELIST(HeroSubClass.TANK, HeroSubClass.VIAL_MASTER), TAINTED_CLERIC(HeroSubClass.BEGGAR, HeroSubClass.DOOMED);
+    TAINTED_DUELIST(HeroSubClass.TANK, HeroSubClass.VIAL_MASTER), TAINTED_CLERIC(HeroSubClass.BEGGAR, HeroSubClass.DOOMED),
+    ARCHAEOLOGIST(HeroSubClass.PETRIFIED, HeroSubClass.PERFECTED);
+
+    public static HeroClass[] publicHeroes(){ return java.util.Arrays.copyOf(values(), ARCHAEOLOGIST.ordinal()); }
 
 	private HeroSubClass[] subClasses;
 
@@ -130,6 +133,12 @@ public enum HeroClass {
 		new ScrollOfIdentify().identify();
 
 		switch (this) {
+            case ARCHAEOLOGIST:
+                (hero.belongings.weapon = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.VampireWeapons.BattleStone()).identify();
+                ThrowingStone archaeologyStones = new ThrowingStone();
+                archaeologyStones.identify().collect();
+                Dungeon.quickslot.setSlot(0, archaeologyStones);
+                break;
 			case WARRIOR:
 				initWarrior( hero );
 				break;
@@ -291,6 +300,7 @@ public enum HeroClass {
 	}
 
 	public ArmorAbility[] armorAbilities(){
+        if(this==ARCHAEOLOGIST)return new ArmorAbility[0];
         if(this==TAINTED_WARRIOR)return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.warrior();
         if(this==TAINTED_MAGE)return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.CrownAbility.mage();
         if(this==TAINTED_ROGUE)return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown32.rogue();
@@ -314,6 +324,7 @@ public enum HeroClass {
 	}
 
 	public String spritesheet() {
+        if(this==ARCHAEOLOGIST)return "sprites/archaeologist.png";
         if(this==TAINTED_CLERIC)return "sprites/tainted_cleric.png";
         if(this==TAINTED_DUELIST)return "sprites/tainted_duelist.png";
         if(this==TAINTED_HUNTRESS)return "sprites/tainted_huntress.png";
@@ -337,12 +348,12 @@ public enum HeroClass {
 	}
 
 	public String splashArt(){
-        if(this==TAINTED_CLERIC)return Assets.Splashes.CLERIC;
-        if(this==TAINTED_DUELIST)return Assets.Splashes.DUELIST;
-        if(this==TAINTED_HUNTRESS)return Assets.Splashes.HUNTRESS;
-        if(this==TAINTED_ROGUE)return Assets.Splashes.ROGUE;
-        if(this==TAINTED_MAGE)return Assets.Splashes.MAGE;
-        if(this==TAINTED_WARRIOR)return Assets.Splashes.WARRIOR; // portrait is used in the hero button, not stretched as splash art
+		if(this==TAINTED_CLERIC)return Assets.Splashes.TAINTED_CLERIC;
+		if(this==TAINTED_DUELIST)return Assets.Splashes.TAINTED_DUELIST;
+		if(this==TAINTED_HUNTRESS)return Assets.Splashes.TAINTED_HUNTRESS;
+		if(this==TAINTED_ROGUE)return Assets.Splashes.TAINTED_ROGUE;
+		if(this==TAINTED_MAGE)return Assets.Splashes.TAINTED_MAGE;
+		if(this==TAINTED_WARRIOR)return Assets.Splashes.TAINTED_WARRIOR;
 		switch (this) {
 			case WARRIOR: default:
 				return Assets.Splashes.WARRIOR;
@@ -360,6 +371,7 @@ public enum HeroClass {
 	}
 	
 	public boolean isUnlocked(){
+        if(this==ARCHAEOLOGIST)return false; // only secret quest or mirror rebirth
         if (com.shatteredpixel.shatteredpixeldungeon.content.InterestingAccess.allows("hero.preview")) return true;
 		//always unlock on debug builds
 		if(this==TAINTED_CLERIC)return MetaGame.isUnlocked("tainted.cleric");

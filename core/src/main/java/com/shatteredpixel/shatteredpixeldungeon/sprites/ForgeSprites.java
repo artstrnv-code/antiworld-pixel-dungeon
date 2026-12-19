@@ -13,6 +13,9 @@ public final class ForgeSprites {
  public static class Boss extends MobSprite {
   private int current=-1;public Boss(){form(0);}
   public void form(int stage){int f=stage<=1?0:stage<=3?1:stage==4?2:3;if(f==current)return;current=f;alpha(1);texture("sprites/"+new String[]{"indor_boss_statue","indor_boss_statue_molten","indor_boss_winged","indor_boss_final"}[f]+".png");TextureFilm film=new TextureFilm(texture,16,16);idle=new Animation(4,true);idle.frames(film,0,1);run=new Animation(8,true);run.frames(film,0,1,2,3);attack=new Animation(8,false);attack.frames(film,1,2,3);die=new Animation(6,false);die.frames(film,2,3);play(idle);}
+  /** Cutscene-only presentation of the native animations, no target/callback. */
+  public void cinematicFly(){play(run);}
+  public void cinematicStrike(){play(attack,true);}
   @Override public void link(Char ch){super.link(ch);form(((IndorBoss)ch).stage);}
   @Override public void update(){super.update();if(ch instanceof IndorBoss){IndorBoss b=(IndorBoss)ch;form(b.stage);if(b.stage==3){alpha(Math.max(0.10f,1f-b.floodProgress()));y=worldToCamera(ch.pos).y+10*b.floodProgress();}else if(b.stage==6){alpha(0);visible=false;}}}
  }

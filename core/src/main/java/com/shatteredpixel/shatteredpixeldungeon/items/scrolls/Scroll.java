@@ -225,7 +225,17 @@ public abstract class Scroll extends Item {
 	private transient int worldReadOrigin=-1;
     public abstract void doRead();
 
-	public void readAnimation() {
+	public boolean archaeologyReplay(Hero hero,int target){
+        anonymize();
+        if(this instanceof InventoryScroll){((InventoryScroll)this).archaeologySelect(hero);return false;}
+        boolean travel=this instanceof com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfPassage && Dungeon.interfloorTeleportAllowed();
+        doRead();
+        return travel;
+    }
+
+    public void readAnimation() {
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.replaying(curUser))return;
+        if(curUser!=null)com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record(curUser,this,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.SCROLL);
         if(!anonymous){
             int origin=worldReadOrigin>=0?worldReadOrigin:curUser.pos;
             com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.scroll(curUser,origin);

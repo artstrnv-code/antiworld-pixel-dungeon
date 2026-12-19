@@ -33,6 +33,11 @@ public class TalentIcon extends Image {
 
 	public TalentIcon(Talent talent){
 		this(talent.icon());
+        int archaeology=java.util.Arrays.asList(Talent.SEALED_MAGIC,Talent.BEWITCHMENT,Talent.DEMONISM,
+                Talent.PUSH_MY_SCROLL,Talent.INFERNAL_K,Talent.ARCHAEOLOGY_CURSE,Talent.MAGIC_POOL,
+                Talent.ROCK_STABILITY,Talent.LAZY_COMPUTATION,Talent.INFERNAL_SLEEP,
+                Talent.ART_OF_MAGIC,Talent.AUTOLAMP,Talent.CHIAROSCURO).indexOf(talent);
+        if(archaeology>=0){texture("interfaces/archaeologist_talents.png");frame(new TextureFilm(texture,16,16).get(archaeology));return;}
         int apd = com.shatteredpixel.shatteredpixeldungeon.actors.hero.Alpha30Talents.icon(talent);
         if(apd>=0){texture("interfaces/alpha30_talents.png");frame(new TextureFilm(texture,16,16).get(apd));return;}
         int i=java.util.Arrays.asList(Talent.CURSED_CHARMS,Talent.BLIGHT,Talent.BLOOD_FOR_BLOOD,Talent.BLOODY_LIGHT,Talent.CURSED_PAIN,Talent.EXSANGUINATION,Talent.LIBERATION,Talent.PERMANENT_CHARMS,Talent.ENCHANTED,Talent.FOREVER_BIG,Talent.BEGGAR_DEVOUR,Talent.MEAT_PAIN).indexOf(talent);

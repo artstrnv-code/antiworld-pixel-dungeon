@@ -57,7 +57,10 @@ public abstract class TargetedSpell extends Spell {
 		Sample.INSTANCE.play( Assets.Sounds.ZAP );
 	}
 
+    @Override public boolean archaeologySupported(){return this instanceof PhaseShift || this instanceof DefiledShard;}
+    @Override public void archaeologyReplay(Hero hero,int cell){if(archaeologySupported())affectTarget(new Ballistica(hero.pos,cell,collisionProperties),hero);}
 	protected void onSpellused(){
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.replaying(curUser))return;
 		consumeCast(curUser);
 		Invisibility.dispel();
 		updateQuickslot();

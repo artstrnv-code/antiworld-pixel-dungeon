@@ -23,7 +23,7 @@ public class TearsOxygen extends Buff implements com.shatteredpixel.shatteredpix
     @Override public String iconTextDisplay(){return Integer.toString(air);}
     @Override public float iconFadePercent(){return 1f-air/(float)TearsRules.OXYGEN;}
     @Override public String desc(){return Messages.get(this,"desc",air,TearsRules.OXYGEN);}
-    @Override public void onDeath(){Dungeon.fail(this);}
+    @Override public void onDeath(){Badges.validateDeathFromSuffocation();Dungeon.fail(this);}
     @Override public void storeInBundle(Bundle b){super.storeInBundle(b);b.put("air",air);b.put("suffocation",suffocation);}
     @Override public void restoreFromBundle(Bundle b){super.restoreFromBundle(b);air=b.getInt("air");suffocation=b.getInt("suffocation");}
 }

@@ -259,6 +259,7 @@ public abstract class Recipe {
 		
 		com.shatteredpixel.shatteredpixeldungeon.content.DinosaurRecipes.add(result,ingredients);
         com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.BetrayerExtracts.addRecipes(result,ingredients);
+        com.shatteredpixel.shatteredpixeldungeon.content.EnemyAlchemyAPI.addRecipes(result, ingredients);
         if(com.shatteredpixel.shatteredpixeldungeon.items.trinkets.MinerTrinkets.meatCost()>1){result.removeIf(r->r instanceof StewedMeat.oneMeat||r instanceof StewedMeat.twoMeat||r instanceof StewedMeat.threeMeat);Recipe meat=new com.shatteredpixel.shatteredpixeldungeon.items.trinkets.MinerTrinkets.MeatRecipe();if(meat.testIngredients(ingredients))result.add(meat);}
 		return result;
 	}

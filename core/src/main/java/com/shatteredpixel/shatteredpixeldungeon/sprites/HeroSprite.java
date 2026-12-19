@@ -49,6 +49,8 @@ public class HeroSprite extends CharSprite {
 	
 	private Animation fly;
 	private Animation read;
+	/** Last visual strip. Used to refresh level-based costume rows. */
+	private int visualTier = -1;
 
 	public HeroSprite() {
 		super();
@@ -81,7 +83,9 @@ public class HeroSprite extends CharSprite {
 	
 	public void updateArmor() {
 
-		TextureFilm film = new TextureFilm( tiers(), Dungeon.hero.tier(), FRAME_WIDTH, FRAME_HEIGHT );
+		int row = com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroSpriteAPI.row(Dungeon.hero);
+		visualTier = row;
+		TextureFilm film = new TextureFilm( tiers(), row, FRAME_WIDTH, FRAME_HEIGHT );
 		
 		idle = new Animation( 1, true );
 		idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
@@ -197,6 +201,12 @@ public class HeroSprite extends CharSprite {
             else jdollarEmo.visible=visible;
         }
 		if(Dungeon.level!=null&&ch instanceof Hero){int n=com.shatteredpixel.shatteredpixeldungeon.content.GiantHeroAPI.size((Hero)ch,Dungeon.level);if(scale.x!=n||scale.y!=n){scale.set(n,n);if(motion==null)place(ch.pos);}}
+		// Costume rows are level-driven for the tainted duelist, so refresh the
+		// film once when a new row becomes available instead of every frame.
+		if (Dungeon.hero != null && ch == Dungeon.hero) {
+			int row = com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroSpriteAPI.row(Dungeon.hero);
+			if (row != visualTier) updateArmor();
+		}
         sleeping = ch.isAlive() && ((Hero)ch).resting;
 		
 		super.update();
@@ -219,12 +229,12 @@ public class HeroSprite extends CharSprite {
         if(hero==Dungeon.hero&&com.shatteredpixel.shatteredpixeldungeon.items.trinkets.MinerTrinkets.skeleton()){
             Image avatar=new Image("sprites/miner_skeleton_hero.png");
             RectF frame=avatar.texture.uvRect(1,0,FRAME_WIDTH,FRAME_HEIGHT);
-            RectF patch=tiers().get(hero.tier());frame.shift(patch.left,patch.top);avatar.frame(frame);return avatar;
+            RectF patch=tiers().get(com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroSpriteAPI.row(hero));frame.shift(patch.left,patch.top);avatar.frame(frame);return avatar;
         }
 		if (hero.buff(HeroDisguise.class) != null){
-			return avatar(hero.buff(HeroDisguise.class).getDisguise(), hero.tier());
+			return avatar(hero.buff(HeroDisguise.class).getDisguise(), com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroSpriteAPI.row(hero));
 		} else {
-			return avatar(hero.heroClass, hero.tier());
+			return avatar(hero.heroClass, com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroSpriteAPI.row(hero));
 		}
 	}
 	

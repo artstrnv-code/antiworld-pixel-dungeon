@@ -10,7 +10,7 @@ public final class DjinnRewards {
     public static final String PREFIX="nothing.djinn.", EVENT="encounter.ancient_djinn";
     public static void register(){
         MetaGame.registerMark("ancient_djinn",EVENT);
-        for(HeroClass hero:HeroClass.values()){
+        for(HeroClass hero:HeroClass.publicHeroes()){
             String id=PREFIX+hero.name().toLowerCase(Locale.ROOT);
             MetaGame.registerUnlock(MetaProgress.Unlock.forHeroEvent(id,EVENT,hero.name()));
             MetaGame.registerHeroMarkUnlock(id,"ancient_djinn",hero);

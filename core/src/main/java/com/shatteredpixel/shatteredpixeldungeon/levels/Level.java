@@ -333,7 +333,7 @@ public abstract class Level implements Bundlable {
 		
 		createMobs();
 		createItems();
-        if(this instanceof RagnarokExtraLevel){Random.popGenerator();return;}
+        if(this instanceof RagnarokExtraLevel||this instanceof ArchaeologyMemoryLevel){Random.popGenerator();return;}
         if(com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.labActive()){Random.popGenerator();return;}
         com.shatteredpixel.shatteredpixeldungeon.content.HardBestiary.afterGeneration(this);
         if(!(this instanceof FinalDesertLevel)&&!(this instanceof CatacombLevel)&&!(this instanceof GardenersTowerLevel)){

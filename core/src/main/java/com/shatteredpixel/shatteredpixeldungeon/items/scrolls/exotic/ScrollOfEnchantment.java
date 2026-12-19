@@ -66,7 +66,11 @@ public class ScrollOfEnchantment extends ExoticScroll {
 		GameScene.selectItem( itemSelector );
 	}
 
-	public static boolean enchantable( Item item ){
+	@Override public boolean archaeologyReplay(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero,int target){
+        Item i=com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.randomItem(hero,ScrollOfEnchantment::enchantable);
+        if(i instanceof Weapon)((Weapon)i).enchant();else if(i instanceof Armor)((Armor)i).inscribe();return false;
+    }
+    public static boolean enchantable( Item item ){
 		return (item instanceof Weapon || item instanceof Armor)
 				&& (item.isUpgradable() || item instanceof SpiritBow);
 	}

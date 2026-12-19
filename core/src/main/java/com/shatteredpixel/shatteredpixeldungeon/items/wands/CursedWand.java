@@ -128,12 +128,21 @@ public class CursedWand {
 			@Override
 			public void call() {
 				effect.effect(origin, user, bolt, positiveOnly);
+                if(user instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero && origin instanceof Wand)com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero)user,origin,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.CURSED_WAND,effect.getClass());
 				afterZap.call();
 			}
 		});
 	}
 
-	public static void tryForWandProc( Char target, Item origin ){
+	public static boolean archaeologyReplay(Item origin,Char user,int cell,Class<?> saved){
+        Ballistica bolt=new Ballistica(user.pos,cell,Ballistica.MAGIC_BOLT);
+        CursedEffect effect=saved==null?randomValidEffect(origin,user,bolt,false):(CursedEffect)com.watabou.utils.Reflection.newInstance(saved);
+        boolean travel=effect instanceof InterFloorTeleport && Dungeon.depth>1 && Dungeon.interfloorTeleportAllowed() && user==Dungeon.hero;
+        if(effect!=null&&effect.valid(origin,user,bolt,false)){effect.effect(origin,user,bolt,false);return travel;}
+        return false;
+    }
+
+    public static void tryForWandProc( Char target, Item origin ){
 		if (target != null && target != Dungeon.hero && origin instanceof Wand){
 			Wand.wandProc(target, origin.buffedLvl(), 1);
 		}

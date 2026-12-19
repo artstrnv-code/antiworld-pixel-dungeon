@@ -50,7 +50,7 @@ public final class CommanderRewards {
  if(opened("item.tarot_reversedlovers"))pool.add(TarotCard.ReversedLovers.class);
  if(opened("item.tarot_hierophant"))pool.add(TarotCard.Hierophant.class);
  if(opened("item.tarot_reversedhierophant"))pool.add(TarotCard.ReversedHierophant.class);
- LastSurvivorRewards.addCards(pool);CastleRewards.addCards(pool);
+ LastSurvivorRewards.addCards(pool);CastleRewards.addCards(pool);TarotRewards.addCards(pool);
  return pool.isEmpty() || Random.Float()>=.12f ? null : Reflection.newInstance(Random.element(pool));}
  private static int lootDelta(){int n=0;if(Dungeon.hero==null)return n;TarotCard.NextFloor b=Dungeon.hero.buff(TarotCard.NextFloor.class);if(b==null||b.source==Dungeon.depth+1000*Dungeon.branch)return n;int result=b.penalty+(b.chances>0 && Random.Float()<1-Math.pow(.8,b.chances)?2:0);b.detach();return result;}
  public static int loot(int n){return Math.max(0,n+lootDelta());}

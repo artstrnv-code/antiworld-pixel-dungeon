@@ -20,10 +20,16 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.entrance.EntranceRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.exit.ExitRoom;
-import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.TreasuryRoom;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
 
 /** Ordinary expedition floor inserted before each canonical floor. No duplicate quests or bosses. */
 public class RagnarokExtraLevel extends Level {
+    // One extra floor is a complete large dungeon, not a copy of the normal
+    // floor.  The value is a room-value budget, so it also accounts for
+    // NORMAL/LARGE room size factors used by the regular builder.
+    private static final int LARGE_FLOOR_ROOM_MULTIPLIER = 4;
+    private static final int LARGE_FLOOR_MIN_ROOM_BUDGET = 24;
+
     private transient Level theme;
     // Geometry is generated independently of the stable route/save address.
     private final ArrayList<Integer> treasuryCells = new ArrayList<>();
@@ -60,18 +66,51 @@ public class RagnarokExtraLevel extends Level {
             initial.add(EntranceRoom.createEntrance());
             initial.add(ExitRoom.createExit());
             if(nativeLevel instanceof RatCityTownLevel){
-                feeling=Feeling.CHASM;initial.addAll(((RatCityTownLevel)nativeLevel).expeditionStandardRooms());
+                feeling=Feeling.CHASM;
+                for (int i=0; i<LARGE_FLOOR_ROOM_MULTIPLIER; i++)
+                    initial.addAll(((RatCityTownLevel)nativeLevel).expeditionStandardRooms());
             }else if(nativeLevel instanceof MirrorLevel){
-                feeling=Feeling.CHASM;initial.addAll(((MirrorLevel)nativeLevel).expeditionStandardRooms());
+                feeling=Feeling.CHASM;
+                for (int i=0; i<LARGE_FLOOR_ROOM_MULTIPLIER; i++)
+                    initial.addAll(((MirrorLevel)nativeLevel).expeditionStandardRooms());
             }else{
-                int count = Math.max(6, DifficultyAPI.count(nativeLevel.standardRooms(false)));
+                /*
+                 * Ragnarok floors are intentionally larger than their canonical
+                 * counterpart.  The old code generated one ordinary-size graph
+                 * and relied on RegularPainter to double it afterwards.  That
+                 * is what produced the four-part "mitosis" layout.  Give the
+                 * builder a genuinely large room budget instead, so it creates
+                 * one connected floor across the whole generated map.
+                 */
+                int baseBudget = DifficultyAPI.count(nativeLevel.standardRooms(true));
+                int count = Math.max(LARGE_FLOOR_MIN_ROOM_BUDGET,
+                        baseBudget * LARGE_FLOOR_ROOM_MULTIPLIER);
                 for (int i=0;i<count;i++) {
                     StandardRoom room;
-                    do { room=StandardRoom.createRoom(); } while(!room.setSizeCat(count-i));
+                    // Extra floors use normal/large rooms only.  Their size is
+                    // still selected by the room class, but giant shells are
+                    // never emitted into the enlarged quadrants.
+                    int maxSize = 2;
+                    int attempts = 0;
+                    do {
+                        room = StandardRoom.createRoom();
+                        attempts++;
+                    } while (!room.setSizeCat(maxSize) && attempts < 32);
+                    // Keep the enlarged floor free of giant 16x16 shells even
+                    // if a future room class has unusual size probabilities.
+                    if (attempts >= 32) {
+                        room.sizeCat = StandardRoom.SizeCategory.LARGE;
+                    }
                     initial.add(room);i+=room.sizeFactor()-1;
                 }
+
             }
-            for (int i=0;i<3;i++) initial.add(new TreasuryRoom());
+            // Every regular Ragnarok extra floor gets three real special rooms.
+            // They are separate from the large ordinary-room budget and are
+            // never replaced by a fixed treasury trio.
+            SpecialRoom.initForFloor();
+            for (int i=0; i<3; i++) initial.add(SpecialRoom.createRoom());
+            com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.addRoom(initial);
             Random.shuffle(initial);
             Builder builder = nativeLevel.builder();
             ArrayList<Room> rooms = builder.build(initial);
@@ -94,6 +133,8 @@ public class RagnarokExtraLevel extends Level {
             start=endpoints[0]; end=endpoints[1];
             if (!RagnarokExtraGeometry.treasuries(this,start,end,treasuryCells)) return false;
         }
+        // Populate the large annex with harmless detail; do not overwrite loot, doors or fixtures.
+        if(nativeTheme instanceof RegularLevel)for(int p=0;p<length();p++)if(map[p]==Terrain.EMPTY&&p!=start&&p!=end&&Random.Int(9)==0)map[p]=Terrain.EMPTY_DECO;
         transitions.clear();
         for(int p=0;p<length();p++)if(p!=start&&p!=end&&(map[p]==Terrain.ENTRANCE||map[p]==Terrain.ENTRANCE_SP||map[p]==Terrain.EXIT))map[p]=Terrain.EMPTY;
         int base=RagnarokRoutes.base(Dungeon.depth);
@@ -153,7 +194,7 @@ public class RagnarokExtraLevel extends Level {
         if(m instanceof TearsMobs.Eye) m=new TearsMobs.Berry();
         return m;
     }
-    @Override public int mobLimit() { return theme() instanceof FinalDesertLevel || theme() instanceof CatacombLevel ? 0 : 12; }
+    @Override public int mobLimit() { return theme() instanceof FinalDesertLevel || theme() instanceof CatacombLevel ? 0 : Math.min(48,Math.max(12,length()/90)); }
     @Override public com.shatteredpixel.shatteredpixeldungeon.actors.Actor addRespawner() {return mobLimit()==0?null:super.addRespawner();}
     @Override protected void createMobs() {
         ArrayList<Integer> spots=free();for(int i=0;i<mobLimit()&&!spots.isEmpty();i++){

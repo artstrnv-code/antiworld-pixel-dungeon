@@ -58,7 +58,7 @@ public class HeroDisguise extends FlavourBuff {
 		if (target instanceof Hero && target.sprite instanceof HeroSprite){
 			if (cls == null) {
 				do {
-					cls = Random.oneOf(HeroClass.values());
+					cls = Random.oneOf(HeroClass.publicHeroes());
 				} while (cls == ((Hero) target).heroClass);
 			}
 

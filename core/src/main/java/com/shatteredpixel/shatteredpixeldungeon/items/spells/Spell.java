@@ -35,7 +35,12 @@ public abstract class Spell extends Item {
 	public static final String AC_CAST = "CAST";
     private boolean artifactCast;
     private boolean repeatedCast;
+    /** Only effects with a synchronous, resource-free replay adapter are registered. */
+    public boolean archaeologySupported(){return false;}
+    public void archaeologyReplay(Hero h,int cell){}
     public final Item consumeCast(Hero hero){
+        if(archaeologySupported())com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record(hero,this,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.SPELL);
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.replaying(hero))return this;
         if(isArtifactCast())return this;
         if(!(this instanceof EnchantedFlute)&&!(this instanceof DefiledShard)&&com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.isMage(hero)&&hero.hasTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.MIRACLE_SPELLS)){
             if(!repeatedCast){repeatedCast=true;return this;}

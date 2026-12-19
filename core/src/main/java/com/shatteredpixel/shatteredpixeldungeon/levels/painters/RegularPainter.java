@@ -84,7 +84,11 @@ public abstract class RegularPainter extends Painter {
 	public boolean paint(Level level, ArrayList<Room> rooms) {
 		
 		int originalW=0,originalH=0;
-        boolean expand=rooms!=null && (level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel || level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.RagnarokExtraLevel)
+        // Canonical Ragnarok floors may use the map-expansion annex.  An
+        // inserted Ragnarok floor already supplies its full room budget to the
+        // builder; expanding it here would leave the builder's graph in one
+        // quadrant and force a second, artificial layout pass.
+        boolean expand=rooms!=null && level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel
                 && !(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.MiningLevel)
                 && !(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.VaultLevel)
                 && com.shatteredpixel.shatteredpixeldungeon.routes.RagnarokRoutes.active() && !Dungeon.bossLevel();

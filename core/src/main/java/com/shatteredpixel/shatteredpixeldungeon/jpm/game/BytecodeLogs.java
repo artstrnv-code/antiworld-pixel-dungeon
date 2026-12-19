@@ -93,6 +93,7 @@ public final class BytecodeLogs {
     }
     private static String hint(String key, String addr) {
         if (key.startsWith("floor:") || key.startsWith("variant:")) return "core.world.teleport(" + addr + ")";
+        if (key.startsWith("robotpart:")) return "core.world.item.give(" + addr + ",1)";
         if (key.startsWith("library:")) return "core.libaries.impiort(" + addr + ")";
         switch (key) {
             case "class:com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll":

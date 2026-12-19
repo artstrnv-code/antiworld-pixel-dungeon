@@ -44,6 +44,7 @@ public final class RagnarokRoutes {
     public static List<RouteRegistry.Floor<Level>> travelFloors() {
         List<RouteRegistry.Floor<Level>> result = new ArrayList<>();
         for (RouteRegistry.Floor<Level> f : RouteGame.floors()) {
+            if (f.address.branch == com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.BRANCH || f.address.branch==998) continue;
             if (hasExtra(f)) result.add(extraFloor(RagnarokDepthRules.before(f.address.depth), f.address.branch));
             result.add(f);
         }

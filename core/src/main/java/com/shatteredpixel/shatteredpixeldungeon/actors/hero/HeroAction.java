@@ -86,6 +86,19 @@ public class HeroAction {
 		public Interact( Char ch ) {
 			this.ch = ch;
 		}
+
+		/** Allows a specialized interaction to replace the default ally swap. */
+		public boolean available() {
+			return ch.isAlive();
+		}
+
+		public boolean inReach(Char actor) {
+			return ch.canInteract(actor);
+		}
+
+		public boolean perform(Char actor) {
+			return ch.interact(actor);
+		}
 	}
 	
 	public static class Unlock extends HeroAction {

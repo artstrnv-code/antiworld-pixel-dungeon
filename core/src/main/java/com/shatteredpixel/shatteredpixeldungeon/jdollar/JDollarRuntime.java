@@ -46,7 +46,7 @@ public final class JDollarRuntime {
             if(Thread.currentThread().isInterrupted())throw new Abort("execution stopped");
             if(epoch!=environment.actionEpoch()){epoch=environment.actionEpoch();sinceAction=0;}
             if(steps<Integer.MAX_VALUE)steps++;
-            if(++sinceAction>MAX_STEPS_WITHOUT_ACTION)throw new Abort("instruction budget exceeded without a game turn");
+            if(++sinceAction>environment.stepLimit())throw new Abort("instruction budget exceeded without a game turn");
         }
         Object block(String code){
             tick();if(++depth>JpmInterpreter.MAX_DEPTH){depth--;throw new Abort("call depth limit");}

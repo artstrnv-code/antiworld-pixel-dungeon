@@ -249,6 +249,13 @@ public class WandOfFireblast extends DamageWand {
 	}
 
 	@Override
+	protected void archaeologyPrepare(Ballistica bolt){
+		int maxDist=3+2*chargesPerCast();
+		cone=new ConeAOE(bolt,maxDist,coneAngle(),
+				Ballistica.STOP_TARGET|Ballistica.STOP_SOLID|Ballistica.IGNORE_SOFT_SOLID);
+	}
+
+	@Override
 	protected int chargesPerCast() {
 		if (cursed ||
 				(charger != null && charger.target != null && charger.target.buff(WildMagic.WildMagicTracker.class) != null)){

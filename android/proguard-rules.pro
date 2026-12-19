@@ -12,6 +12,10 @@
 # mapping file can be found in core/build/outputs/mapping after running a release build
 -keepattributes SourceFile,LineNumberTable
 
+# Preserve named member-class metadata for reflection on Android.
+# Stable reward IDs also use binary names, independently of these attributes.
+-keepattributes InnerClasses,EnclosingMethod
+
 # libGDX stuff
 -dontwarn android.support.**
 -dontwarn com.badlogic.gdx.backends.android.AndroidFragmentApplication

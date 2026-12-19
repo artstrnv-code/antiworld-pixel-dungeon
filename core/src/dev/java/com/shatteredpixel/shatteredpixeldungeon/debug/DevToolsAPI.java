@@ -20,9 +20,10 @@ import java.util.*;
 
 /** Debug-only operations. Never grant global rewards, and never affect dailies. */
 public final class DevToolsAPI {
-    private static boolean nextRun, unlockAll, god;
-    public static boolean unlockAll(){return unlockAll && !Dungeon.daily && !Dungeon.dailyReplay;}
-    public static void toggleUnlockAll(){unlockAll=!unlockAll;if(unlockAll)nextRun=true;}
+    private static boolean nextRun, god;
+    private static final String UNLOCK_ALL_KEY="apd_dev_unlock_all";
+    public static boolean unlockAll(){return com.shatteredpixel.shatteredpixeldungeon.SPDSettings.getBoolean(UNLOCK_ALL_KEY,false) && !Dungeon.daily && !Dungeon.dailyReplay;}
+    public static void toggleUnlockAll(){boolean enabled=!com.shatteredpixel.shatteredpixeldungeon.SPDSettings.getBoolean(UNLOCK_ALL_KEY,false);com.shatteredpixel.shatteredpixeldungeon.SPDSettings.put(UNLOCK_ALL_KEY,enabled);if(enabled)nextRun=true;}
     public static boolean god(){return (god && isDebugRun()) || com.shatteredpixel.shatteredpixeldungeon.jpm.game.JpmGameAPI.god();}
     public static void toggleGod(){if(canUse())god=!god;}
     public static void resetGod(){god=false;com.shatteredpixel.shatteredpixeldungeon.jpm.game.JpmGameAPI.resetGod();}
@@ -37,6 +38,11 @@ public final class DevToolsAPI {
     public static boolean extendedNumbers(){return true;}
     public static boolean labActive(){return isDebugRun()&&Dungeon.depth==0&&Dungeon.branch==999;}
     public static void registerLab(){
+        com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.registerRegion("archaeology_dev");
+        for(int depth=16;depth<=18;depth++)com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.registerFloor(
+            new com.shatteredpixel.shatteredpixeldungeon.routes.RouteRegistry.Floor<com.shatteredpixel.shatteredpixeldungeon.levels.Level>(
+                "archaeology.dev."+depth,"archaeology_dev",new com.shatteredpixel.shatteredpixeldungeon.routes.RouteRegistry.Address(depth,998),false,false,
+                com.shatteredpixel.shatteredpixeldungeon.levels.ArchaeologyDevLevel::new));
         com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.registerRegion("dev_lab");
         com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.registerFloor(new com.shatteredpixel.shatteredpixeldungeon.routes.RouteRegistry.Floor<com.shatteredpixel.shatteredpixeldungeon.levels.Level>("dev_lab.0","dev_lab",new com.shatteredpixel.shatteredpixeldungeon.routes.RouteRegistry.Address(0,999),false,false,com.shatteredpixel.shatteredpixeldungeon.levels.DevTestLevel::new));
         com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame.registerRoute(new com.shatteredpixel.shatteredpixeldungeon.routes.RouteRegistry.Route("dev.lab.return","dev_lab.0","sewers.1","entry",com.shatteredpixel.shatteredpixeldungeon.routes.RouteRegistry.Direction.ASCEND,c->Dungeon.debugRun));
@@ -50,7 +56,7 @@ public final class DevToolsAPI {
     }
     public static boolean consumeNextRun() {
         god=false;
-        boolean debug=available() && (nextRun||unlockAll) && !Dungeon.daily && !Dungeon.dailyReplay;
+        boolean debug=available() && (nextRun||unlockAll()) && !Dungeon.daily && !Dungeon.dailyReplay;
         nextRun=false;
         if (!debug) ContentGame.forceSewersForNextRun(null);
         return debug;

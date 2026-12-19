@@ -8,7 +8,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.BetrayerMi
 import com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame;
 import com.shatteredpixel.shatteredpixeldungeon.meta.MetaProgress;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import java.util.Locale;
 
 /** Permanent rewards, snapshotted at the beginning of the next run. */
 public final class BetrayerRewards {
@@ -23,7 +22,7 @@ public final class BetrayerRewards {
         BetrayerExtracts.Nightmare.class, BetrayerExtracts.Dreams.class,
         BetrayerExtracts.Jumping.class, BetrayerExtracts.Pain.class
     };
-    public static String id(Class<?> type) { return "item.betrayer_" + type.getSimpleName().toLowerCase(Locale.ROOT); }
+    public static String id(Class<?> type) { return "item.betrayer_" + RewardClassId.leaf(type); }
     public static boolean available(Class<?> type) { return CommanderRewards.opened(id(type)); }
     public static boolean missileAllowed(Class<?> type) {
         for (Class<?> reward : MISSILES) if (type == reward) return available(type);

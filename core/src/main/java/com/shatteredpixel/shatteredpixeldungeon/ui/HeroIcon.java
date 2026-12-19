@@ -36,6 +36,7 @@ public class HeroIcon extends Image {
 
 	//transparent icon
 	public static final int NONE    = 127;
+    public static final int PETRIFIED = 116, PERFECTED = 117, ARCHAEOLOGY_BURST = 118;
 
 	//subclasses
 	public static final int BERSERKER   = 0;

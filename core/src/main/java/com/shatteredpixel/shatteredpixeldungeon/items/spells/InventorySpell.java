@@ -51,6 +51,8 @@ public abstract class InventorySpell extends Spell {
 		return true;
 	}
 	
+    @Override public boolean archaeologySupported(){return this instanceof CurseInfusion;}
+    @Override public void archaeologyReplay(Hero hero,int cell){if(!archaeologySupported())return;Item item=com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.randomItem(hero,this::usableOnItem);if(item!=null)onItemSelected(item);}
 	protected abstract void onItemSelected( Item item );
 	
 	protected WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {

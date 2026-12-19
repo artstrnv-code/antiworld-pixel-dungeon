@@ -314,6 +314,20 @@ public class Artifact extends KindofMisc {
 		//do nothing by default;
 	}
 
+	/** Fully restores an artifact's native charge pool without granting a turn. */
+	public void fillCharges(){
+		if (chargeCap > 0) charge = chargeCap;
+		partialCharge = 0;
+		updateQuickslot();
+	}
+
+	/** Empties an artifact's native charge pool without unequipping it. */
+	public void emptyCharges(){
+		charge = 0;
+		partialCharge = 0;
+		updateQuickslot();
+	}
+
 	public static float rechargeSpeedMultiplier(Char target){
 		float multiplier = 1f;
 

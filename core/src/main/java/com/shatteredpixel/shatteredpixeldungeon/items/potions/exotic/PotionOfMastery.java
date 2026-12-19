@@ -66,6 +66,11 @@ public class PotionOfMastery extends ExoticPotion {
 		GameScene.selectItem(itemSelector);
 	}
 
+    @Override public void archaeologyReplay(Hero hero,int cell){
+        Item item=com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.randomItem(hero,itemSelector::itemSelectable);
+        if(item instanceof Weapon)((Weapon)item).masteryPotionBonus=true;else if(item instanceof Armor)((Armor)item).masteryPotionBonus=true;
+        updateQuickslot();
+    }
 	protected WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {
 
 		@Override
@@ -104,6 +109,7 @@ public class PotionOfMastery extends ExoticPotion {
 					public void onBackPressed() {}
 				} );
 			} else if (item != null) {
+                com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record(curUser,PotionOfMastery.this,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.DRINK);
 
 				if (item instanceof Weapon) {
 					((Weapon) item).masteryPotionBonus = true;

@@ -62,15 +62,41 @@ public final class WndForkDebug {
             return;
         }
         if (!requireReady()) return;
-        GameScene.show(new WndOptions(msg("title"),msg("run_desc"),msg("teleport"),msg(DevToolsAPI.god()?"god_off":"god_on"),msg("items"),msg("mobs"),msg("hero"),msg("buffs"),msg(DevToolsAPI.labActive()?"reset_lab":"lab")) {
+        GameScene.show(new WndOptions(msg("title"),msg("run_desc"),msg("teleport"),msg(DevToolsAPI.god()?"god_off":"god_on"),msg("items"),msg("mobs"),msg("hero"),msg("buffs"),msg(DevToolsAPI.labActive()?"reset_lab":"lab"),msg("archaeology"),msg("robots")) {
             @Override protected void onSelect(int i) {
                 if(i==0) teleportMenu();
                 else if(i==2) DevCatalog.open(false, "");
                 else if(i==3) DevCatalog.open(true, "");
                 else if(i==4) hero();
                 else if(i==5) buffs();
+                else if(i==7) archaeology();
+                else if(i==8) robotKit();
                 else if(i==6){if(DevToolsAPI.labActive())DevToolsAPI.resetLab();else DevToolsAPI.teleport(0, 999, null);}
                 else if(requireReady()){DevToolsAPI.toggleGod();GameScene.show(new WndMessage(msg(DevToolsAPI.god()?"god_enabled":"god_disabled")));}
+            }
+        });
+    }
+    private static void robotKit(){
+        if(!requireReady())return;
+        for(com.shatteredpixel.shatteredpixeldungeon.robots.RobotRules.Part k:com.shatteredpixel.shatteredpixeldungeon.robots.RobotRules.Part.values()){
+            com.shatteredpixel.shatteredpixeldungeon.robots.RobotPart part=new com.shatteredpixel.shatteredpixeldungeon.robots.RobotPart(k);
+            if(!part.collect())Dungeon.level.drop(part,Dungeon.hero.pos).sprite.drop();
+        }
+        GameScene.show(new WndMessage(msg("robot_kit")));
+    }
+    private static void archaeology(){
+        GameScene.show(new WndOptions(msg("archaeology"),msg("archaeology_desc"),msg("archaeology_new"),msg("archaeology_sand"),msg("archaeology_server"),msg("archaeology_gold"),msg("archaeology_quest"),msg("archaeology_scene"),msg("archaeology_pool")){
+            @Override protected void onSelect(int i){
+                if(!requireReady())return;
+                switch(i){
+                    case 0: GameScene.show(new WndOptions(msg("archaeology_new"),msg("archaeology_confirm"),msg("ok"),msg("cancel")){
+                        @Override protected void onSelect(int k){if(k==0&&requireReady())com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.debugRebirth();}
+                    });break;
+                    case 1:case 2:case 3: if(!DevToolsAPI.teleport(15+i,998,null))GameScene.show(new WndMessage(msg("teleport_blocked")));break;
+                    case 4: if(!com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.debugStartQuest())GameScene.show(new WndMessage(msg("archaeology_quest_fail")));break;
+                    case 5: if(!com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.previewCutscene())GameScene.show(new WndMessage(msg("wait_turn")));break;
+                    case 6: GameScene.show(new WndMessage(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.debugPool(Dungeon.hero)));break;
+                }
             }
         });
     }

@@ -59,7 +59,8 @@ public class ScrollOfSirensSong extends ExoticScroll {
 		GameScene.selectCell(targeter);
 	}
 
-	private CellSelector.Listener targeter = new CellSelector.Listener() {
+	@Override public boolean archaeologyReplay(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero,int target){anonymize();targeter.onSelect(target);return false;}
+    private CellSelector.Listener targeter = new CellSelector.Listener() {
 
 		@Override
 		public void onSelect(Integer cell) {

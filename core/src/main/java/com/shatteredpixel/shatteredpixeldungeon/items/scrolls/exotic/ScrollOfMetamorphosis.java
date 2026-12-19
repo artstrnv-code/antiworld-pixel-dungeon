@@ -70,7 +70,16 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 		GameScene.show(new WndMetamorphChoose());
 	}
 
-	public static void onMetamorph( Talent oldTalent, Talent newTalent ){
+	@Override public boolean archaeologyReplay(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero,int target){randomMetamorph(hero);return false;}
+    public static void randomMetamorph(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero){
+        java.util.ArrayList<Integer> tiers=new java.util.ArrayList<>();for(int i=0;i<2;i++)if(!hero.talents.get(i).isEmpty())tiers.add(i);
+        if(tiers.isEmpty())return;int tier=Random.element(tiers);
+        Talent old=Random.element(hero.talents.get(tier).keySet());java.util.ArrayList<Talent> options=new java.util.ArrayList<>();
+        for(HeroClass cl:HeroClass.publicHeroes()){java.util.ArrayList<java.util.LinkedHashMap<Talent,Integer>> all=new java.util.ArrayList<>();Talent.initClassTalents(cl,all);for(Talent t:all.get(tier).keySet())if(!hero.talents.get(tier).containsKey(t))options.add(t);}
+        if(options.isEmpty())return;Talent replacement=Random.element(options);int rank=hero.pointsInTalent(old);hero.talents.get(tier).remove(old);hero.talents.get(tier).put(replacement,Math.min(rank,replacement.maxPoints()));
+        Talent original=old;for(java.util.Map.Entry<Talent,Talent> e:hero.metamorphedTalents.entrySet())if(e.getValue()==old){original=e.getKey();break;}hero.metamorphedTalents.put(original,replacement);onMetamorph(old,replacement);
+    }
+    public static void onMetamorph( Talent oldTalent, Talent newTalent ){
 		if (curItem instanceof ScrollOfMetamorphosis) {
 			((ScrollOfMetamorphosis) curItem).readAnimation();
 			Sample.INSTANCE.play(Assets.Sounds.READ);
@@ -212,7 +221,7 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 			LinkedHashMap<Talent, Integer> options = new LinkedHashMap<>();
 			Set<Talent> curTalentsAtTier = Dungeon.hero.talents.get(tier-1).keySet();
 
-			for (HeroClass cls : HeroClass.values()){
+			for (HeroClass cls : HeroClass.publicHeroes()){
                 if(cls==HeroClass.TAINTED_WARRIOR||cls==HeroClass.TAINTED_MAGE||cls==HeroClass.TAINTED_ROGUE||cls==HeroClass.TAINTED_HUNTRESS||cls==HeroClass.TAINTED_DUELIST)continue;
 
 				ArrayList<LinkedHashMap<Talent, Integer>> clsTalents = new ArrayList<>();

@@ -35,7 +35,7 @@ public final class MirrorContent {
         RouteGame.registerBoss(BOSS,floor(LAST));
         RouteGame.registerEnding(new RouteRegistry.Ending(ENDING,RouteRegistry.after("boss.you")));
         MetaGame.registerMark(BOSS,"boss.you");
-        for(HeroClass hero:HeroClass.values()){
+        for(HeroClass hero:HeroClass.publicHeroes()){
             if(hero==HeroClass.TAINTED_WARRIOR||hero==HeroClass.TAINTED_MAGE||hero==HeroClass.TAINTED_ROGUE||hero==HeroClass.TAINTED_HUNTRESS||hero==HeroClass.TAINTED_DUELIST||hero==HeroClass.TAINTED_CLERIC)continue;
             String id="tainted."+hero.name().toLowerCase(Locale.ROOT);
             MetaGame.registerUnlock(MetaProgress.Unlock.forHeroEvent(id,"boss.you",hero.name()));

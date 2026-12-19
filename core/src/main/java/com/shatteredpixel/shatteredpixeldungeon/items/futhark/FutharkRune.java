@@ -27,8 +27,10 @@ public abstract class FutharkRune extends Item {
         if(!FutharkAPI.available(h,sign)){GLog.w(Messages.get(FutharkRune.class,"unavailable"));return;}
         detach(h.belongings.backpack);Catalog.countUse(getClass());
         boolean travelling=FutharkAPI.apply(h,sign,this);
+        com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record(h,this,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.RUNE);
         if(!travelling&&h.isAlive())h.spendAndNext(1);
     }
+    public boolean archaeologyReplay(Hero h){return FutharkAPI.available(h,sign)&&FutharkAPI.apply(h,sign,this);}
     public static class Fehu extends FutharkRune {public Fehu(){super(Sign.FEHU);}}
     public static class Uruz extends FutharkRune {public Uruz(){super(Sign.URUZ);}}
     public static class Thurisaz extends FutharkRune {public Thurisaz(){super(Sign.THURISAZ);}}

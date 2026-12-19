@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
+import com.shatteredpixel.shatteredpixeldungeon.difficulty.DifficultyAPI;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.MagicalHolster;
@@ -209,7 +210,21 @@ public class Badges {
 		HIGH_SCORE_5                ( 125 ),
 		CHAMPION_2                  ( 126 ),
 		CHAMPION_3                  ( 127 ),
-        PARADISE_PEACE (119, BadgeType.GLOBAL);
+        PARADISE_PEACE             (119, BadgeType.GLOBAL),
+
+		// V8 journal additions. The atlas has a dedicated second row for these.
+		DEATH_FROM_BLEEDING          (128),
+		DEATH_FROM_CORROSION         (129),
+		DEATH_FROM_SUFFOCATION       (130),
+		FIRST_SPECIAL_LOCATION       (131, BadgeType.JOURNAL),
+		FIRST_MIRROR_LOCATION        (132, BadgeType.JOURNAL),
+		FIRST_RAGNAROK_FLOOR         (133, BadgeType.JOURNAL),
+		RAGNAROK_HIGH_SCORE          (134, BadgeType.JOURNAL),
+		RAGNAROK_VICTORY             (135, BadgeType.JOURNAL),
+		ALL_RUNES_IDENTIFIED         (136, BadgeType.JOURNAL),
+		SECRET_ROOM_FOUND            (137, BadgeType.JOURNAL),
+		FIRST_WORKING_ROBOT          (138, BadgeType.JOURNAL),
+		RARE_INTERACTION             (139, BadgeType.JOURNAL);
 
 		public boolean meta;
 
@@ -710,6 +725,13 @@ public class Badges {
 			displayBadge(Badge.RODNEY);
 		}
 
+		// Futhark is a separate catalog because its runes are never unidentified.
+		// The badge therefore represents finding every rune, not identifying a rune.
+		if (Catalog.FUTHARK.totalItems() > 0
+				&& Catalog.FUTHARK.totalSeen() == Catalog.FUTHARK.totalItems()) {
+			displayBadge(Badge.ALL_RUNES_IDENTIFIED);
+		}
+
 	}
 	
 	public static void validateDeathFromFire() {
@@ -783,6 +805,25 @@ public class Badges {
 
 		validateDeathFromAll();
 	}
+
+	/** Register deaths caused by V8-specific damage effects. */
+	public static void validateDeathFromBleeding() {
+		validateNewDeath(Badge.DEATH_FROM_BLEEDING);
+	}
+
+	public static void validateDeathFromCorrosion() {
+		validateNewDeath(Badge.DEATH_FROM_CORROSION);
+	}
+
+	public static void validateDeathFromSuffocation() {
+		validateNewDeath(Badge.DEATH_FROM_SUFFOCATION);
+	}
+
+	private static void validateNewDeath(Badge badge) {
+		local.add(badge);
+		displayBadge(badge);
+		validateDeathFromAll();
+	}
 	
 	private static void validateDeathFromAll() {
 		if (isUnlocked( Badge.DEATH_FROM_FIRE ) &&
@@ -793,7 +834,10 @@ public class Badges {
 				isUnlocked( Badge.DEATH_FROM_ENEMY_MAGIC) &&
 				isUnlocked( Badge.DEATH_FROM_FRIENDLY_MAGIC) &&
 				isUnlocked( Badge.DEATH_FROM_SACRIFICE) &&
-				isUnlocked( Badge.DEATH_FROM_GRIM_TRAP)) {
+				isUnlocked( Badge.DEATH_FROM_GRIM_TRAP) &&
+				isUnlocked( Badge.DEATH_FROM_BLEEDING) &&
+				isUnlocked( Badge.DEATH_FROM_CORROSION) &&
+				isUnlocked( Badge.DEATH_FROM_SUFFOCATION)) {
 
 			Badge badge = Badge.DEATH_FROM_ALL;
 			if (!isUnlocked( badge )) {
@@ -1023,6 +1067,10 @@ public class Badges {
 		local.add( badge );
 		displayBadge( badge );
 
+		if (DifficultyAPI.ragnarok()) {
+			displayBadge(Badge.RAGNAROK_VICTORY);
+		}
+
 		//technically player can also not spend talent points if they want for some reason
 		if (Statistics.qualifiedForRandomVictoryBadge
 				&& Dungeon.hero.subClass != null
@@ -1137,6 +1185,44 @@ public class Badges {
 		}
 
 		displayBadge( badge );
+
+		// Ragnarok has its own journal milestone instead of replacing the normal
+		// score ladder. This keeps both records visible in the journal.
+		if (DifficultyAPI.ragnarok() && score >= 5000) {
+			displayBadge(Badge.RAGNAROK_HIGH_SCORE);
+		}
+	}
+
+	/** Called once when the route system records the first visit to a floor. */
+	public static void validateLocationVisit(String id) {
+		if (id == null || id.isEmpty()) return;
+		if (id.startsWith("ragnarok.extra.")) {
+			displayBadge(Badge.FIRST_RAGNAROK_FLOOR);
+		} else if (id.startsWith("mirror.")) {
+			displayBadge(Badge.FIRST_MIRROR_LOCATION);
+		} else if (!isNativeLocation(id)) {
+			displayBadge(Badge.FIRST_SPECIAL_LOCATION);
+		}
+	}
+
+	private static boolean isNativeLocation(String id) {
+		return id.startsWith("sewers.") || id.startsWith("prison.")
+				|| id.startsWith("caves.") || id.startsWith("city.")
+				|| id.startsWith("halls.") || id.startsWith("mines.")
+				|| id.startsWith("vault.") || id.equals("amulet_chamber");
+	}
+
+	/** Journal milestones for content that is not represented by a catalog entry. */
+	public static void validateSecretRoomFound() {
+		displayBadge(Badge.SECRET_ROOM_FOUND);
+	}
+
+	public static void validateWorkingRobot() {
+		displayBadge(Badge.FIRST_WORKING_ROBOT);
+	}
+
+	public static void validateRareInteraction() {
+		displayBadge(Badge.RARE_INTERACTION);
 	}
 	
 	public static void validateHappyEnd() {
@@ -1363,7 +1449,7 @@ public class Badges {
 		String result = "\n";
 
 		if (badge == Badge.BOSS_SLAIN_1_ALL_CLASSES){
-			for (HeroClass cls : HeroClass.values()){
+			for (HeroClass cls : HeroClass.publicHeroes()){
                 if(cls==HeroClass.TAINTED_WARRIOR||cls==HeroClass.TAINTED_MAGE||cls==HeroClass.TAINTED_ROGUE||cls==HeroClass.TAINTED_HUNTRESS||cls==HeroClass.TAINTED_DUELIST||cls==HeroClass.TAINTED_CLERIC)continue;
 				result += "\n";
 				if (isUnlocked(firstBossClassBadges.get(cls)))  result += "_" + Messages.titleCase(cls.title()) + "_";
@@ -1374,7 +1460,7 @@ public class Badges {
 
 		} else if (badge == Badge.VICTORY_ALL_CLASSES) {
 
-			for (HeroClass cls : HeroClass.values()){
+			for (HeroClass cls : HeroClass.publicHeroes()){
                 if(cls==HeroClass.TAINTED_WARRIOR||cls==HeroClass.TAINTED_MAGE||cls==HeroClass.TAINTED_ROGUE||cls==HeroClass.TAINTED_HUNTRESS||cls==HeroClass.TAINTED_DUELIST||cls==HeroClass.TAINTED_CLERIC)continue;
 				result += "\n";
 				if (isUnlocked(victoryClassBadges.get(cls)))    result += "_" + Messages.titleCase(cls.title()) + "_";
@@ -1386,7 +1472,8 @@ public class Badges {
 		} else if (badge == Badge.BOSS_SLAIN_3_ALL_SUBCLASSES){
 
 			for (HeroSubClass cls : HeroSubClass.values()){
-				if (cls == HeroSubClass.NONE || cls==HeroSubClass.WEIGHTLIFTER || cls==HeroSubClass.SUMO) continue;
+				if (cls == HeroSubClass.NONE || cls==HeroSubClass.WEIGHTLIFTER || cls==HeroSubClass.SUMO
+                        || cls==HeroSubClass.PETRIFIED || cls==HeroSubClass.PERFECTED) continue;
 				result += "\n";
 				if (isUnlocked(thirdBossSubclassBadges.get(cls)))   result += "_" + Messages.titleCase(cls.title()) + "_";
 				else                                                result += Messages.titleCase(cls.title()) ;

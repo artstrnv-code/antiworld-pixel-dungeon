@@ -264,7 +264,9 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
     public int bytecodeRank;
     public MechanicalHunterAPI.State robotState=new MechanicalHunterAPI.State();
 	
-	private ArrayList<Mob> visibleEnemies;
+	public com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.State archaeologyQuest=new com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.State();
+    public ArchaeologistAPI.State archaeology = new ArchaeologistAPI.State();
+    private ArrayList<Mob> visibleEnemies;
 
 	//This list is maintained so that some logic checks can be skipped
 	// for enemies we know we aren't seeing normally, resulting in better performance
@@ -343,6 +345,8 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
         bundle.put("mageEnergyTime",mageEnergyTime);
         bundle.put("ghostForm",ghostForm);bundle.put("ghostOldFlying",ghostOldFlying);bundle.put("ghostTime",ghostTime);bundle.put("ghostHP",ghostHP);bundle.put("roguePhysicalTurns",roguePhysicalTurns);bundle.put("rogueFirstAttack",rogueFirstAttack);bundle.put("rogueDodge",rogueDodge);
         bundle.put( CLASS, heroClass );
+        if(ArchaeologistAPI.active(this))bundle.put("archaeology",archaeology);
+        bundle.put("archaeology_quest",archaeologyQuest);
 		bundle.put( SUBCLASS, subClass );
 		bundle.put( ABILITY, armorAbility );
         bundle.put("crownCharge", crownCharge);
@@ -380,6 +384,8 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
         ilgaarWait=bundle.getInt("ilgaar_wait");
 
 		heroClass = bundle.getEnum( CLASS, HeroClass.class );
+        if(bundle.contains("archaeology"))archaeology=(ArchaeologistAPI.State)bundle.get("archaeology");
+        if(bundle.contains("archaeology_quest"))archaeologyQuest=(com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.State)bundle.get("archaeology_quest");
 		subClass = bundle.getEnum( SUBCLASS, HeroSubClass.class );
 		armorAbility = (ArmorAbility)bundle.get( ABILITY );
         crownCharge = bundle.getFloat("crownCharge");
@@ -721,7 +727,7 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 
 	@Override
 	public int drRoll() {
-		int dr = super.drRoll();
+		int dr = super.drRoll()+ArchaeologistAPI.defenseBonus(this);
         if(MechanicalHunterAPI.robot(this))dr+=MechanicalHunterAPI.defense(this);
         if(hasTalent(Talent.SPORE_SHIELD)&&com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob.volumeAt(pos,com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SporeCloud.class)>0)dr+=2;
 
@@ -787,7 +793,7 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 		}
 
 		if (dmg < 0) dmg = 0;
-		return Math.round((Math.round(dmg*TaintedHeroAPI.damageFactor(this)*MechanicalHunterAPI.grace(this))+TaintedHuntressAPI.damage(this)+HereticAPI.bonusDamage(this))*com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SideEffects.factor(this)*(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this)?2:1));
+		return ArchaeologistAPI.damageBonus(this)+Math.round((Math.round(dmg*TaintedHeroAPI.damageFactor(this)*MechanicalHunterAPI.grace(this))+TaintedHuntressAPI.damage(this)+HereticAPI.bonusDamage(this))*com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SideEffects.factor(this)*(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this)?2:1));
 	}
 
 	//damage rolls that come from the hero can have their RNG influenced by clover
@@ -889,7 +895,8 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 		}
 
 		if(MechanicalHunterAPI.robot(this)&&belongings.thrownWeapon==null)return MechanicalHunterAPI.delay(this)*(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this)?.5f:1f)/com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.attack(this);
-        float delay = TaintedHeroAPI.attackDelay(this) / TaintedMageAPI.attackSpeedFactor(this) / TaintedHuntressAPI.attackSpeed(this) / com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.attack(this);
+		float delay = TaintedHeroAPI.attackDelay(this) / TaintedMageAPI.attackSpeedFactor(this) / TaintedHuntressAPI.attackSpeed(this) / com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldBlessings.attack(this);
+		delay /= com.shatteredpixel.shatteredpixeldungeon.content.EnemyAlchemyAPI.attackSpeedFactor(this);
         if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tainted.Crown33.injected(this))delay*=.5f;
         if(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.ChariotCycle.active(this))delay*=.5f;
 
@@ -980,6 +987,8 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 		}
 		
 		checkVisibleMobs();
+        ArchaeologistAPI.maintain(this);
+        if(ArchaeologistAPI.process(this)||!isAlive())return false;
 		if (buff(TalismanOfForesight.Foresight.class) != null){
 			buff(TalismanOfForesight.Foresight.class).checkAwareness();
 		}
@@ -1163,11 +1172,11 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 		
 		Char ch = action.ch;
 
-		if (ch.isAlive() && ch.canInteract(this)) {
+		if (action.available() && action.inReach(this)) {
 			
 			ready();
 			sprite.turnTo( pos, ch.pos );
-			return ch.interact(this);
+			return action.perform(this);
 			
 		} else {
 			
@@ -1768,6 +1777,7 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 	
 	@Override
 	public int defenseProc( Char enemy, int damage ) {
+		damage = Math.max(0, damage - com.shatteredpixel.shatteredpixeldungeon.content.EnemyAlchemyAPI.incomingReduction(this, enemy));
 		
 		if(MechanicalHunterAPI.robot(this))damage=MechanicalHunterAPI.armorProc(this,enemy,damage);
         if (damage > 0 && subClass == HeroSubClass.BERSERKER){
@@ -1877,6 +1887,8 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 		int effectiveDamage = preHP - postHP;
 
 		if (effectiveDamage <= 0) return;
+        ArchaeologistAPI.damaged(this,effectiveDamage);
+        com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.onDamage(this,effectiveDamage,src);
         com.shatteredpixel.shatteredpixeldungeon.content.VampireGearAPI.hurt(this);
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.heroHurt(effectiveDamage);
         if(src instanceof Hunger)HereticAPI.meatPain(this);
@@ -1960,6 +1972,7 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 		}
 
 		visibleEnemies = visible;
+        if(newMob)ArchaeologistAPI.spotted(this);
 
 		//we also scan for blob landmarks here
 		for (Blob b : Dungeon.level.blobs.values().toArray(new Blob[0])){
@@ -2386,6 +2399,8 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 
 	@Override
 	public void die( Object cause ) {
+        if(com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.tryRebirth(this))return;
+        if(com.shatteredpixel.shatteredpixeldungeon.items.tarot.TarotCard.tryTemperanceRevive(this))return;
         if(!devilDeal(cause)&&TaintedRogueAPI.invulnerable(this)&&!(cause instanceof Hunger))return;
         if(!devilDeal(cause)&&!(cause instanceof Hunger)&&TaintedRogueAPI.survive(this))return;
         if(ghostForm){ghostForm=false;ghostHP=-1;}
@@ -2819,6 +2834,9 @@ public class Hero extends Char implements com.shatteredpixel.shatteredpixeldunge
 						if (Random.Float() < chance) {
 						
 							int oldValue = Dungeon.level.map[curr];
+							if (oldValue == Terrain.SECRET_DOOR) {
+								Badges.validateSecretRoomFound();
+							}
 							
 							GameScene.discoverTile( curr, oldValue );
 							

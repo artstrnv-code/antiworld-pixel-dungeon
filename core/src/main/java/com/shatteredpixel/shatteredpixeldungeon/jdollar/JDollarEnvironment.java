@@ -15,6 +15,9 @@ public final class JDollarEnvironment {
     private final Map<String,Supplier<Object>> properties=new LinkedHashMap<>();
     private final Runnable checkpoint;
     private long actionEpoch;
+    private int stepLimit=JDollarRuntime.MAX_STEPS_WITHOUT_ACTION;
+    public JDollarEnvironment(int stepLimit){this();this.stepLimit=Math.max(1,Math.min(stepLimit,JDollarRuntime.MAX_STEPS_WITHOUT_ACTION));}
+    int stepLimit(){return stepLimit;}
 
     public JDollarEnvironment(){this(()->{});}
     public JDollarEnvironment(Runnable checkpoint){this.checkpoint=Objects.requireNonNull(checkpoint);}

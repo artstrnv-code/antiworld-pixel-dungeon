@@ -22,7 +22,7 @@ public final class WndMetaProgress {
     private static void show(Window window) { ShatteredPixelDungeon.scene().addToFront(window); }
     public static void open() {
         if (!MetaGame.available()) { show(new WndMessage(msg("error"))); return; }
-        MetaProgress.Completion total = MetaGame.completion(HeroClass.values());
+        MetaProgress.Completion total = MetaGame.completion(HeroClass.publicHeroes());
         String description = msg("description") + "\n\n" + summary(total)
                 + "\n" + msg("unlock_count", MetaGame.unlockedCount(), MetaGame.unlockIds().size())
                 + "\n" + msg("dwarf_wins",MetaGame.dwarfWins())
@@ -34,7 +34,7 @@ public final class WndMetaProgress {
         });
     }
     public static void heroes() {
-        HeroClass[] heroes = HeroClass.values();
+        HeroClass[] heroes = HeroClass.publicHeroes();
         String[] labels = new String[heroes.length];
         for (int i = 0; i < heroes.length; i++) {
             MetaProgress.Completion c = MetaGame.completion(heroes[i]);

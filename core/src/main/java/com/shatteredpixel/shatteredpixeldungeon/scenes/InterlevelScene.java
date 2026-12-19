@@ -399,7 +399,7 @@ public class InterlevelScene extends PixelScene {
 			}
 			
 			if ((timeLeft -= Game.elapsed) <= 0) {
-				Game.switchScene( GameScene.class );
+				Game.switchScene(com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.resumeCutscene()?ArchaeologyCutscene.class:GameScene.class);
 				KeyEvent.clearListeners(); //removes potential listener for continue
 				thread = null;
 				error = null;
@@ -670,8 +670,7 @@ public class InterlevelScene extends PixelScene {
 			Dungeon.switchLevel( level, -1 );
 		} else {
 			if (curTransition.forkRoute == null && curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20) {
-				//FIXME avoids holding allies when entering city quest area, this is very sloppy though
-				// perhaps holding allies could be a property of the transition?
+				Mob.holdRobotsOnly(Dungeon.level);
 			} else {
 				Mob.holdAllies(Dungeon.level);
 			}
@@ -721,8 +720,7 @@ public class InterlevelScene extends PixelScene {
 
 	private void ascend() throws IOException {
 		if (curTransition.forkRoute == null && curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20) {
-			//FIXME avoids holding allies when entering city quest area, this is very sloppy though
-			// perhaps holding allies could be a property of the transition?
+			Mob.holdRobotsOnly(Dungeon.level);
 		} else {
 			Mob.holdAllies(Dungeon.level);
 		}

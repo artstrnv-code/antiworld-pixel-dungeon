@@ -12,4 +12,5 @@ public class PotionOfMetamorphosis extends ExoticPotion {
     @Override public int value(){return 60*quantity();}
     @Override public int energyVal(){return 10*quantity();}
     @Override public void apply(Hero hero){ScrollOfMetamorphosis.chooseFromPotion();}
+    @Override public void archaeologyReplay(Hero hero,int cell){ScrollOfMetamorphosis.randomMetamorph(hero);}
 }

@@ -64,6 +64,7 @@ public abstract class Runestone extends Item {
 	}
 	
 	protected abstract void activate(int cell);
+    public void archaeologyReplay(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero h,int cell){anonymize();if(this instanceof InventoryStone)((InventoryStone)this).archaeologySelect(h);else activate(cell);}
 	
 	@Override
 	public boolean isUpgradable() {

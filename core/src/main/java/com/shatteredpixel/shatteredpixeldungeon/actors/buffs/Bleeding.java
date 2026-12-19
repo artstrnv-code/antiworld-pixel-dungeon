@@ -118,6 +118,7 @@ public class Bleeding extends Buff implements Buff.DOTbuff {
 					} else if (source == Sacrificial.class){
 						Badges.validateDeathFromFriendlyMagic();
 					}
+					Badges.validateDeathFromBleeding();
 					Dungeon.fail( this );
 					GLog.n( Messages.get(this, "ondeath") );
 				}

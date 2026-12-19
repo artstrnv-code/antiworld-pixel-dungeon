@@ -67,6 +67,7 @@ public abstract class InventoryStone extends Runestone {
 	}
 	
 	protected void useAnimation() {
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.replaying(curUser))return;
 		curUser.spend( 1f );
 		curUser.busy();
 		curUser.sprite.operate(curUser.pos);
@@ -86,6 +87,17 @@ public abstract class InventoryStone extends Runestone {
 	}
 	
 	protected abstract void onItemSelected( Item item );
+    public void archaeologySelect(Hero h){
+        Item item=com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.randomItem(h,this::usableOnItem);
+        if(item==null)return;
+        if(this instanceof StoneOfIntuition){item.identify();return;}
+        if(this instanceof StoneOfAugmentation){
+            if(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon){com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon w=(com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon)item;w.augment=com.watabou.utils.Random.element(com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon.Augment.values());}
+            else if(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor){com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor a=(com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor)item;a.augment=com.watabou.utils.Random.element(com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor.Augment.values());}
+            return;
+        }
+        onItemSelected(item);
+    }
 	
 	protected WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {
 

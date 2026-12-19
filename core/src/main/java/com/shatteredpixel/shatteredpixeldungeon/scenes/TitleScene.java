@@ -149,7 +149,7 @@ public class TitleScene extends PixelScene {
 
 		final Chrome.Type GREY_TR = Chrome.Type.GREY_BUTTON_TR;
 		
-		btnPlay = new StyledButton(GREY_TR, Messages.get(this, "enter")){
+		btnPlay = new StyledButton(GREY_TR, Messages.get(this, "enter"), 10){
 			@Override
 			protected void onClick() {
 				if (GamesInProgress.checkAll().size() == 0){
@@ -176,9 +176,10 @@ public class TitleScene extends PixelScene {
 		btnSupport = new StyledButton(GREY_TR, Messages.get(this,"content_editor"),6){@Override protected void onClick(){com.shatteredpixel.shatteredpixeldungeon.windows.WndContentEditor.open();}};
         btnSupport.visible=com.shatteredpixel.shatteredpixeldungeon.meta.MetaGame.isUnlocked(com.shatteredpixel.shatteredpixeldungeon.content.ParadiseContent.EDITOR);
 		add(btnSupport);
-        btnProgress = new StyledButton(GREY_TR, Messages.get(WndMetaProgress.class, "title"), 8){
+		btnProgress = new StyledButton(GREY_TR, Messages.get(WndMetaProgress.class, "title"), 10){
             @Override protected void onClick() { WndMetaProgress.open(); }
         };
+        btnProgress.icon(Icons.get(Icons.BADGES));
         add(btnProgress);
 
 		btnRankings = new StyledButton(GREY_TR,Messages.get(this, "rankings")){
@@ -227,10 +228,18 @@ public class TitleScene extends PixelScene {
             btnStudio.icon(new Image("sprites/music_studio_icon.png"));add(btnStudio);
             topRegion=Math.max(title.height-6,topRegion-22);
         }
-        final int BTN_HEIGHT = 20;
-		int GAP = (int)(h - topRegion - ((landscape() ? 4 : 5)+(btnStudio!=null?1:0))*BTN_HEIGHT)/3;
-		GAP /= landscape() ? 3 : 5;
-		GAP = Math.max(GAP, 2);
+		// The two primary actions get their own visual weight.  Secondary
+		// actions stay compact so the menu remains usable on small screens.
+		final int PRIMARY_HEIGHT = 24;
+		final int SECONDARY_HEIGHT = 18;
+		final int BTN_HEIGHT = SECONDARY_HEIGHT;
+		int reserved = SECONDARY_HEIGHT + (landscape() ? PRIMARY_HEIGHT : PRIMARY_HEIGHT * 2);
+		reserved += landscape() ? SECONDARY_HEIGHT * 2
+				: SECONDARY_HEIGHT * (btnSupport.visible ? 4 : 3);
+		if (btnStudio != null) reserved += SECONDARY_HEIGHT;
+		int gapCount = landscape() ? (btnStudio != null ? 5 : 4)
+				: (btnStudio != null ? (btnSupport.visible ? 9 : 8) : (btnSupport.visible ? 8 : 7));
+		int GAP = Math.max(2, (int)((h - topRegion - reserved) / (float)(gapCount + 1)));
 
 		float buttonAreaWidth = landscape() ? PixelScene.MIN_WIDTH_L-6 : PixelScene.MIN_WIDTH_P-2;
 		float btnAreaLeft = insets.left + (w - buttonAreaWidth) / 2f;
@@ -238,31 +247,31 @@ public class TitleScene extends PixelScene {
             // A hidden editor must not reserve a column in the main menu.
             float rowY = insets.top + topRegion + GAP + BTN_HEIGHT + GAP;
             float playWidth = (float) Math.floor(btnSupport.visible ? (buttonAreaWidth - 4) / 2f
-                    : (buttonAreaWidth - 2) * 2f / 3f);
-            btnPlay.setRect(btnAreaLeft, rowY, playWidth, BTN_HEIGHT);
+                    : (buttonAreaWidth - 2) / 2f);
+            btnPlay.setRect(btnAreaLeft, rowY, playWidth, PRIMARY_HEIGHT);
             if (btnSupport.visible) {
                 float editorWidth = (buttonAreaWidth - playWidth - 4) / 2f;
-                btnSupport.setRect(btnPlay.right() + 2, rowY, editorWidth, BTN_HEIGHT);
+                btnSupport.setRect(btnPlay.right() + 2, rowY, editorWidth, PRIMARY_HEIGHT);
             }
             float progressLeft = (btnSupport.visible ? btnSupport.right() : btnPlay.right()) + 2;
-            btnProgress.setRect(progressLeft, rowY, btnAreaLeft + buttonAreaWidth - progressLeft, BTN_HEIGHT);
-			btnRankings.setRect(btnPlay.left(), btnPlay.bottom()+ GAP, (float) Math.floor((buttonAreaWidth - 4) / 3f), BTN_HEIGHT);
+            btnProgress.setRect(progressLeft, rowY, btnAreaLeft + buttonAreaWidth - progressLeft, PRIMARY_HEIGHT);
+            btnRankings.setRect(btnPlay.left(), btnPlay.bottom()+ GAP, (float) Math.floor((buttonAreaWidth - 4) / 3f), BTN_HEIGHT);
 			btnJournal.setRect(btnRankings.right()+2, btnRankings.top(), btnRankings.width(), BTN_HEIGHT);
 			btnNews.setRect(btnJournal.right()+2, btnJournal.top(), btnAreaLeft + buttonAreaWidth - btnJournal.right() - 2, BTN_HEIGHT);
 			btnSettings.setRect(btnRankings.left(), btnRankings.bottom() + GAP, btnRankings.width(), BTN_HEIGHT);
 			btnChanges.setRect(btnSettings.right()+2, btnSettings.top(), btnRankings.width(), BTN_HEIGHT);
 			btnAbout.setRect(btnChanges.right()+2, btnSettings.top(), btnAreaLeft + buttonAreaWidth - btnChanges.right() - 2, BTN_HEIGHT);
 		} else {
-			btnPlay.setRect(btnAreaLeft, insets.top + topRegion+GAP+BTN_HEIGHT+GAP, buttonAreaWidth, BTN_HEIGHT);
+			btnPlay.setRect(btnAreaLeft, insets.top + topRegion+GAP+BTN_HEIGHT+GAP, buttonAreaWidth, PRIMARY_HEIGHT);
 			align(btnPlay);
             float rowY = btnPlay.bottom() + GAP;
-            if (btnSupport.visible) {
-                btnSupport.setRect(btnPlay.left(), rowY, (btnPlay.width() - 2) / 2, BTN_HEIGHT);
-                btnProgress.setRect(btnSupport.right() + 2, rowY, btnSupport.width(), BTN_HEIGHT);
-            } else {
-                btnProgress.setRect(btnPlay.left(), rowY, btnPlay.width(), BTN_HEIGHT);
-            }
-            btnRankings.setRect(btnPlay.left(), btnProgress.bottom() + GAP, (btnPlay.width()/2)-1, BTN_HEIGHT);
+			btnProgress.setRect(btnPlay.left(), rowY, btnPlay.width(), PRIMARY_HEIGHT);
+			rowY = btnProgress.bottom() + GAP;
+			if (btnSupport.visible) {
+				btnSupport.setRect(btnPlay.left(), rowY, btnPlay.width(), BTN_HEIGHT);
+				rowY = btnSupport.bottom() + GAP;
+			}
+			btnRankings.setRect(btnPlay.left(), rowY, (btnPlay.width()/2)-1, BTN_HEIGHT);
 			btnJournal.setRect(btnRankings.right()+2, btnRankings.top(), btnRankings.width(), BTN_HEIGHT);
 			btnNews.setRect(btnRankings.left(), btnRankings.bottom()+ GAP, btnRankings.width(), BTN_HEIGHT);
 			btnChanges.setRect(btnNews.right()+2, btnNews.top(), btnNews.width(), BTN_HEIGHT);
@@ -270,8 +279,8 @@ public class TitleScene extends PixelScene {
 			btnAbout.setRect(btnSettings.right()+2, btnSettings.top(), btnSettings.width(), BTN_HEIGHT);
 		}
 
-        btnInteresting.setRect(btnAreaLeft, insets.top+topRegion+GAP, buttonAreaWidth, BTN_HEIGHT);
-        if(btnStudio!=null)btnStudio.setRect(btnAreaLeft,btnAbout.bottom()+2,buttonAreaWidth, BTN_HEIGHT);
+		btnInteresting.setRect(btnAreaLeft, insets.top+topRegion+GAP, buttonAreaWidth, BTN_HEIGHT);
+		if(btnStudio!=null)btnStudio.setRect(btnAreaLeft,btnAbout.bottom()+2,buttonAreaWidth, BTN_HEIGHT);
 		version = new BitmapText( "v" + Game.version, pixelFont);
 		version.measure();
 		version.hardlight( 0x888888 );

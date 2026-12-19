@@ -40,6 +40,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionEnemy;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DemonSpawner;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Ghoul;
@@ -78,6 +79,8 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.secret.SecretRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
+import com.shatteredpixel.shatteredpixeldungeon.robots.RobotMob;
+import com.shatteredpixel.shatteredpixeldungeon.robots.RobotTerminalAction;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.DiscardedItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
@@ -227,10 +230,10 @@ public class GameScene extends PixelScene {
 			return;
 		}
 
-		com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.giveTerminal(Dungeon.hero);
+        com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.giveTerminal(Dungeon.hero);
         Dungeon.level.playLevelMusic();
 
-		SPDSettings.lastClass(Dungeon.hero.heroClass.ordinal());
+		if (Dungeon.hero.heroClass != HeroClass.ARCHAEOLOGIST) SPDSettings.lastClass(Dungeon.hero.heroClass.ordinal());
 		
 		super.create();
 		Camera.main.zoom( GameMath.gate(minZoom, defaultZoom + SPDSettings.zoom(), maxZoom));
@@ -1919,7 +1922,7 @@ public class GameScene extends PixelScene {
 	}
 
 	
-	private static final CellSelector.Listener defaultCellListener = new CellSelector.Listener() {
+	static final CellSelector.Listener defaultCellListener = new CellSelector.Listener() {
 		@Override
 		public void onSelect( Integer cell ) {
             onSelect(cell, false);
@@ -1933,9 +1936,16 @@ public class GameScene extends PixelScene {
 
 		@Override
 		public void onRightClick(Integer cell) {
+            if (cell != null) {
+                RobotMob robot = RobotTerminalAction.visibleAt(cell);
+                if (robot != null) {
+                    RobotTerminalAction.request(robot);
+                    return;
+                }
+            }
 			if (cell == null
 					|| cell < 0
-					|| cell > Dungeon.level.length()
+					|| cell >= Dungeon.level.length()
 					|| (!Dungeon.level.visited[cell] && !Dungeon.level.mapped[cell])) {
 				return;
 			}

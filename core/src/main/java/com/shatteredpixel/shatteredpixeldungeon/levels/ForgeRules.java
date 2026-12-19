@@ -4,6 +4,11 @@ public final class ForgeRules {
  public static final int W=45,C=22,R=12;
  public static final int BOSS_W=55;
  private ForgeRules(){}
+ public enum ArenaPart { WALL, FLOOR, FURNACE }
+ public static ArenaPart arenaPart(int x,int y,int width){
+     if(x<2||y<2||x>=width-2||y>=width-2)return ArenaPart.WALL;
+     return hole(x,y,width)&&!island(x,y,width)&&!bridge(x,y,width)?ArenaPart.FURNACE:ArenaPart.FLOOR;
+ }
  public static int radius(int width){return width>=BOSS_W?15:R;}
  public static boolean hole(int x,int y,int width){int dx=x-width/2,dy=y-width/2,r=radius(width);return dx*dx+dy*dy<=r*r;}
  public static boolean island(int x,int y,int width){int dx=x-width/2,dy=y-width/2,r=width>=BOSS_W?4:3;return dx*dx+dy*dy<=r*r;}

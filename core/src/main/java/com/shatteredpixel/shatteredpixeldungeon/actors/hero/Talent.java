@@ -205,7 +205,11 @@ public enum Talent {
     MAGIC_BLOOD(237,1), MAGIC_LUNCH(238,1), CONSTANT_SUPPLY(239,2), IMPROVED_SNACK(240,2), MIRACLE_SPELLS(241,1), MAGIC_SMOLDER(242,2), RESIN_BREWING(243,1), LIQUID_CHARGES(244,1), MANA_FROM_ARTIFACTS(245,3), ARTIFACT_POWER(246,3), POWER_FROM_ARTIFACT(247,3),
     CURSED_DAGGER(248,2), THIEF_KNOWLEDGE(249,2), HIDING_SHADOWS(250,2), FRIGHTENING_CLOAK(251,2), SURPRISE_EFFECT(252,2), DIVE_SHADOWS(253,2), AEROSOLS(254,2), LORD_RINGS(255,2), QUIET_STEPS(256,2), BLOOD_MAGIC(257,3), DEMONIC_ENTITY(258,3), SELF_DESTRUCTION(259,3), DEVOURER(224,4), MEAT_LOVER(225,3), GHOST_RIDER(249,1), ALCHEMICAL_TRIAD(237,3), DEADLY_POTIONS(244,3), GAS_WORKER(243,3), CURSED_CHARMS(237,3), BLIGHT(238,3), BLOOD_FOR_BLOOD(239,3), BLOODY_LIGHT(240,1), CURSED_PAIN(241,1), EXSANGUINATION(242,1),
     LIBERATION(237,1), PERMANENT_CHARMS(238,4), ENCHANTED(239,3), FOREVER_BIG(240,3), BEGGAR_DEVOUR(241,3), MEAT_PAIN(242,3),
-    ROBOTO_JUMP(224,2), STEEL_HOOVES(224,2), COMBAT_CLEAVER(224,2), CHOP_CABBAGE(224,2), BURN(224,2), BYTECODE(224,2), AMMUNITION(224,3), DESTRUCTION(224,2), SLOW_TICKING(224,1), BLACK_PANTHER(224,2), POGO(224,1), SELF_HEALING(224,2), MUSHROOM_STRENGTH(224,3), SPORE_POP(224,2), SPORE_SHIELD(224,1), DESTROY_MUSHROOMS(224,1), HIVE_POWER(224,3), SWARM_BOOST(224,2), BAG_BOMB(224,3), MUSHROOM_BOOST(224,1), RAKING(224,1), THEY_GROW(224,3), THEY_GROW_INSIDE(224,1), THEY_SPRAY(224,1);
+    ROBOTO_JUMP(224,2), STEEL_HOOVES(224,2), COMBAT_CLEAVER(224,2), CHOP_CABBAGE(224,2), BURN(224,2), BYTECODE(224,2), AMMUNITION(224,3), DESTRUCTION(224,2), SLOW_TICKING(224,1), BLACK_PANTHER(224,2), POGO(224,1), SELF_HEALING(224,2), MUSHROOM_STRENGTH(224,3), SPORE_POP(224,2), SPORE_SHIELD(224,1), DESTROY_MUSHROOMS(224,1), HIVE_POWER(224,3), SWARM_BOOST(224,2), BAG_BOMB(224,3), MUSHROOM_BOOST(224,1), RAKING(224,1), THEY_GROW(224,3), THEY_GROW_INSIDE(224,1), THEY_SPRAY(224,1),
+    SEALED_MAGIC(32,2), BEWITCHMENT(33,4), DEMONISM(34,2),
+    PUSH_MY_SCROLL(36,2), INFERNAL_K(37,1), ARCHAEOLOGY_CURSE(38,2), MAGIC_POOL(39,2),
+    ROCK_STABILITY(41,3), LAZY_COMPUTATION(42,3), INFERNAL_SLEEP(43,3),
+    ART_OF_MAGIC(46,3), AUTOLAMP(47,3), CHIAROSCURO(48,3);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
 		public int icon() { return BuffIndicator.TIME; }
@@ -795,6 +799,7 @@ public enum Talent {
 	}
 
 	public static void onRunestoneUsed( Hero hero, int pos, Class<?extends Item> cls ){
+        if(ArchaeologistAPI.active(hero)&&!ArchaeologistAPI.replaying(hero)&&Runestone.class.isAssignableFrom(cls))ArchaeologistAPI.record(hero,Reflection.newInstance(cls),ArchaeologistAPI.Kind.STONE);
 		if (hero.hasTalent(RECALL_INSCRIPTION) && Runestone.class.isAssignableFrom(cls)){
 			if (hero.heroClass == HeroClass.CLERIC){
 				Buff.prolong(hero, RecallInscription.UsedItemTracker.class, hero.pointsInTalent(RECALL_INSCRIPTION) == 2 ? 300 : 10).item = cls;
@@ -991,6 +996,7 @@ public enum Talent {
 
 		ArrayList<Talent> tierTalents = new ArrayList<>();
 
+        if(cls==HeroClass.ARCHAEOLOGIST){ArchaeologistAPI.classTalents(talents);for(LinkedHashMap<Talent,Integer> tier:talents)for(Talent old:new ArrayList<>(tier.keySet()))if(replacements.containsKey(old)){tier.remove(old);tier.put(replacements.get(old),0);}return;}
         if(cls==HeroClass.TAINTED_CLERIC){HereticAPI.talents(talents);return;}
         if(cls==HeroClass.TAINTED_HUNTRESS||cls==HeroClass.TAINTED_DUELIST){Alpha30Talents.classTalents(cls,talents);return;}
         if(cls==HeroClass.TAINTED_ROGUE){TaintedRogueAPI.classTalents(talents);return;}
@@ -1094,7 +1100,8 @@ public enum Talent {
 	}
 
 	public static void initSubclassTalents( HeroSubClass cls, ArrayList<LinkedHashMap<Talent, Integer>> talents ){
-		if (Alpha30Talents.subclassTalents(cls,talents)) return;
+		if (ArchaeologistAPI.subclassTalents(cls,talents)) return;
+        if (Alpha30Talents.subclassTalents(cls,talents)) return;
         if (cls == HeroSubClass.NONE) return;
 
 		while (talents.size() < MAX_TALENT_TIERS){

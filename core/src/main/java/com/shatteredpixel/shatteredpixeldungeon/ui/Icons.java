@@ -461,6 +461,9 @@ public enum Icons {
 	}
 	
 	public static Image get( HeroClass cl ) {
+        if (cl == HeroClass.ARCHAEOLOGIST) return new Image("interfaces/archaeologist_icon.png");
+        // Old or incomplete records must never crash the save list.
+        if (cl == null) return get(Icons.TALENT);
         if(cl==HeroClass.TAINTED_CLERIC)return new Image("interfaces/tainted_cleric_icon.png");
         if(cl==HeroClass.TAINTED_DUELIST)return new Image("interfaces/tainted_duelist_icon.png");
         if(cl==HeroClass.TAINTED_HUNTRESS)return new Image("interfaces/tainted_huntress_icon.png");
@@ -486,7 +489,7 @@ public enum Icons {
 			case CLERIC:
 				return new ItemSprite(ItemSpriteSheet.ARTIFACT_TOME);
 			default:
-				return null;
+				return get(Icons.TALENT);
 		}
 	}
 

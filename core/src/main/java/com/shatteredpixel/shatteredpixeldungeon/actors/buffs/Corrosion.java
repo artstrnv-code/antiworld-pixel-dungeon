@@ -133,6 +133,7 @@ public class Corrosion extends Buff implements Hero.Doom, Buff.DOTbuff {
 		if (source == WandOfCorrosion.class){
 			Badges.validateDeathFromFriendlyMagic();
 		}
+		Badges.validateDeathFromCorrosion();
 
 		Dungeon.fail( this );
 		GLog.n(Messages.get(this, "ondeath"));

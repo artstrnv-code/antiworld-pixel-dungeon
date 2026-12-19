@@ -1,0 +1,87 @@
+{
+  "format": "APD tainted splash matrix pack v3",
+  "source_format": "original splash and sprite referenced imagegen concept PNG",
+  "output_format": "800x450 indexed PNG, 256-colour palette",
+  "heroes": {
+    "warrior": {
+      "hue_shift": 0.64,
+      "saturation": 1.15,
+      "value": 0.76,
+      "tint": [
+        55,
+        20,
+        82
+      ],
+      "tint_strength": 0.2,
+      "vignette": 0.22
+    },
+    "mage": {
+      "hue_shift": 0.84,
+      "saturation": 1.35,
+      "value": 0.74,
+      "tint": [
+        35,
+        8,
+        65
+      ],
+      "tint_strength": 0.18,
+      "vignette": 0.24
+    },
+    "rogue": {
+      "hue_shift": 0.78,
+      "saturation": 1.25,
+      "value": 0.72,
+      "tint": [
+        28,
+        5,
+        55
+      ],
+      "tint_strength": 0.2,
+      "vignette": 0.2
+    },
+    "huntress": {
+      "hue_shift": 0.66,
+      "saturation": 1.28,
+      "value": 0.72,
+      "tint": [
+        18,
+        48,
+        40
+      ],
+      "tint_strength": 0.18,
+      "vignette": 0.2
+    },
+    "duelist": {
+      "hue_shift": 0.88,
+      "saturation": 1.28,
+      "value": 0.75,
+      "tint": [
+        58,
+        8,
+        62
+      ],
+      "tint_strength": 0.18,
+      "vignette": 0.2
+    },
+    "cleric": {
+      "hue_shift": 0.78,
+      "saturation": 1.22,
+      "value": 0.72,
+      "tint": [
+        42,
+        8,
+        56
+      ],
+      "tint_strength": 0.22,
+      "vignette": 0.22
+    }
+  },
+  "concept_sources": {
+    "warrior": "art_matrices/tainted_splashes/concepts/tainted_warrior_concept.png",
+    "mage": "art_matrices/tainted_splashes/concepts/tainted_mage_concept.png",
+    "rogue": "art_matrices/tainted_splashes/concepts/tainted_rogue_concept.png",
+    "huntress": "art_matrices/tainted_splashes/concepts/tainted_huntress_concept.png",
+    "duelist": "art_matrices/tainted_splashes/concepts/tainted_duelist_concept.png",
+    "cleric": "art_matrices/tainted_splashes/concepts/tainted_cleric_concept.png"
+  }
+}

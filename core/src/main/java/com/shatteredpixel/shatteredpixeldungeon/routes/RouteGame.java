@@ -153,6 +153,9 @@ public final class RouteGame {
         RouteRegistry.Floor<Level> f = currentFloor();
         if (f != null && !run.visited(f.id)) {
             run.visit(f.id); MetaGame.event("visit." + f.id);
+            // The route ID is stable across saves and is the single source of
+            // truth for first visits to alternate, mirror, and Ragnarok floors.
+            Badges.validateLocationVisit(f.id);
         }
     }
     public static void store(Bundle bundle) {

@@ -17,7 +17,7 @@ public final class BarberUnlocks {
  public static String id(HeroClass c){return "barber."+c.name().toLowerCase(Locale.ROOT);}
  public static boolean open(HeroClass c){return ContentGame.unlockedForRun(id(c));}
  public static void register(){
-  for(HeroClass c:HeroClass.values()){MetaGame.registerUnlock(MetaProgress.Unlock.forHeroEvent(id(c),"boss.barber",c.name()));Alpha71.ICONS.put(id(c),ItemSpriteSheet.BARBER_SCISSORS);}
+  for(HeroClass c:HeroClass.publicHeroes()){MetaGame.registerUnlock(MetaProgress.Unlock.forHeroEvent(id(c),"boss.barber",c.name()));Alpha71.ICONS.put(id(c),ItemSpriteSheet.BARBER_SCISSORS);}
   MetaGame.registerMark("barber","boss.barber");
   ContentGame.registerItem("item.barber_scissors",Generator.Category.WEP_T3,BarberScissors.class,id(HeroClass.WARRIOR),100,RouteRegistry.always());
   ContentGame.registerItem("item.barber_comb",Generator.Category.WEP_T4,BarberComb.class,id(HeroClass.TAINTED_WARRIOR),100,RouteRegistry.always());

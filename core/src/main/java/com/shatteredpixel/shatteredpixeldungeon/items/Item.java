@@ -759,6 +759,10 @@ public class Item implements Bundlable {
 	
 	protected static Hero curUser = null;
 	protected static Item curItem = null;
+    public static void withEffectContext(Hero hero,Item item,Runnable effect){
+        Hero oldUser=curUser;Item oldItem=curItem;curUser=hero;curItem=item;
+        try{effect.run();}finally{curUser=oldUser;curItem=oldItem;}
+    }
 	public void setCurrent( Hero hero ){
 		curUser = hero;
 		curItem = this;

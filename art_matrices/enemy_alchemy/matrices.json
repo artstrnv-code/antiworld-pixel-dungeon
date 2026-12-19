@@ -1,0 +1,160 @@
+{
+  "size": [16, 16],
+  "palette_rgba_hex": {
+    ".": "00000000", "o": "25202aff", "d": "42404aff", "m": "65636aff",
+    "s": "908b89ff", "h": "c3b8a4ff", "b": "77513bff", "t": "b67a45ff",
+    "y": "e8bc65ff", "r": "8c393aff", "R": "e16a50ff", "c": "32647aff",
+    "C": "61b6c5ff", "w": "b8eef0ff", "g": "3c6849ff", "G": "8ab75bff",
+    "p": "76619aff", "P": "b86adfff", "f": "9b6a5eff", "F": "d49a84ff",
+    "q": "d83eaaFF", "Q": "ff9be3ff", "u": "ece0c9ff", "v": "9ba449ff",
+    "V": "d3ce69ff"
+  },
+  "slots": {
+    "RAT_PELT": 1904, "GNOLL_FUR": 1905, "BONE_SHARD": 1906, "SPIDER_CHELICERA": 1907,
+    "SPIDER_SILK": 1920, "DEMON_HIDE": 1921, "NECROTIC_FRAGMENT": 1922, "METAL_SCRAP": 1923,
+    "GENERIC_REMAINS": 1936, "EXTRACT": 1937, "QUINTESSENCE": 1938, "ALCHEMY_FLASK": 1939,
+    "RAT_RARE": 1969, "GNOLL_RARE": 1970, "BONE_RARE": 1971, "SPIDER_RARE": 1972,
+    "DEMON_RARE": 1973, "UNDEAD_RARE": 1974, "CONSTRUCT_RARE": 1975, "ELEMENTAL_RARE": 1976,
+    "ELEMENTAL_FRAGMENT": 1985, "COUNTER": 1986, "COUNTER_ENHANCED": 1987
+  },
+  "sprites": {
+    "RAT_PELT": [
+      "................", "....oo....oo....", "...ohh....hho...", "..ohss....ssho..",
+      "..odddd..ddddo..", "..odmddddddmdo..", "..oddddddddddo..", "..oddddddddddo..",
+      "..odddmmdddmdo..", "..oddmdddddmdo..", "...oddddddddo...", "....oddddddo....",
+      ".....oddddo.....", "......oooo......", "......o..o......", ".....oo..oo....."
+    ],
+    "GNOLL_FUR": [
+      "................", "......ooo.......", ".....obbo.......", "....obttbo......",
+      "...obttttbo.....", "..obttttttbo....", ".obttttttttbo...", "obttttttttttbo..",
+      "..obttttttttbo..", "...obttttttbo...", "....obttttbo....", ".....obttbo.....",
+      "......obbo......", ".......oo.......", "......oo........", ".....oo........."
+    ],
+    "BONE_SHARD": [
+      "................", ".......oo.......", "......ohho......", "......ohho......",
+      ".....ohhho......", ".....ohhho......", "....ohhhho......", "....ohhhho......",
+      "...ohhhhho......", "...ohhhhho......", "....ohhhho......", ".....ohhho......",
+      ".....ohhho......", "......ohho......", "......oddo......", ".......oo......."
+    ],
+    "SPIDER_CHELICERA": [
+      "................", "....oo....oo....", "...orr....rro...", "..orRR....RRro..",
+      "..orR......Rro..", "..orR......Rro..", "..orr......rro..", "...oo......oo...",
+      "....o......o....", "....o......o....", "...oo......oo...", "...o........o...",
+      "..oo........oo..", "..o..........o..", ".oo..........oo.", "................"
+    ],
+    "SPIDER_SILK": [
+      "................", ".....oooooo.....", "....oddddddo....", "...odmmmmmmdo...",
+      "..odmssssmmdo...", "..odmswwwsmmdo..", "..odmswwwsmmdo..", "..odmswwwsmmdo..",
+      "..odmswwwsmmdo..", "..odmssssmmdo...", "...odmmmmmmdo...", "....oddddddo....",
+      ".....oooooo.....", "................", ".......oo.......", "................"
+    ],
+    "DEMON_HIDE": [
+      "................", "....oo......oo..", "...orr......rro.", "..orRR....RRRro.",
+      "..orRRRRRRRRRro.", ".orRRRRRRRRRRRro", ".orRRrrRRRRrrRro", ".orRrrrrrrrrRRro",
+      ".orRrrRRRRrrRRro", ".orRRRRRRRRRRRro", "..orRRRRRRRRRro.", "...orRRRRRRRro..",
+      "....orRRRRRro...", ".....orRRRro....", "......ooooo.....", "................"
+    ],
+    "NECROTIC_FRAGMENT": [
+      "................", ".......oo.......", "......oggo......", ".....ogGGgo.....",
+      "....ogGGGGgo....", "...ogGGGGGGgo...", "..ogGGGgGGGGgo..", "..ogGGGGGGGGgo..",
+      "...ogGGGGGGgo...", "....ogGGGGgo....", ".....ogGGgo.....", "......oggo......",
+      ".......oo.......", "......oooo......", "................", "................"
+    ],
+    "METAL_SCRAP": [
+      "................", "....oooooo......", "...odmmmmdo.....", "..odmssssmdo....",
+      "..odmssssmdo....", "...odmmmmdo.....", "....oooooo......", "......oo........",
+      ".....oddddo.....", "....odmssmdo....", "...odmssssmdo...", "...odmssssmdo...",
+      "....odmssmdo....", ".....oddddo.....", "................", "................"
+    ],
+    "GENERIC_REMAINS": [
+      "................", "....oo..........", "...ohho.........", "..ohss..........",
+      "..oddddo..oo....", "..odmmdd.ohho...", "..odddddohhho...", "...odddodddo....",
+      "....oddddddo....", ".....oddddo.....", "....oo....oo....", "...ohho...hho...",
+      "...odddo...ddo..", "....ooo....ooo..", "................", "................"
+    ],
+    "EXTRACT": [
+      "................", "......oooo......", ".....oddddo.....", ".....oddddo.....",
+      "....odmssmdo....", "....odmRRmdo....", "....odRrrRdo....", "....odRRRRdo....",
+      "....odmRRmdo....", "....oddddddo....", "....oddddddo....", ".....oddddo.....",
+      ".....ooooo......", "......oooo......", "................", "................"
+    ],
+    "QUINTESSENCE": [
+      "................", ".....oooooo.....", "....oddddddo....", "....odmssmdo....",
+      "...odmPQQmdo....", "...odPQQQQmdo...", "...odQQQQQmdo...", "...odmPQQmdo....",
+      "...odmQQQQmdo...", "....odmssmdo....", "....oddddddo....", ".....oddddo.....",
+      "......oooo......", ".......oo.......", "................", "................"
+    ],
+    "ALCHEMY_FLASK": [
+      "................", ".......oo.......", "......oddo......", "......oddo......",
+      ".....odddo......", "....odGGGdo.....", "...odGvvGdo.....", "...odGvVvGdo....",
+      "...odGvvGdo.....", "....odGGGdo.....", ".....odddo......", "......oooo......",
+      ".......oo.......", "................", "................", "................"
+    ],
+    "RAT_RARE": [
+      "................", "......oooo......", ".....odRRdo.....", "....odRQQRdo....",
+      "...odRQQQQRdo...", "..odRQQQQQQRdo..", "..odRQQQQQQRdo..", "..odRQQQQQQRdo..",
+      "...odRQQQQRdo...", "....odRQQRdo....", ".....odRRdo.....", "......oddo......",
+      ".......oo.......", "................", "................", "................"
+    ],
+    "GNOLL_RARE": [
+      "................", ".......oo.......", "......ovvo......", ".....ovVVvo.....",
+      "....ovVVVVvo....", "...ovVVVVVVvo...", "..ovVVVVVVVVvo..", ".ovVVVVVVVVVVvo.",
+      "..ovVVVVVVVVvo..", "...ovVVVVVVvo...", "....ovVVVVvo....", ".....ovVVvo.....",
+      "......ovvo......", ".......oo.......", "................", "................"
+    ],
+    "BONE_RARE": [
+      "................", ".......oo.......", "......ouuo......", ".....ouuuo......",
+      ".....ouuuuo.....", "....ouuuuuo.....", "....ouuuuuuo....", "...ouuuuuuuo....",
+      "....ouuuuuuo....", "....ouuuuuo.....", ".....ouuuuo.....", ".....ouuuo......",
+      "......ouuo......", ".......oo.......", "................", "................"
+    ],
+    "SPIDER_RARE": [
+      "................", "...oooo..oooo...", "..odQQo..oQQdo..", ".odQQQQooQQQQdo.",
+      "odQQQQQQQQQQQQdo", "odQQQQQQQQQQQQdo", ".odQQQQQQQQQQdo.", "..odQQQQQQQQdo..",
+      "...odQQQQQQdo...", "....odQQQQdo....", ".....odQQdo.....", "......oddo......",
+      ".......oo.......", "................", "................", "................"
+    ],
+    "DEMON_RARE": [
+      "................", ".....oooooo.....", "....odRRRRdo....", "...odRQQQQRdo...",
+      "..odRQQQQQQRdo..", ".odRQQQQQQQQRdo.", "odRQQQQQQQQQQRdo", ".odRQQQQQQQQRdo.",
+      "..odRQQQQQQRdo..", "...odRQQQQRdo...", "....odRRRRdo....", ".....oddddo.....",
+      "......oooo......", "................", "................", "................"
+    ],
+    "UNDEAD_RARE": [
+      "................", ".......oo.......", "......oggo......", ".....ogGGgo.....",
+      "....ogGPPGgo....", "...ogGPPPPGgo...", "..ogGPPPPPPGgo..", "..ogGPPPPPPGgo..",
+      "...ogGPPPPGgo...", "....ogGPPGgo....", ".....ogGGgo.....", "......oggo......",
+      ".......oo.......", "................", "................", "................"
+    ],
+    "CONSTRUCT_RARE": [
+      "................", "....oooooo......", "...odCCCCdo.....", "..odCwwwwCdo....",
+      "..odCwCCwCdo....", "..odCwwwwCdo....", "...odCCCCdo.....", "....oooooo......",
+      "......oo........", ".....odddo......", "....odCwwCdo....", "...odCwCCwCdo...",
+      "....odCwwCdo....", ".....odddo......", "................", "................"
+    ],
+    "ELEMENTAL_RARE": [
+      "................", ".......oo.......", "......ocCo......", ".....ocCCco.....",
+      "....ocCwwCco....", "...ocCwwwwCco...", "..ocCwwwwwwCco..", "...ocCwwwwCco...",
+      "....ocCwwCco....", ".....ocCCco.....", "......ocCo......", ".......oo.......",
+      "................", "................", "................", "................"
+    ],
+    "ELEMENTAL_FRAGMENT": [
+      "................", "......oooo......", ".....odccdo.....", "....odcCCcdo....",
+      "...odcCwwCcdo...", "..odcCwwwwCcdo..", "..odcCwwwwCcdo..", "..odcCwwwwCcdo..",
+      "...odcCwwCcdo...", "....odcCCcdo....", ".....odccdo.....", "......oddo......",
+      ".......oo.......", "................", "................", "................"
+    ],
+    "COUNTER": [
+      "................", ".......oo.......", "......oddo......", "......oddo......",
+      ".....odRRdo.....", "....odRQQRdo....", "....odQQQQdo....", "....odRQQRdo....",
+      "....odRRRRdo....", ".....odddo......", ".....odddo......", "......oooo......",
+      ".......oo.......", "................", "................", "................"
+    ],
+    "COUNTER_ENHANCED": [
+      "................", "......oooo......", ".....oddddo.....", "....odPQQPdo....",
+      "...odPQQQQPdo...", "..odPQQQQQQPdo..", "..odPQQQQQQPdo..", "..odPQQQQQQPdo..",
+      "...odPQQQQPdo...", "....odPQQPdo....", ".....oddddo.....", "......oooo......",
+      ".......oo.......", "................", "................", "................"
+    ]
+  }
+}

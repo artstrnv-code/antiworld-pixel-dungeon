@@ -18,7 +18,7 @@ public class ForgeBossLevel extends ForgeLevel {
  public int center(){return width()/2+height()/2*width();}
  public int radius(){return ForgeRules.radius(width());}
  public boolean inFurnace(int p){return ForgeRules.hole(p%width(),p/width(),width());}
- @Override protected boolean build(){feeling=Feeling.NONE;setSize(ForgeRules.BOSS_W,ForgeRules.BOSS_W);Painter.fill(this,2,2,width()-4,height()-4,Terrain.EMPTY);for(int p=0;p<length();p++){int x=p%width(),y=p/width();if(ForgeRules.hole(x,y,width())&&!ForgeRules.island(x,y,width())&&!ForgeRules.bridge(x,y,width()))map[p]=Terrain.CHASM;}decorateForge();stairs(width()/2+(height()-6)*width(),width()/2+5*width());return true;}
+ @Override protected boolean build(){feeling=Feeling.NONE;setSize(ForgeRules.BOSS_W,ForgeRules.BOSS_W);for(int p=0;p<length();p++)switch(ForgeRules.arenaPart(p%width(),p/width(),width())){case WALL:map[p]=Terrain.WALL;break;case FLOOR:map[p]=Terrain.EMPTY;break;case FURNACE:map[p]=Terrain.CHASM;break;}decorateForge();stairs(width()/2+(height()-6)*width(),width()/2+5*width());return true;}
  @Override protected void createMobs(){if(RouteGame.context().event("boss."+ForgeContent.BOSS)){if(!dreamOpened&&mobs.stream().noneMatch(m->m instanceof ForgeMobs.Core)){ForgeMobs.Core c=new ForgeMobs.Core();c.pos=center();mobs.add(c);}return;}if(mobs.stream().noneMatch(m->m instanceof IndorBoss)){IndorBoss b=new IndorBoss();b.pos=center();mobs.add(b);}}
  @Override protected void createItems(){}
  @Override public Mob createMob(){return null;} @Override public int mobLimit(){return 0;} @Override public Actor addRespawner(){return null;}

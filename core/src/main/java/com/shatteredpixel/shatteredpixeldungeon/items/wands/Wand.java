@@ -105,6 +105,7 @@ public abstract class Wand extends Item {
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
+        if(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.canBind(hero,this))actions.add("APD_BIND_WAND");
 		if ((this instanceof com.shatteredpixel.shatteredpixeldungeon.items.dinosaur.FocusedFireWand||(!com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.robot(hero)&&!com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.isMage(hero)))&&(curCharges > 0 || !curChargeKnown)) {
 			actions.add( AC_ZAP );
 		}
@@ -113,7 +114,11 @@ public abstract class Wand extends Item {
 	}
 	
 	@Override
-	public void execute( Hero hero, String action ) {
+	public String actionName(String action,Hero hero){return "APD_BIND_WAND".equals(action)?Messages.get(com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.class,"bind"):super.actionName(action,hero);}
+
+    @Override
+    public void execute( Hero hero, String action ) {
+        if("APD_BIND_WAND".equals(action)){com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.bind(hero,this);return;}
         if(!(this instanceof com.shatteredpixel.shatteredpixeldungeon.items.dinosaur.FocusedFireWand)&&(com.shatteredpixel.shatteredpixeldungeon.actors.hero.MechanicalHunterAPI.robot(hero)||com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedMageAPI.isMage(hero))&&AC_ZAP.equals(action))return;
 
 		super.execute( hero, action );
@@ -463,7 +468,32 @@ public abstract class Wand extends Item {
 		particle.radiateXY(0.5f);
 	}
 
-	public void wandUsed() {
+	public void archaeologyReplay(Hero hero,int cell){
+		if(cell==hero.pos)return;
+		final Hero oldUser=curUser;
+		final Item oldItem=curItem;
+		curUser=hero;
+		curItem=this;
+		try{
+			Ballistica bolt=new Ballistica(hero.pos,cell,collisionProperties(cell));
+			if(bolt.collisionPos!=hero.pos){
+				// Some cone wands normally initialize their working area in fx().
+				// Archaeology is synchronous and skips that animation, so give those
+				// wands an explicit preparation hook before calling onZap().
+				archaeologyPrepare(bolt);
+				onZap(bolt);
+			}
+		}finally{
+			curUser=oldUser;
+			curItem=oldItem;
+		}
+    }
+
+	/** Hook for wands whose onZap() consumes state normally created by fx(). */
+	protected void archaeologyPrepare(Ballistica bolt){ }
+
+    public void wandUsed() {
+        if(!cursed)com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record(curUser,this,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.WAND);
 		if (!isIdentified()) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );
 			availableUsesToID -= uses;

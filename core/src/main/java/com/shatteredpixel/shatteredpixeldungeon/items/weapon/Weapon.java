@@ -154,6 +154,7 @@ abstract public class Weapon extends KindOfWeapon {
 				if (enchantment != null &&
 						(((Hero) attacker).subClass == HeroSubClass.PALADIN || hasCurseEnchant())){
 					damage = enchantment.proc(this, attacker, defender, damage);
+                    if(attacker instanceof Hero)com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.enchantment((Hero)attacker,this,enchantment);
 				}
 				if (defender.isAlive() && trinityEnchant != null){
 					damage = trinityEnchant.proc(this, attacker, defender, damage);
@@ -166,6 +167,7 @@ abstract public class Weapon extends KindOfWeapon {
 			} else {
 				if (enchantment != null) {
 					damage = enchantment.proc(this, attacker, defender, damage);
+                    if(attacker instanceof Hero)com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.enchantment((Hero)attacker,this,enchantment);
 				}
 
 				if (defender.isAlive() && trinityEnchant != null){

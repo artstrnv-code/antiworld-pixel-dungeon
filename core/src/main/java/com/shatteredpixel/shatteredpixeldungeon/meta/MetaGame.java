@@ -90,7 +90,7 @@ public final class MetaGame {
     }
     private static void reconcileMarkUnlocks() {
         for (Map.Entry<String,String> rule : markUnlocks.entrySet()) {
-            for (HeroClass hero : HeroClass.values()) {
+            for (HeroClass hero : HeroClass.publicHeroes()) {
                 if (markUnlockHeroes.containsKey(rule.getKey()) && markUnlockHeroes.get(rule.getKey()) != hero) continue;
                 if (profile.mark(hero.name(), rule.getValue()) != MetaProgress.Mark.NONE) {
                     dirty |= profile.grant(rule.getKey()); break;
@@ -106,7 +106,9 @@ public final class MetaGame {
     public static synchronized MetaProgress.Mark mark(HeroClass hero, String id) {
         return load() ? profile.mark(hero.name(), id) : MetaProgress.Mark.NONE;
     }
+    public static synchronized boolean isEarnedUnlock(String id){return load()&&profile.isUnlocked(id);}
     public static synchronized boolean isUnlocked(String id) {
+        if(com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.UNLOCK.equals(id))return isEarnedUnlock(id);
         if (com.shatteredpixel.shatteredpixeldungeon.debug.DevToolsAPI.unlockAll() && unlockIds().contains(id)) return true;
         Badges.Badge badge = nativeUnlocks.get(id);
         if (badge != null) return Badges.allUnlocked().contains(badge);
@@ -124,7 +126,7 @@ public final class MetaGame {
         return count;
     }
     public static synchronized boolean gameCompleted() {
-        return hardAvailable() && load() && completion(HeroClass.values()).allHard()
+        return hardAvailable() && load() && completion(HeroClass.publicHeroes()).allHard()
                 && unlockedCount() == unlockIds().size();
     }
     public static synchronized boolean available() { return load(); }
@@ -148,7 +150,7 @@ public final class MetaGame {
             if(gnomeWins>=5)dirty|=profile.grant(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.KNOWLEDGE);
             if(Dungeon.hero.subClass==com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.NONE)dirty|=profile.grant(com.shatteredpixel.shatteredpixeldungeon.content.GnomeContent.CHAOS);
         }
-        for(String unlocked: profile.exportUnlocks()) if(!before.contains(unlocked)) notices.add(unlocked);
+        for(String unlocked: profile.exportUnlocks()) if(!before.contains(unlocked)&&!com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.UNLOCK.equals(unlocked)) notices.add(unlocked);
         flush();
     }
     public static synchronized void onBadge(Badges.Badge badge) { event("badge." + badge.name()); }
@@ -176,7 +178,7 @@ public final class MetaGame {
                 hardBossWins.clear(); if(data.contains("hard_boss_wins"))hardBossWins.addAll(Arrays.asList(data.getStringArray("hard_boss_wins")));
                 if(!data.contains("dwarf_wins")){
                     // Old profiles cannot reconstruct repeated wins; only proven distinct hero marks.
-                    for(HeroClass h:HeroClass.values())if(profile.mark(h.name(),"dwarf_king")!=MetaProgress.Mark.NONE)dwarfWins++;
+                    for(HeroClass h:HeroClass.publicHeroes())if(profile.mark(h.name(),"dwarf_king")!=MetaProgress.Mark.NONE)dwarfWins++;
                     if(dwarfWins>0)dirty=true;
                 }
                 dirty |= BossMilestones.applyDwarfRewards(profile,dwarfWins);

@@ -58,7 +58,8 @@ public class WndHeroInfo extends WndTabbed {
 
 		Image tabIcon;
 		switch (cl){
-			case TAINTED_CLERIC: tabIcon=new ItemSprite(ItemSpriteSheet.ANARCHIST_BOOK);break;
+			case ARCHAEOLOGIST: tabIcon=Icons.get(cl);break;
+            case TAINTED_CLERIC: tabIcon=new ItemSprite(ItemSpriteSheet.ANARCHIST_BOOK);break;
             case TAINTED_DUELIST: tabIcon=new ItemSprite(ItemSpriteSheet.SOLDERING_IRON);break;
             case TAINTED_HUNTRESS: tabIcon=new ItemSprite(ItemSpriteSheet.SPORE_BAG);break;
             case TAINTED_ROGUE: tabIcon=new ItemSprite(ItemSpriteSheet.POUND_FLESH);break;
@@ -179,6 +180,7 @@ public class WndHeroInfo extends WndTabbed {
 			}
 
 			switch (cls){
+                case ARCHAEOLOGIST: icons=new Image[]{Icons.get(cls)};break;
 				case TAINTED_CLERIC: icons=new Image[]{new ItemSprite(ItemSpriteSheet.ANARCHIST_BOOK),new ItemSprite(ItemSpriteSheet.CROSS),new ItemSprite(ItemSpriteSheet.HERETIC_KNIFE)};break;
                 case TAINTED_DUELIST: icons=new Image[]{new ItemSprite(ItemSpriteSheet.SOLDERING_IRON),new ItemSprite(ItemSpriteSheet.ROBOT_METAL),new ItemSprite(ItemSpriteSheet.ROBOT_GEARS)};break;
                 case TAINTED_HUNTRESS: icons=new Image[]{new ItemSprite(ItemSpriteSheet.SPORE_BAG),new ItemSprite(ItemSpriteSheet.LIGHT_GLOVE),new ItemSprite(ItemSpriteSheet.FUNGAL_GROWTHS)};break;

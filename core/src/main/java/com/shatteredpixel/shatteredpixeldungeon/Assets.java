@@ -272,6 +272,15 @@ public class Assets {
 		public static final String DUELIST  = "splashes/duelist.jpg";
 		public static final String CLERIC   = "splashes/cleric.jpg";
 
+		// Tainted hero portraits use the same 800x450 composition as the
+		// regular splash art, with a deterministic palette transformation.
+		public static final String TAINTED_WARRIOR  = "splashes/tainted_warrior.png";
+		public static final String TAINTED_MAGE     = "splashes/tainted_mage.png";
+		public static final String TAINTED_ROGUE    = "splashes/tainted_rogue.png";
+		public static final String TAINTED_HUNTRESS = "splashes/tainted_huntress.png";
+		public static final String TAINTED_DUELIST  = "splashes/tainted_duelist.png";
+		public static final String TAINTED_CLERIC   = "splashes/tainted_cleric.png";
+
 		public static final String SEWERS   = "splashes/sewers.jpg";
 		public static final String PRISON   = "splashes/prison.jpg";
 		public static final String CAVES    = "splashes/caves.jpg";
@@ -283,6 +292,8 @@ public class Assets {
 			public static final String BACK_CLUSTERS = "splashes/title/back_clusters.png";
 			public static final String MID_MIXED     = "splashes/title/mid_mixed.png";
 			public static final String FRONT_SMALL   = "splashes/title/front_small.png";
+			/** APD-specific floating dungeon fragments, built from environment tiles. */
+			public static final String APD_FRAGMENTS = "splashes/title/apd_fragments.png";
 		}
 	}
 

@@ -75,6 +75,15 @@ public class PotionOfDragonsBreath extends ExoticPotion {
 		GameScene.selectCell(targeter);
 	}
 	
+    @Override public void archaeologyReplay(Hero hero,int cell){
+        if(cell==hero.pos)return;
+        Ballistica bolt=new Ballistica(hero.pos,cell,Ballistica.WONT_STOP);
+        ConeAOE cone=new ConeAOE(bolt,6,60,Ballistica.STOP_SOLID|Ballistica.STOP_TARGET|Ballistica.IGNORE_SOFT_SOLID);
+        for(int c:cone.cells){if(c==hero.pos)continue;if(Dungeon.level.map[c]==Terrain.DOOR){Level.set(c,Terrain.OPEN_DOOR);GameScene.updateMap(c);}
+            if(!Dungeon.level.adjacent(hero.pos,c)||Dungeon.level.flamable[c])GameScene.add(Blob.seed(c,5,Fire.class));
+            Char ch=Actor.findChar(c);if(ch!=null){Buff.affect(ch,Burning.class).reignite(ch);Buff.prolong(ch,Cripple.class,5f);}
+        }
+    }
 	private CellSelector.Listener targeter = new CellSelector.Listener() {
 
 		private boolean showingWindow = false;
@@ -123,6 +132,7 @@ public class PotionOfDragonsBreath extends ExoticPotion {
 					curItem.detach(curUser.belongings.backpack);
 				}
 				potionAlreadyUsed = true;
+                com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record(curUser,PotionOfDragonsBreath.this,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.DRINK);
 				identifiedByUse = false;
 				curUser.busy();
 				Sample.INSTANCE.play( Assets.Sounds.DRINK );

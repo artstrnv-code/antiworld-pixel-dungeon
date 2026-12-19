@@ -94,6 +94,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle;
+import com.shatteredpixel.shatteredpixeldungeon.robots.RobotMob;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
@@ -280,6 +281,7 @@ public abstract class Mob extends Char {
 		
 		super.act();
 		
+		com.shatteredpixel.shatteredpixeldungeon.robots.MachineDiagnostics.tick(this);
 		boolean justAlerted = alerted;
 		alerted = false;
 		
@@ -1071,6 +1073,9 @@ public abstract class Mob extends Char {
 	
 	@Override
 	public void die( Object cause ) {
+        com.shatteredpixel.shatteredpixeldungeon.robots.MachineDiagnostics.death(this);
+        // Every hostile mob leaves one family material for the run-local alchemy system.
+        com.shatteredpixel.shatteredpixeldungeon.content.EnemyAlchemyAPI.dropFor(this);
         communityKill=cause instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.CommunityMember;
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.joeDeath(this,cause);
         
@@ -1808,6 +1813,14 @@ public abstract class Mob extends Char {
 	public static void holdAllies( Level level, int holdFromPos ){
 		heldAllies.clear();
 		for (Mob mob : level.mobs.toArray( new Mob[0] )) {
+			// Player-built robots travel with the hero even when they are far away.
+			if (mob instanceof RobotMob) {
+				if (mob.isAlive() && mob.alignment == Alignment.ALLY) {
+					level.mobs.remove(mob);
+					heldAllies.add(mob);
+				}
+				continue;
+			}
 			if(mob instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ForgetMeNot.ChainSkeleton){mob.die(null);continue;}
             //preserve directable allies or empowered intelligent allies no matter where they are
 			if (mob instanceof LoyalDisciple || mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.MiniCanAlly || mob instanceof FungalMob.Gnoll || mob instanceof DirectableAlly
@@ -1886,7 +1899,11 @@ public abstract class Mob extends Char {
 				}
 
 				level.mobs.add(ally);
-				ally.state = ally.WANDERING;
+				if (ally instanceof RobotMob) {
+					((RobotMob) ally).onFloorArrival();
+				} else {
+					ally.state = ally.WANDERING;
+				}
 				
 				if (!candidatePositions.isEmpty()){
 					ally.pos = candidatePositions.remove(0);
@@ -1903,6 +1920,22 @@ public abstract class Mob extends Char {
 			}
 		}
 		heldAllies.clear();
+	}
+
+	/**
+	 * Used by transitions that intentionally leave ordinary followers behind,
+	 * such as the city quest branch. Robots are player-owned and still follow.
+	 */
+	public static void holdRobotsOnly(Level level) {
+		heldAllies.clear();
+		for (Mob mob : level.mobs.toArray(new Mob[0])) {
+			if (mob instanceof RobotMob
+					&& mob.isAlive()
+					&& mob.alignment == Alignment.ALLY) {
+				level.mobs.remove(mob);
+				heldAllies.add(mob);
+			}
+		}
 	}
 	
 	public static void clearHeldAllies(){

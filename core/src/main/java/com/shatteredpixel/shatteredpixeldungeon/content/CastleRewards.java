@@ -13,7 +13,7 @@ public final class CastleRewards {
  private static final HeroClass[] HEROES={HeroClass.DUELIST,HeroClass.HUNTRESS,HeroClass.ROGUE,HeroClass.MAGE,HeroClass.WARRIOR,HeroClass.CLERIC};
  private static final HeroClass[] TAINTED={HeroClass.TAINTED_WARRIOR,HeroClass.TAINTED_MAGE,HeroClass.TAINTED_ROGUE,HeroClass.TAINTED_HUNTRESS,HeroClass.TAINTED_DUELIST,HeroClass.TAINTED_CLERIC};
  private static final Class<? extends TarotCard>[] CARDS=new Class[]{TarotCard.WheelOfFortune.class,TarotCard.ReversedWheelOfFortune.class,TarotCard.Devil.class,TarotCard.ReversedDevil.class,TarotCard.Moon.class,TarotCard.ReversedMoon.class};
- public static String id(Class<?> c){return "item."+(TarotCard.class.isAssignableFrom(c)?"tarot_":"")+c.getSimpleName().toLowerCase(java.util.Locale.ROOT);}
+ public static String id(Class<?> c){return "item."+(TarotCard.class.isAssignableFrom(c)?"tarot_":"")+RewardClassId.leaf(c);}
  private static void unlock(String id,HeroClass hero){MetaGame.registerUnlock(MetaProgress.Unlock.forHeroEvent(id,"boss.walking_castle",hero.name()));MetaGame.registerHeroMarkUnlock(id,"walking_castle",hero);}
  public static boolean available(Class<?> c){for(Class<?> r:RINGS)if(c==r)return CommanderRewards.opened(id(c));return true;}
  public static void register(){MetaGame.registerMark("walking_castle","boss.walking_castle");

@@ -195,7 +195,7 @@ public class HeroSelectScene extends PixelScene {
 		infoButton.setSize(20, 21);
 		add(infoButton);
 
-		for (HeroClass cl : HeroClass.values()){
+		for (HeroClass cl : HeroClass.publicHeroes()){
 			HeroBtn button = new HeroBtn(cl);
 			add(button);
 			heroBtns.add(button);
@@ -407,7 +407,8 @@ public class HeroSelectScene extends PixelScene {
 		add(fadeResetter);
 		resetFade();
 
-		if (GamesInProgress.selectedClass != null){
+		if (GamesInProgress.selectedClass == HeroClass.ARCHAEOLOGIST) GamesInProgress.selectedClass=null;
+        if (GamesInProgress.selectedClass != null){
 			setSelectedHero(GamesInProgress.selectedClass);
 		}
 
@@ -581,6 +582,23 @@ public class HeroSelectScene extends PixelScene {
 		updateFade();
 	}
 
+	/**
+	 * Returns the common 32x32 portrait for a tainted hero.
+	 *
+	 * The regular hero buttons can use a frame from the character spritesheet,
+	 * but that frame is too small and inconsistent for the tainted roster.  The
+	 * dedicated assets are all built from the existing pixel art matrices.
+	 */
+	private static String taintedPortraitAsset(HeroClass heroClass) {
+		if (heroClass == HeroClass.TAINTED_WARRIOR) return "splashes/tainted_warrior_portrait.png";
+		if (heroClass == HeroClass.TAINTED_MAGE) return "splashes/tainted_mage_portrait.png";
+		if (heroClass == HeroClass.TAINTED_ROGUE) return "splashes/tainted_rogue_portrait.png";
+		if (heroClass == HeroClass.TAINTED_HUNTRESS) return "splashes/tainted_huntress_portrait.png";
+		if (heroClass == HeroClass.TAINTED_DUELIST) return "splashes/tainted_duelist_portrait.png";
+		if (heroClass == HeroClass.TAINTED_CLERIC) return "splashes/tainted_cleric_portrait.png";
+		return null;
+	}
+
 	@Override
 	protected void onBackPressed() {
 		if (btnExit.active){
@@ -602,8 +620,13 @@ public class HeroSelectScene extends PixelScene {
 
 			this.cl = cl;
 
-			icon(cl==HeroClass.TAINTED_MAGE?new Image("splashes/tainted_mage_portrait.png",0,0,32,32):cl==HeroClass.TAINTED_WARRIOR?new Image("splashes/tainted_warrior_portrait.png",0,0,32,32):new Image(cl.spritesheet(), 0, 90, 12, 15));
-            if(cl==HeroClass.TAINTED_WARRIOR||cl==HeroClass.TAINTED_MAGE)icon.scale.set(.5f);
+			String taintedPortrait = taintedPortraitAsset(cl);
+			if (taintedPortrait != null) {
+				icon(new Image(taintedPortrait, 0, 0, 32, 32));
+				icon.scale.set(.5f);
+			} else {
+				icon(new Image(cl.spritesheet(), 0, 90, 12, 15));
+			}
 
 		}
 
@@ -860,7 +883,7 @@ public class HeroSelectScene extends PixelScene {
             
 
 			int unlockedCount = 0;
-			for (HeroClass cls : HeroClass.values()){
+			for (HeroClass cls : HeroClass.publicHeroes()){
 				if (cls.isUnlocked()) unlockedCount++;
 			}
 
@@ -875,7 +898,7 @@ public class HeroSelectScene extends PixelScene {
 
 							HeroClass randomCls;
 							do {
-								randomCls = Random.oneOf(HeroClass.values());
+								randomCls = Random.oneOf(HeroClass.publicHeroes());
 							} while (!randomCls.isUnlocked());
 							setSelectedHero(randomCls);
 							GamesInProgress.randomizedClass = true;
@@ -975,7 +998,7 @@ public class HeroSelectScene extends PixelScene {
 						if (chkHero.checked()){
 							HeroClass randomCls;
 							do {
-								randomCls = Random.oneOf(HeroClass.values());
+								randomCls = Random.oneOf(HeroClass.publicHeroes());
 							} while (!randomCls.isUnlocked());
 							setSelectedHero(randomCls);
 							GamesInProgress.randomizedClass = true;

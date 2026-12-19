@@ -28,6 +28,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
+import com.shatteredpixel.shatteredpixeldungeon.robots.RobotMob;
+import com.shatteredpixel.shatteredpixeldungeon.robots.RobotTerminalAction;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.watabou.input.ControllerHandler;
 import com.watabou.input.GameAction;
@@ -39,6 +41,7 @@ import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.ScrollArea;
 import com.watabou.utils.GameMath;
+import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.Point;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Signal;
@@ -79,6 +82,7 @@ public class CellSelector extends ScrollArea {
 	@Override
 	protected void onClick( PointerEvent event ) {
 		if (dragging) {
+            robotTaps.reset();
             resetHazardTaps();
 			dragging = false;
 			
@@ -93,7 +97,7 @@ public class CellSelector extends ScrollArea {
 			if (com.shatteredpixel.shatteredpixeldungeon.content.GiantHeroAPI.size(Dungeon.hero,Dungeon.level)==1 && Dungeon.hero.sprite != null && Dungeon.hero.sprite.overlapsPoint( p.x, p.y )){
 				PointF c = DungeonTilemap.tileCenterToWorld(Dungeon.hero.pos);
 				if (Math.abs(p.x - c.x) <= 12 && Math.abs(p.y - c.y) <= 12) {
-					selectPointer(Dungeon.hero.pos, event.button);
+					selectPointer(Dungeon.hero.pos, event);
 					return;
 				}
 			}
@@ -103,7 +107,7 @@ public class CellSelector extends ScrollArea {
 				if (mob.sprite != null && mob.sprite.overlapsPoint( p.x, p.y )){
 					PointF c = DungeonTilemap.tileCenterToWorld(mob.pos);
 					if (Math.abs(p.x - c.x) <= 12 && Math.abs(p.y - c.y) <= 12) {
-						selectPointer(mob.pos, event.button);
+						selectPointer(mob.pos, event);
 						return;
 					}
 				}
@@ -114,7 +118,7 @@ public class CellSelector extends ScrollArea {
 				if (heap.sprite != null && heap.sprite.overlapsPoint( p.x, p.y)){
 					PointF c = DungeonTilemap.tileCenterToWorld(heap.pos);
 					if (Math.abs(p.x - c.x) <= 12 && Math.abs(p.y - c.y) <= 12) {
-						selectPointer(heap.pos, event.button);
+						selectPointer(heap.pos, event);
 						return;
 					}
 				}
@@ -123,7 +127,7 @@ public class CellSelector extends ScrollArea {
 			selectPointer( ((DungeonTilemap)target).screenToTile(
 				(int) event.current.x,
 				(int) event.current.y,
-					true ), event.button );
+					true ), event );
 		}
 	}
 
@@ -151,6 +155,7 @@ public class CellSelector extends ScrollArea {
 	}
 	
     private final HazardTapTracker hazardTaps = new HazardTapTracker();
+    private final RobotTapTracker robotTaps = new RobotTapTracker();
     private int pendingHazardCell = -1;
     private long pendingHazardTime;
     private int pendingHazardStart;
@@ -167,7 +172,32 @@ public class CellSelector extends ScrollArea {
                 && com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed();
     }
 
-    private void selectPointer(int cell, int button) {
+    private boolean robotTouchAllowed() {
+        return DeviceCompat.isAndroid()
+                && listener == GameScene.defaultCellListener
+                && enabled
+                && Dungeon.hero != null
+                && Dungeon.hero.ready
+                && !GameScene.interfaceBlockingHero()
+                && com.shatteredpixel.shatteredpixeldungeon.jdollar.ProgrammingChallenge.manualAllowed();
+    }
+
+    private void selectPointer(int cell, PointerEvent event) {
+        int button = event.button;
+        if (robotTouchAllowed()
+                && event.id != ControllerHandler.CONTROLLER_POINTER_ID
+                && (button == PointerEvent.LEFT || button == PointerEvent.NONE)) {
+            RobotMob robot = RobotTerminalAction.visibleAt(cell);
+            if (robot != null) {
+                hazardTaps.reset();
+                pendingHazardCell = -1;
+                if (robotTaps.tap(robot, cell, Dungeon.hero.pos, System.nanoTime())) {
+                    dispatchSelection(cell, PointerEvent.RIGHT, false);
+                }
+                return;
+            }
+            robotTaps.reset();
+        }
         if ((button != PointerEvent.LEFT && button != PointerEvent.NONE)
                 || cell < 0 || cell >= Dungeon.level.length() || !hazardInputAllowed()) {
             select(cell, button);
@@ -206,8 +236,24 @@ public class CellSelector extends ScrollArea {
         }
     }
 
+    private void processPendingRobotTap() {
+        if (!robotTaps.pending()) return;
+        if (!robotTouchAllowed()) {
+            robotTaps.reset();
+            return;
+        }
+        int cell = robotTaps.poll(
+                RobotTerminalAction.visibleAt(robotTaps.cell()),
+                Dungeon.hero.pos,
+                System.nanoTime());
+        if (cell != -1) {
+            dispatchSelection(cell, PointerEvent.LEFT, false);
+        }
+    }
+
 	public void select( int cell, int button ) {
         // Programmatic selectors, inventory targeting and controller input never arm a double tap.
+        robotTaps.reset();
         resetHazardTaps();
         dispatchSelection(cell, button, false);
     }
@@ -300,6 +346,7 @@ public class CellSelector extends ScrollArea {
 		
 			if (!dragging && PointF.distance( event.current, event.start ) > dragThreshold) {
 				
+                robotTaps.reset();
                 resetHazardTaps();
 				dragging = true;
 				lastPos.set( event.current );
@@ -421,6 +468,7 @@ public class CellSelector extends ScrollArea {
 	@Override
 	public void update() {
 		super.update();
+        processPendingRobotTap();
         processPendingHazardTap();
         if (!hazardInputAllowed()) resetHazardTaps();
 
@@ -553,6 +601,7 @@ public class CellSelector extends ScrollArea {
 	}
 	
 	public void cancel() {
+        robotTaps.reset();
         resetHazardTaps();
 		
 		if (listener != null) {
@@ -564,6 +613,7 @@ public class CellSelector extends ScrollArea {
 
 	@Override
 	public void reset() {
+        robotTaps.reset();
 		super.reset();
 		another = null;
 		if (pinching){
@@ -581,6 +631,7 @@ public class CellSelector extends ScrollArea {
 	
 	@Override
 	public void destroy() {
+        robotTaps.reset();
 		super.destroy();
 		KeyEvent.removeKeyListener( keyListener );
 	}

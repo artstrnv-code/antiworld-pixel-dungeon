@@ -929,6 +929,53 @@ public class ItemSpriteSheet {
     static {for(int i=0;i<13;i++)assignItemRect(MINER_REWARD_BASE+i,16,16);}
     public static final int FUTHARK_BASE=1040;
     static {for(int i=0;i<24;i++)assignItemRect(FUTHARK_BASE+i,16,16);}
+    // The authored 16×16 matrices occupy the first 8, 8 and 3 cells of
+    // these rows. The global atlas has 16 columns, so the IDs have gaps.
+    public static final int ROBOT_PART_BASE        = xy(1, 70);
+    public static final int ROBOT_PART_BODY        = ROBOT_PART_BASE;
+    public static final int ROBOT_PART_WALK        = xy(2, 70);
+    public static final int ROBOT_PART_JUMP        = xy(3, 70);
+    public static final int ROBOT_PART_SWIM        = xy(4, 70);
+    public static final int ROBOT_PART_FLY         = xy(5, 70);
+    public static final int ROBOT_PART_BATTERY     = xy(6, 70);
+    public static final int ROBOT_PART_MANIPULATOR = xy(7, 70);
+    public static final int ROBOT_PART_ELECTRODE   = xy(8, 70);
+
+    public static final int ROBOT_PART_LASER       = xy(1, 71);
+    public static final int ROBOT_PART_MACHINEGUN  = xy(2, 71);
+    public static final int ROBOT_PART_FLAMETHROWER = xy(3, 71);
+    public static final int ROBOT_PART_MORTAR      = xy(4, 71);
+    public static final int ROBOT_PART_FREEZER     = xy(5, 71);
+    public static final int ROBOT_PART_ARMOR       = xy(6, 71);
+    public static final int ROBOT_PART_HULL        = xy(7, 71);
+    public static final int ROBOT_PART_REPAIR      = xy(8, 71);
+
+    public static final int ROBOT_PART_RADAR       = xy(1, 72);
+    public static final int ROBOT_PART_SHIELD      = xy(2, 72);
+    public static final int ROBOT_PART_ACCELERATOR = xy(3, 72);
+
+    static {
+        for (int i = ROBOT_PART_BODY; i <= ROBOT_PART_ELECTRODE; i++) assignItemRect(i, SIZE, SIZE);
+        for (int i = ROBOT_PART_LASER; i <= ROBOT_PART_REPAIR; i++) assignItemRect(i, SIZE, SIZE);
+        for (int i = ROBOT_PART_RADAR; i <= ROBOT_PART_ACCELERATOR; i++) assignItemRect(i, SIZE, SIZE);
+    }
+
+    // HF06 enemy-alchemy sprites. The source sheet is kept in docs/art and
+    // these cells are part of the regular 16x16 item atlas used at runtime.
+    public static final int ENEMY_RAT_PELT=xy(1,120), ENEMY_GNOLL_FUR=xy(2,120), ENEMY_BONE_SHARD=xy(3,120), ENEMY_SPIDER_CHELICERA=xy(4,120);
+    public static final int ENEMY_SPIDER_SILK=xy(1,121), ENEMY_DEMON_HIDE=xy(2,121), ENEMY_NECROTIC_FRAGMENT=xy(3,121), ENEMY_METAL_SCRAP=xy(4,121);
+    public static final int ENEMY_GENERIC_REMAINS=xy(1,122), ENEMY_EXTRACT=xy(2,122), ENEMY_QUINTESSENCE=xy(3,122), ENEMY_ALCHEMY_FLASK=xy(4,122);
+    public static final int ENEMY_RAT_RARE=xy(1,123), ENEMY_GNOLL_RARE=xy(2,123), ENEMY_BONE_RARE=xy(3,123), ENEMY_SPIDER_RARE=xy(4,123);
+    public static final int ENEMY_DEMON_RARE=xy(5,123), ENEMY_UNDEAD_RARE=xy(6,123), ENEMY_CONSTRUCT_RARE=xy(7,123), ENEMY_ELEMENTAL_RARE=xy(8,123);
+    public static final int ENEMY_ELEMENTAL_FRAGMENT=xy(1,124), ENEMY_COUNTER=xy(2,124), ENEMY_COUNTER_ENHANCED=xy(3,124);
+    static {
+        for (int i=ENEMY_RAT_PELT; i<=ENEMY_SPIDER_CHELICERA; i++) assignItemRect(i, SIZE, SIZE);
+        for (int i=ENEMY_SPIDER_SILK; i<=ENEMY_METAL_SCRAP; i++) assignItemRect(i, SIZE, SIZE);
+        for (int i=ENEMY_GENERIC_REMAINS; i<=ENEMY_ALCHEMY_FLASK; i++) assignItemRect(i, SIZE, SIZE);
+        for (int i=ENEMY_RAT_RARE; i<=ENEMY_ELEMENTAL_RARE; i++) assignItemRect(i, SIZE, SIZE);
+        for (int i=ENEMY_ELEMENTAL_FRAGMENT; i<=ENEMY_COUNTER_ENHANCED; i++) assignItemRect(i, SIZE, SIZE);
+    }
+
     public static final int V7_RING_BASE=981, V7_TAROT_BASE=960;
     static {for(int i=0;i<6;i++){assignItemRect(V7_RING_BASE+i,16,16);assignItemRect(V7_TAROT_BASE+i,16,16);}}
     public static final int TAROT_BASE=992;
@@ -938,6 +985,10 @@ public class ItemSpriteSheet {
     static {for(int i=WORLD_SURFBOARD;i<=WORLD_TELEPORT_WAND;i++)assignItemRect(i,16,16);}
     public static final int WORLD_SUN_PENDANT=1019,WORLD_LIMERICK=1020,WORLD_PLASTIC_MAGNET=1021;
     static {for(int i=WORLD_SUN_PENDANT;i<=WORLD_PLASTIC_MAGNET;i++)assignItemRect(i,16,16);}
+    /** 18 authored 16x16 matrices for the second Tarot reward pack. */
+    public static final int TAROT_EXTRA_BASE=xy(1,126);
+    public static int extraTarot(int i){return TAROT_EXTRA_BASE+i;}
+    static {for(int i=0;i<18;i++)assignItemRect(extraTarot(i),16,16);}
     public static final int SAUCER_COSMO_SEED=1008, SAUCER_LIGHT_SEED=1009;
     static {assignItemRect(SAUCER_COSMO_SEED,16,16);assignItemRect(SAUCER_LIGHT_SEED,16,16);}
     public static class Icons {

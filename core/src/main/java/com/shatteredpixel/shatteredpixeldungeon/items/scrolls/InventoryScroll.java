@@ -93,6 +93,13 @@ public abstract class InventoryScroll extends Scroll {
 	}
 	
 	protected abstract void onItemSelected( Item item );
+
+    public void archaeologySelect(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero){
+        Item item=com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.randomItem(hero,this::usableOnItem);
+        if(item==null)return;
+        if(this instanceof ScrollOfUpgrade)((ScrollOfUpgrade)this).upgradeItem(item);
+        else onItemSelected(item);
+    }
 	
 	protected WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {
 

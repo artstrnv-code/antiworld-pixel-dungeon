@@ -51,7 +51,11 @@ public class PotionOfDivineInspiration extends ExoticPotion {
 
 	protected static boolean identifiedByUse = false;
 
-	@Override
+	@Override public void archaeologyReplay(Hero hero,int cell){
+        java.util.ArrayList<Integer> tiers=new java.util.ArrayList<>();DivineInspirationTracker tracker=hero.buff(DivineInspirationTracker.class);
+        for(int i=1;i<=3;i++)if(tracker==null||!tracker.isBoosted(i))tiers.add(i);
+        if(!tiers.isEmpty())Buff.affect(hero,DivineInspirationTracker.class).setBoosted(com.watabou.utils.Random.element(tiers));
+    }
 	//need to override drink so that time isn't spent right away
 	protected void drink(final Hero hero) {
 
@@ -105,6 +109,7 @@ public class PotionOfDivineInspiration extends ExoticPotion {
 
 				if (index != -1){
 					Buff.affect(curUser, DivineInspirationTracker.class).setBoosted(index+1);
+                    com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record(curUser,PotionOfDivineInspiration.this,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.DRINK);
 
 					if (!identifiedByUse) {
 						curItem.detach(curUser.belongings.backpack);

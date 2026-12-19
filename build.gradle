@@ -14,9 +14,13 @@ allprojects {
         appName = 'Antiworld Pixel Dungeon'
         appPackageName = 'com.spdfork.game'
 
-        //Full releases gets +2 on version code, needed for an F-Droid quirk
-        appVersionCode = 1038
-        appVersionName = '4.0.3-ALPHA36.2' + ((findProperty('apdDev') ?: 'false').toString().toBoolean() ? '-DEV' : '')
+        // V-1 release. Keep the code above the TEST03 build so Android can update
+        // an installed 8.0-TEST03-HF07 build without uninstalling it.
+        appVersionCode = 1051
+        appVersionName = '1.0.0' + ((findProperty('apdDev') ?: 'false').toString().toBoolean() ? '-DEV' : '')
+
+        // Package tools require a three-part numeric version, without the DEV/ALPHA suffix.
+        appPackageVersion = (appVersionName.tokenize('-').first().tokenize('.') + ['0', '0']).take(3).join('.')
 
         appJavaCompatibility = JavaVersion.VERSION_11
 

@@ -32,7 +32,7 @@ public final class WndUnlockBook extends Window {
     private static final String OTHER = "other";
     private static final String HEROES = "heroes";
     private static final String FEATURES = "features";
-    private static final String[] BOSS_ORDER = {"goo","ice_golem","tengu","harikoto","dm300","dwarf_king","yog","you","breeding_machine","gnome_wizard","barber","vanishing","alien_guardian","old_commander","last_survivor","walking_castle","sleeping_vampire","ancient_chimera","great_autominer","betrayer","ancient_djinn"};
+    private static final String[] BOSS_ORDER = {"goo","ice_golem","tengu","harikoto","dm300","dwarf_king","yog","you","breeding_machine","gnome_wizard","multirat","indor_smith","barber","vanishing","alien_guardian","old_commander","last_survivor","walking_castle","sleeping_vampire","ancient_chimera","great_autominer","betrayer","ancient_djinn"};
     // The older predicate-only registrations do not describe their condition. These are their
     // existing conditions, not an alternative source of unlock eligibility.
     private static final Map<String,String> LEGACY_GROUPS = Map.ofEntries(
@@ -86,7 +86,7 @@ public final class WndUnlockBook extends Window {
     }
     private static List<Page> pages() {
         Map<String,List<String>> groups = new LinkedHashMap<>();
-        for (String id : MetaGame.unlockIds()) groups.computeIfAbsent(group(id), k -> new ArrayList<>()).add(id);
+        for (String id : MetaGame.unlockIds()) if(!com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.UNLOCK.equals(id))groups.computeIfAbsent(group(id), k -> new ArrayList<>()).add(id);
         List<String> order = new ArrayList<>(); order.add(HEROES); order.add(FEATURES);
         Collections.addAll(order,BOSS_ORDER);
         for (String name : groups.keySet()) if (!order.contains(name) && !OTHER.equals(name)) order.add(name);
@@ -100,6 +100,7 @@ public final class WndUnlockBook extends Window {
             int opened=0; for (String id : ids) if (MetaGame.isUnlocked(id)) opened++;
             for (int i=0; i<ids.size(); i+=PAGE_SIZE) result.add(new Page(name,new ArrayList<>(ids.subList(i,Math.min(i+PAGE_SIZE,ids.size()))),opened,ids.size()));
         }
+        result.add(new Page("archaeology_secret",Collections.emptyList(),0,0));
         return result;
     }
     public WndUnlockBook() { this(pages(),0); }
@@ -110,8 +111,8 @@ public final class WndUnlockBook extends Window {
         y=heading(msg("total",MetaGame.unlockedCount(),MetaGame.unlockIds().size()),w,y,6,0xCCCCBB).bottom()+5;
         if (pages.isEmpty()) { resize(w,(int)y+2); return; }
         Page page=pages.get(index);
-        y=heading(bossName(page.group),w,y,8,TITLE_COLOR).bottom()+2;
-        y=heading(msg("page_count",page.open,page.total),w,y,6,0xDDCC99).bottom()+4;
+        y=heading("archaeology_secret".equals(page.group)?"???":bossName(page.group),w,y,8,TITLE_COLOR).bottom()+2;
+        y=heading("archaeology_secret".equals(page.group)?"¿¿¿":msg("page_count",page.open,page.total),w,y,6,0xDDCC99).bottom()+4;
         float panelW=(w-6)/2f, panelH=70, top=y;
         for(int side=0;side<2;side++) {
             float x=side*(panelW+2)+2;

@@ -529,6 +529,7 @@ public class Armor extends EquipableItem {
 			} else {
 				if (glyph != null) {
 					damage = glyph.proc(this, attacker, defender, damage);
+                    if(defender instanceof Hero)com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.glyph((Hero)defender,this,glyph);
 				}
 				if (trinityGlyph != null){
 					damage = trinityGlyph.proc( this, attacker, defender, damage );

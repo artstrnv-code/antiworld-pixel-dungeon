@@ -333,6 +333,7 @@ public class Potion extends Item {
 		boolean full=hero.HP==hero.HT;
         com.shatteredpixel.shatteredpixeldungeon.content.BarberUnlocks.potion(true);
         try{apply(hero);}finally{com.shatteredpixel.shatteredpixeldungeon.content.BarberUnlocks.potion(false);}
+        if(!anonymous)com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record(hero,this,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.DRINK);
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHeroAPI.potion(hero,this,!mustThrowPots.contains(getClass())&&!(this instanceof com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.Brew),full);
 		
 		Sample.INSTANCE.play( Assets.Sounds.DRINK );
@@ -361,6 +362,7 @@ public class Potion extends Item {
 				Dungeon.level.pressCell( cell );
 			}
 			shatter( cell );
+            if(!anonymous)com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.record(curUser,this,com.shatteredpixel.shatteredpixeldungeon.actors.hero.ArchaeologistAPI.Kind.THROW);
 
 			if (!anonymous && (mustThrowPots.contains(getClass()) || canThrowPots.contains(getClass()) || this instanceof Brew)) {
 				Catalog.countUse(getClass());
@@ -372,6 +374,8 @@ public class Potion extends Item {
 		}
 	}
 	
+	/** Replay without drinking animation, inventory consumption or choice UI. */
+    public void archaeologyReplay(Hero hero,int cell){anonymize();apply(hero);}
 	public void apply( Hero hero ) {
 		shatter( hero.pos );
 	}

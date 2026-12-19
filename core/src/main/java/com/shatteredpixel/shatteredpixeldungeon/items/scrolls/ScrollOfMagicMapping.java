@@ -43,33 +43,7 @@ public class ScrollOfMagicMapping extends Scroll {
 	public void doRead() {
 
 		detach(curUser.belongings.backpack);
-		int length = Dungeon.level.length();
-		int[] map = Dungeon.level.map;
-		boolean[] mapped = Dungeon.level.mapped;
-		boolean[] discoverable = Dungeon.level.discoverable;
-		
-		boolean noticed = false;
-		
-		for (int i=0; i < length; i++) {
-			
-			int terr = map[i];
-			
-			if (discoverable[i]) {
-				
-				mapped[i] = true;
-				if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
-					
-					Dungeon.level.discover( i );
-					
-					if (Dungeon.level.heroFOV[i]) {
-						GameScene.discoverTile( i, terr );
-						discover( i );
-						
-						noticed = true;
-					}
-				}
-			}
-		}
+		boolean noticed = reveal(curUser);
 		GameScene.updateFog();
 		
 		GLog.i( Messages.get(this, "layout") );
@@ -83,6 +57,28 @@ public class ScrollOfMagicMapping extends Scroll {
 		identify();
 
 		readAnimation();
+	}
+
+	/** Reveals the current floor without consuming a scroll. Used by World. */
+	public static boolean reveal(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero) {
+		if (Dungeon.level == null) return false;
+		boolean noticed = false;
+		int length = Dungeon.level.length();
+		for (int i=0; i < length; i++) {
+			int terr = Dungeon.level.map[i];
+			if (!Dungeon.level.discoverable[i]) continue;
+			Dungeon.level.mapped[i] = true;
+			if ((Terrain.flags[terr] & Terrain.SECRET) != 0) {
+				Dungeon.level.discover(i);
+				if (Dungeon.level.heroFOV[i]) {
+					GameScene.discoverTile(i, terr);
+					discover(i);
+					noticed = true;
+				}
+			}
+		}
+		GameScene.updateFog();
+		return noticed;
 	}
 	
 	@Override

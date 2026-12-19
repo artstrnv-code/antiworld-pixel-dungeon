@@ -16,6 +16,8 @@ import com.shatteredpixel.shatteredpixeldungeon.journal.*;
 import com.shatteredpixel.shatteredpixeldungeon.jpm.JpmLibraryRegistry;
 import com.shatteredpixel.shatteredpixeldungeon.levels.*;
 import com.shatteredpixel.shatteredpixeldungeon.routes.RouteGame;
+import com.shatteredpixel.shatteredpixeldungeon.robots.RobotPart;
+import com.shatteredpixel.shatteredpixeldungeon.robots.RobotRules;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.*;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.watabou.noosa.Game;
@@ -31,6 +33,7 @@ public final class JpmGameAPI {
     private final Hero owner;
     private final Level level;
     private final Map<String,Class<? extends Item>> items=new HashMap<>();
+    private final Map<String,RobotRules.Part> robotParts=new HashMap<>();
     private final Map<String,Class<? extends Mob>> mobs=new HashMap<>();
     private final Map<String,Integer> terrain=new HashMap<>();
     private final Map<String,Class<? extends Buff>> buffs=new HashMap<>();
@@ -63,6 +66,8 @@ public final class JpmGameAPI {
     private void registerAddresses(){
         for(var f:RouteGame.floors())put(destinations,"floor:"+f.address.depth+":"+f.address.branch,new Destination(f.address.depth,f.address.branch,null));
         for(String key:JpmAddressBook.keys())if(key.startsWith("variant:")){String[] p=key.split(":",3);int d=Integer.parseInt(p[1]);put(destinations,key,new Destination(d,0,p[2]));}
+        // Parts share one Java class; map each hash to its exact serialized component ID.
+        for(RobotRules.Part part:RobotRules.Part.values())put(robotParts,part.jpmKey(),part);
         for(Catalog c:Catalog.values())for(Class<?> t:c.items())addClass(items,Item.class,t);
         for(Class<?> t:ContentGame.registeredItems().keySet())addClass(items,Item.class,t);
         put(items,"class:com.shatteredpixel.shatteredpixeldungeon.items.spells.MagicBlood",com.shatteredpixel.shatteredpixeldungeon.items.spells.MagicBlood.class);
@@ -88,9 +93,9 @@ public final class JpmGameAPI {
         InterlevelScene.returnDepth=d.depth;InterlevelScene.returnBranch=d.branch;InterlevelScene.returnPos=-1;InterlevelScene.mode=InterlevelScene.Mode.RETURN;
         ShatteredPixelDungeon.switchScene(InterlevelScene.class);return true;
     }
-    private Object give(List<Object> a){arity(a,1,3);Class<? extends Item> type=lookup(items,a.get(0));int qty=a.size()>1?integer(a.get(1),1,extended()?Integer.MAX_VALUE:99):1;int lvl=a.size()>2?integer(a.get(2),0,extended()?Integer.MAX_VALUE:10):0;effect(extended()?1:qty);
-        Item item=Reflection.newInstance(type);if(item==null)throw new IllegalArgumentException("Cannot create item");
-        int count=item.stackable?1:qty;for(int i=0;i<count;i++){Item v=i==0?item:Reflection.newInstance(type);if(v==null)throw new IllegalArgumentException("Cannot create item");
+    private Object give(List<Object> a){arity(a,1,3);String hash=address(a.get(0));RobotRules.Part part=robotParts.get(hash);Class<? extends Item> type=part==null?lookup(items,a.get(0)):null;int qty=a.size()>1?integer(a.get(1),1,extended()?Integer.MAX_VALUE:99):1;int lvl=a.size()>2?integer(a.get(2),0,extended()?Integer.MAX_VALUE:10):0;effect(extended()?1:qty);
+        Item item=part==null?Reflection.newInstance(type):new RobotPart(part);if(item==null)throw new IllegalArgumentException("Cannot create item");
+        int count=item.stackable?1:qty;for(int i=0;i<count;i++){Item v=i==0?item:(part==null?Reflection.newInstance(type):new RobotPart(part));if(v==null)throw new IllegalArgumentException("Cannot create item");
             if(extended()&&(v.isUpgradable()||v instanceof Artifact||v instanceof Trinket)){v.level(lvl);}
             else if(v instanceof Artifact){Artifact art=(Artifact)v;art.transferUpgrade(Math.max(0,lvl-art.visiblyUpgraded()));}
             else if(v.isUpgradable()||v instanceof Trinket){int max=v instanceof Trinket?3:10;v.upgrade(Math.max(0,Math.min(max,lvl)-v.level()));}

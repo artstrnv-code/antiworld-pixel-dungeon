@@ -56,6 +56,12 @@ public class TitleBackground extends Component {
 	private static ArrayList<Image> clustersFar;
 	private static Group clustersFarLayer;
 
+	// APD-specific scenery chunks assembled from the game's environment tiles.
+	private static final TextureFilm APD_FRAGMENT_FILM =
+			new TextureFilm(Assets.Splashes.Title.APD_FRAGMENTS, 96, 96);
+	private static ArrayList<Image> apdFragments;
+	private static Group apdFragmentLayer;
+
 	//Small far layer
 	private static TextureFilm SMALL_FILM = new TextureFilm(Assets.Splashes.Title.FRONT_SMALL, 112, 116);
 	private static ArrayList<Image> smallFars;
@@ -82,6 +88,7 @@ public class TitleBackground extends Component {
 		clusters = null;
 		clustersFar = null;
 		smallFars = null;
+		apdFragments = null;
 		mids1 = null;
 		mids2 = null;
 		smallCloses = null;
@@ -106,6 +113,7 @@ public class TitleBackground extends Component {
 			archs = null;
 			clustersFar = null;
 			clusters = null;
+			apdFragments = null;
 			smallFarLayer = null;
 			mids1 = null;
 			mids2 = null;
@@ -151,6 +159,14 @@ public class TitleBackground extends Component {
 			convertFloatingLayer(clusters, clusterLayer, scale, oldWidth);
 		}
 		add(clusterLayer);
+
+		apdFragmentLayer = new Group();
+		if (apdFragments == null){
+			apdFragments = new ArrayList<>();
+		} else {
+			convertFloatingLayer(apdFragments, apdFragmentLayer, scale, oldWidth);
+		}
+		add(apdFragmentLayer);
 
 		smallFarLayer = new Group();
 		if (smallFars == null){
@@ -268,6 +284,8 @@ public class TitleBackground extends Component {
 		updateClusterFarLayer(scale, shift);
 		shift *= 1.5f;
 		updateClusterLayer(scale, shift);
+		shift *= 1.15f;
+		updateAPDFragmentLayer(scale, shift);
 		shift *= 1.33f;
 		updateFarSmallLayer(scale, shift);
 		shift *= 1.33f;
@@ -277,6 +295,61 @@ public class TitleBackground extends Component {
 		shift *= 1.33f;
 		updateFrontSmallLayer(scale, shift);
 
+	}
+
+	//*** APD-specific dungeon fragment layer logic ***
+
+	private static int nextAPDFragment;
+
+	private RectF getAPDFragmentFrame(){
+		RectF frame = APD_FRAGMENT_FILM.get(nextAPDFragment % 12);
+		nextAPDFragment++;
+		return frame;
+	}
+
+	private void updateAPDFragmentLayer(float scale, float shift){
+		float bottom = 0;
+		float lastX = 0;
+
+		for (Image fragment : apdFragments){
+			fragment.y -= shift * 0.72f;
+			if (fragment.y + fragment.height() < -20){
+				toMove.add(fragment);
+			} else if (fragment.y + fragment.height() > bottom){
+				bottom = fragment.y + fragment.height();
+				lastX = fragment.x;
+			}
+		}
+
+		if (!toMove.isEmpty()){
+			for (Image fragment : toMove){
+				fragment.frame(getAPDFragmentFrame());
+				fragment.scale.set(scale * Random.Float(0.72f, 1.05f));
+				fragment.x = Random.Float(-fragment.width()/3f, width - 2*fragment.width()/3f);
+				fragment.y = bottom - fragment.height() + Random.Float(fragment.height()*0.45f, fragment.height())/density;
+				fragment.angle = Random.Float(-16, 16);
+				bottom = fragment.y + fragment.height();
+				lastX = fragment.x;
+			}
+			toMove.clear();
+		}
+
+		// Keep the layer sparse: these chunks are recognizable scenery, not a
+		// second title logo competing with the foreground layers.
+		float padding = 130 - 65 / density;
+		while (bottom < height + padding && apdFragments.size() < 7){
+			Image fragment = new Image(Assets.Splashes.Title.APD_FRAGMENTS);
+			fragment.frame(getAPDFragmentFrame());
+			fragment.scale.set(scale * Random.Float(0.72f, 1.05f));
+			fragment.brightness(0.68f);
+			fragment.x = Random.Float(-fragment.width()/3f, width - 2*fragment.width()/3f);
+			fragment.y = bottom - fragment.height() + Random.Float(fragment.height()*0.45f, fragment.height())/density;
+			fragment.angle = Random.Float(-16, 16);
+			apdFragments.add(fragment);
+			apdFragmentLayer.add(fragment);
+			bottom = fragment.y + fragment.height();
+			lastX = fragment.x;
+		}
 	}
 
 	//*** Arch layer logic ***

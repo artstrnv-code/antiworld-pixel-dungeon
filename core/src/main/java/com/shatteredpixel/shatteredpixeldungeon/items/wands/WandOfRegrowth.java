@@ -275,6 +275,14 @@ public class WandOfRegrowth extends Wand {
 	}
 
 	@Override
+	protected void archaeologyPrepare(Ballistica bolt){
+		target=bolt.collisionPos;
+		int maxDist=2+2*chargesPerCast();
+		cone=new ConeAOE(bolt,maxDist,20+10*chargesPerCast(),
+				Ballistica.STOP_SOLID|Ballistica.STOP_TARGET);
+	}
+
+	@Override
 	protected int chargesPerCast() {
 		if (cursed ||
 				(charger != null && charger.target != null && charger.target.buff(WildMagic.WildMagicTracker.class) != null)){

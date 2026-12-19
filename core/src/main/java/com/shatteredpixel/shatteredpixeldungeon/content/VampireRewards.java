@@ -19,7 +19,7 @@ public final class VampireRewards {
     public static final Class<? extends Item>[] WEAPONS=new Class[]{VampireWeapons.TwilightSword.class,VampireWeapons.InfernalDagger.class,VampireWeapons.DeadHands.class,VampireWeapons.GoldenCredo.class,VampireWeapons.DonkeyJaw.class,VampireWeapons.BattleStone.class};
     public static final Class<? extends Item>[] ARMORS=new Class[]{VampireArmors.StalngornPlate.class,VampireArmors.LionSkin.class,VampireArmors.EmperorCloak.class,VampireArmors.BoarSkin.class,VampireArmors.GasMask.class,VampireArmors.Candibober.class};
     private static final Generator.Category[] POOLS={Generator.Category.WEP_T5,Generator.Category.WEP_T5,Generator.Category.WEP_T4,Generator.Category.WEP_T3,Generator.Category.WEP_T2,Generator.Category.WEP_T1};
-    public static String id(Class<?> c){return "item."+c.getSimpleName().toLowerCase(java.util.Locale.ROOT);}
+    public static String id(Class<?> c){return "item."+RewardClassId.leaf(c);}
     private static void registerOne(Class<? extends Item> c,HeroClass hero,Generator.Category pool,int sprite,int weight){
         String id=id(c);
         MetaGame.registerUnlock(MetaProgress.Unlock.forHeroEvent(id,"boss."+MARK,hero.name()));

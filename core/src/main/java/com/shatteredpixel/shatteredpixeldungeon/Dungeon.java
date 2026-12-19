@@ -254,6 +254,7 @@ public class Dungeon {
         if(extendedSeed!=null)randomExtendedSeed();else seed=Random.Long();tarotResets.clear();generatedLevels.clear();droppedItems.clear();depth=1;branch=0;
         RouteGame.beginRun();ContentGame.beginRun();
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.reset();LimitedDrops.reset();Notes.reset();chapters.clear();com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.reset();
+        com.shatteredpixel.shatteredpixeldungeon.content.EnemyAlchemyAPI.reset();
         Ghost.Quest.reset();Wandmaker.Quest.reset();Blacksmith.Quest.reset();Imp.Quest.reset();
         Random.pushGenerator(seed+1);SpecialRoom.initForRun();SecretRoom.initForRun();Generator.fullReset();Random.popGenerator();
         Statistics.deepestFloor=1;Statistics.amuletObtained=false;depth=com.shatteredpixel.shatteredpixeldungeon.routes.RagnarokRoutes.startingDepth();
@@ -273,6 +274,7 @@ public class Dungeon {
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.reset();
         com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulationIII.beginRun();
         com.shatteredpixel.shatteredpixeldungeon.actors.hero.TaintedHuntressAPI.reset();
+        com.shatteredpixel.shatteredpixeldungeon.content.EnemyAlchemyAPI.reset();
 
 		initialVersion = version = Game.versionCode;
 		challenges = SPDSettings.challenges();
@@ -373,6 +375,7 @@ public class Dungeon {
 		Statistics.qualifiedForBossRemainsBadge = false;
 		
 		level.create();
+        if (level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ArchaeologyMemoryLevel) return level;
         if (level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.RagnarokExtraLevel) {
             if (branch==0) Statistics.qualifiedForNoKilling=true;
             Statistics.qualifiedForBossChallengeBadge=false;
@@ -483,11 +486,12 @@ public class Dungeon {
 		
 		Dungeon.level = level;
 		hero.pos = pos;
+        com.shatteredpixel.shatteredpixeldungeon.content.ArchaeologyQuest.afterArrival(level,hero);
         hero.giantFootprintLevel=null;hero.giantFootprintSize=1;
-        if (!(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.RagnarokExtraLevel)) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.arrive(level);
+        if (!(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.RagnarokExtraLevel)&&!(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ArchaeologyMemoryLevel)) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.world.WorldPopulation.arrive(level);
         if(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ParadiseLevel){for(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff b:hero.buffs())if(b.type==com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.buffType.NEGATIVE)b.detach();}
 		RouteGame.migrateEntry(level);
-        if (!(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.RagnarokExtraLevel)) {
+        if (!(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.RagnarokExtraLevel)&&!(level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ArchaeologyMemoryLevel)) {
             com.shatteredpixel.shatteredpixeldungeon.levels.JDollarNotePlacement.place(level);
             com.shatteredpixel.shatteredpixeldungeon.levels.AncientDocumentPlacement.place(level);
         }
@@ -697,6 +701,7 @@ public class Dungeon {
 
 			bundle.put( GOLD, gold );
 			bundle.put( ENERGY, energy );
+			com.shatteredpixel.shatteredpixeldungeon.content.EnemyAlchemyAPI.store(bundle);
 
 			bundle.put("fork_dropped_keys", droppedItems.keyArray());
 			for (int d : droppedItems.keyArray()) {
@@ -918,6 +923,7 @@ public class Dungeon {
 
 		gold = bundle.getInt( GOLD );
 		energy = bundle.getInt( ENERGY );
+		com.shatteredpixel.shatteredpixeldungeon.content.EnemyAlchemyAPI.restore(bundle);
 
 		Statistics.restoreFromBundle( bundle );
 		Generator.restoreFromBundle( bundle );

@@ -3,14 +3,17 @@ package com.shatteredpixel.shatteredpixeldungeon.levels.painters;
 
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RagnarokExtraLevel;
-import com.shatteredpixel.shatteredpixeldungeon.levels.RoomGraphAPI;
-import com.watabou.utils.Random;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.connection.ConnectionRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.EmptyRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom;
+import com.watabou.utils.Reflection;
+import com.watabou.utils.Rect;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 /** Expands the usable map without moving quest rooms, stairs, or scripted cells.
  * The new wing attaches only to an ordinary room, never bypassing a puzzle lock. */
@@ -22,6 +25,120 @@ public final class RagnarokMapExpansion {
         while(y!=yy){l.map[cell(x,y,l.width())]=Terrain.EMPTY;y+=Integer.signum(yy-y);}
         l.map[cell(x,y,l.width())]=Terrain.EMPTY;
     }
+
+    /**
+     * Makes a translated copy of an ordinary room for one of the three new
+     * quadrants.  The old implementation filled these quadrants with a
+     * RoomGraphAPI map, which produced large featureless rectangles instead of
+     * actual dungeon rooms.
+     */
+    @SuppressWarnings("unchecked")
+    private static Room copyRoom(Room source, int ox, int oy){
+        Room copy;
+        if (source instanceof StandardRoom){
+            StandardRoom standard = Reflection.newInstance((Class<? extends StandardRoom>)source.getClass());
+            standard.sizeCat = ((StandardRoom)source).sizeCat;
+            copy = standard;
+        } else {
+            copy = Reflection.newInstance((Class<? extends Room>)source.getClass());
+        }
+        copy.set(new Rect(source.left + ox, source.top + oy,
+                source.right + ox, source.bottom + oy));
+        return copy;
+    }
+
+    /** Copies the ordinary-room graph and its already chosen door types. */
+    private static ArrayList<Room> copyOrdinaryRooms(
+            Level level, ArrayList<Room> rooms, int ox, int oy){
+        Map<Room, Room> copies = new HashMap<>();
+        for (Room room : rooms){
+            if (!(room instanceof StandardRoom || room instanceof ConnectionRoom)
+                    || room.isEntrance()
+                    || room.isExit()) continue;
+            Room copy = copyRoom(room, ox, oy);
+            copies.put(room, copy);
+        }
+
+        // Connection-room painters use the neighbour list as well as the
+        // door map (notably bridge and walkway rooms).
+        for (Map.Entry<Room, Room> entry : copies.entrySet()){
+            Room copy = entry.getValue();
+            for (Room neighbour : entry.getKey().neigbours){
+                Room other = copies.get(neighbour);
+                if (other != null && !copy.neigbours.contains(other)) copy.neigbours.add(other);
+            }
+        }
+
+        // Recreate only connections between ordinary rooms.  Story rooms and
+        // stairs stay in the original quadrant and are never duplicated.
+        for (Map.Entry<Room, Room> entry : copies.entrySet()){
+            Room source = entry.getKey();
+            Room copy = entry.getValue();
+            for (Map.Entry<Room, Room.Door> link : source.connected.entrySet()){
+                Room other = copies.get(link.getKey());
+                if (other == null || copy.connected.containsKey(other) || link.getValue() == null) continue;
+                Room.Door originalDoor = link.getValue();
+                Room.Door door = new Room.Door(originalDoor.x + ox, originalDoor.y + oy);
+                door.type = originalDoor.type;
+                copy.connected.put(other, door);
+                other.connected.put(copy, door);
+            }
+        }
+
+        ArrayList<Room> result = new ArrayList<>(copies.values());
+        for (Room room : result){
+            room.paint(level);
+            paintDoors(level, room);
+        }
+        return result;
+    }
+
+    private static void paintDoors(Level level, Room room){
+        for (Room.Door door : room.connected.values()){
+            int c = cell(door.x, door.y, level.width());
+            switch (door.type){
+                case EMPTY:     level.map[c] = Terrain.EMPTY; break;
+                case TUNNEL:    level.map[c] = level.tunnelTile(); break;
+                case WATER:     level.map[c] = Terrain.WATER; break;
+                case REGULAR:
+                case UNLOCKED:  level.map[c] = Terrain.DOOR; break;
+                case HIDDEN:    level.map[c] = Terrain.SECRET_DOOR; break;
+                case BARRICADE: level.map[c] = Terrain.BARRICADE; break;
+                case LOCKED:    level.map[c] = Terrain.LOCKED_DOOR; break;
+                case CRYSTAL:   level.map[c] = Terrain.CRYSTAL_DOOR; break;
+                case WALL:      level.map[c] = Terrain.WALL; break;
+            }
+        }
+    }
+
+    private static void paintExtraRooms(Level level, ArrayList<Room> rooms, int oldW, int oldH){
+        int rootX = oldW + 1;
+        int rootY = oldH + 1;
+        // Keep a stable source list.  Copies from one quadrant must not be
+        // copied again into the next quadrant.
+        ArrayList<Room> sourceRooms = new ArrayList<>(rooms);
+        for (int quadrant = 1; quadrant < 4; quadrant++){
+            int ox = (quadrant % 2) * oldW;
+            int oy = (quadrant / 2) * oldH;
+            ArrayList<Room> copies = copyOrdinaryRooms(level, sourceRooms, ox, oy);
+            rooms.addAll(copies);
+            if (!copies.isEmpty()){
+                Room anchor = copies.get(0);
+                for (Room candidate : copies){
+                    if (candidate instanceof StandardRoom){
+                        anchor = candidate;
+                        break;
+                    }
+                }
+                // A real corridor links this room group to the shared junction.
+                // It intentionally replaces only walls in the new quadrant.
+                line(level, rootX, rootY,
+                        (anchor.left + anchor.right) / 2,
+                        (anchor.top + anchor.bottom) / 2);
+            }
+        }
+    }
+
     public static boolean append(Level l,ArrayList<Room> rooms,int oldW,int oldH){
         int w=l.width(),h=l.height();
         boolean[] occupied=new boolean[l.length()];
@@ -52,20 +169,9 @@ public final class RagnarokMapExpansion {
         // Do not leave chasm or random decoration in the new wing.
         for(int y=0;y<h;y++)for(int x=0;x<w;x++)if(x>=oldW||y>=oldH)l.map[cell(x,y,w)]=Terrain.WALL;
         if(l instanceof RagnarokExtraLevel){
-            // The inserted floor must not use the old identical-room grid. Fill
-            // the three remaining quadrants with independent procedural room graphs.
-            for(int i=1;i<4;i++){
-                int ox=(i%2)*oldW,oy=(i/2)*oldH;
-                RoomGraphAPI graph=RoomGraphAPI.makeSized(Random.Long(),1,oldW,oldH);
-                for(int y=1;y<oldH-1;y++)for(int x=1;x<oldW-1;x++){
-                    int t=graph.cells[x+y*oldW];
-                    if(t!=RoomGraphAPI.WALL)l.map[cell(ox+x,oy+y,w)]=t==RoomGraphAPI.DOOR?Terrain.DOOR:t==RoomGraphAPI.WATER||t==RoomGraphAPI.WILD_WATER?Terrain.WATER:t==RoomGraphAPI.GRASS?Terrain.GRASS:Terrain.EMPTY;
-                }
-                int ex=ox+graph.entry%oldW,ey=oy+graph.entry/oldW;
-                // Approach through the empty quadrant borders, never cross the original rooms.
-                if(i==2){line(l,oldW+1,oldH+1,ex,oldH+1);line(l,ex,oldH+1,ex,ey);}
-                else{line(l,oldW+1,oldH+1,oldW+1,ey);line(l,oldW+1,ey,ex,ey);}
-            }
+            // Build the new quadrants from the same ordinary room classes as
+            // the original half.  Never replace them with blank BSP boxes.
+            paintExtraRooms(l, rooms, oldW, oldH);
             l.map[door]=Terrain.DOOR;for(int c=approach;;c=parent[c]){l.map[c]=Terrain.EMPTY;if(c==root)break;}
             return true;
         }

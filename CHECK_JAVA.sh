@@ -8,6 +8,8 @@ for tool in java javac python3; do
 done
 python3 tools/check_ragnarok_locales.py
 sh tests/routes/run.sh
+bash tests/robots/run.sh
+sh tests/jpm2/robot_parts.sh
 # Independent numerical regression test, even when game dependencies are unavailable.
 rule_test_dir=$(mktemp -d)
 trap 'rm -rf "$rule_test_dir"' EXIT HUP INT TERM
@@ -17,10 +19,17 @@ javac --release 11 -d "$rule_test_dir" \
     core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/content/MinerRewardRules.java \
     tests/difficulty/MinerRewardRulesTest.java \
     core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/content/BetrayerRules.java \
-    tests/difficulty/BetrayerRulesTest.java
+    tests/difficulty/BetrayerRulesTest.java \
+    core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/content/RewardClassId.java \
+    core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/meta/MetaProgress.java \
+    tests/v7_rewards/RewardClassIdTest.java \
+    core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/actors/hero/ArchaeologistRules.java \
+    tests/archaeology/ArchaeologistRulesTest.java
 java -cp "$rule_test_dir" RagnarokUpgradeRulesTest
 java -cp "$rule_test_dir" MinerRewardRulesTest
 java -cp "$rule_test_dir" BetrayerRulesTest
+java -cp "$rule_test_dir" RewardClassIdTest
+java -cp "$rule_test_dir" ArchaeologistRulesTest
 rm -rf "$rule_test_dir"
 trap - EXIT HUP INT TERM
 exec python3 - "$@" <<'PY'

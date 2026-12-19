@@ -432,6 +432,8 @@ public abstract class Char extends Actor {
 
 			//flat damage bonus is affected by multipliers
 			dmg += dmgBonus;
+			// Enemy extracts grant a small permanent run bonus against their family.
+			dmg += com.shatteredpixel.shatteredpixeldungeon.content.EnemyAlchemyAPI.outgoingBonus(this, enemy);
 
 			if (enemy.buff(GuidingLight.Illuminated.class) != null){
 				enemy.buff(GuidingLight.Illuminated.class).detach();
